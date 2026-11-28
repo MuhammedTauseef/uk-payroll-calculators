@@ -30,9 +30,9 @@ export default function ContactPage() {
           The contact email for this site is{" "}
           <a
             className="font-medium text-slate-900 underline decoration-slate-400 underline-offset-4 hover:decoration-slate-900 dark:text-slate-50 dark:decoration-slate-500 dark:hover:decoration-slate-50"
-            href="mailto:muhammadtauseef714@gmail.com"
+            href="mailto:hello@payrollcalc.co.uk"
           >
-            muhammadtauseef714@gmail.com
+            hello@payrollcalc.co.uk
           </a>
           . We reply within two working days where we can.
         </p>

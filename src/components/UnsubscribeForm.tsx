@@ -62,7 +62,7 @@ export default function UnsubscribeForm() {
           id="unsubscribe-email"
           type="email"
           autoComplete="email"
-          placeholder="you@example.co.uk"
+          placeholder="Your email address"
           value={email}
           onChange={(event) => {
             setEmail(event.target.value);
