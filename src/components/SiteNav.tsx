@@ -82,8 +82,9 @@ export default function SiteNav() {
   const usItems = AppConfig.nav.filter((item) => item.flag === "🇺🇸");
   const auItems = AppConfig.nav.filter((item) => item.flag === "🇦🇺");
   const chItems = AppConfig.nav.filter((item) => item.flag === "🇨🇭");
+  const sctItems = AppConfig.nav.filter((item) => item.flag === "🏴󠁧󠁢󠁳󠁣󠁴󠁿");
   const calculatorHrefs = new Set(
-    [...ukItems, ...usItems, ...auItems, ...chItems].map((item) => item.href),
+    [...ukItems, ...sctItems, ...usItems, ...auItems, ...chItems].map((item) => item.href),
   );
   const panelActive = calculatorHrefs.has(pathname);
 
@@ -217,7 +218,11 @@ export default function SiteNav() {
               </div>
 
               <div>
-                <p className={GROUP_HEADING_CLASS}>US Calculators <Flag flag="🇺🇸" /></p>
+                <p className={GROUP_HEADING_CLASS}>Scotland Calculators <Flag flag="🏴󠁧󠁢󠁳󠁣󠁴󠁿" /></p>
+                <ul className="mt-2">{sctItems.map(renderPanelLink)}</ul>
+                <p className={`${GROUP_HEADING_CLASS} mt-5`}>
+                  US Calculators <Flag flag="🇺🇸" />
+                </p>
                 <ul className="mt-2">{usItems.map(renderPanelLink)}</ul>
                 <p className={`${GROUP_HEADING_CLASS} mt-5`}>
                   AU Calculators <Flag flag="🇦🇺" />

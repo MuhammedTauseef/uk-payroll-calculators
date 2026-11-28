@@ -24,6 +24,7 @@ export default function MobileNav() {
   const blog = AppConfig.nav.find((item) => item.href === "/blog");
   const groups = [
     { heading: "UK Calculators", flag: "🇬🇧" },
+    { heading: "Scotland Calculators", flag: "🏴󠁧󠁢󠁳󠁣󠁴󠁿" },
     { heading: "US Calculators", flag: "🇺🇸" },
     { heading: "AU Calculators", flag: "🇦🇺" },
     { heading: "CH Calculators", flag: "🇨🇭" },

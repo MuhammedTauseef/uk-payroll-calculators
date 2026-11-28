@@ -15,6 +15,7 @@ const FLAG_CODES: Record<string, string> = {
   "🇺🇸": "us",
   "🇦🇺": "au",
   "🇨🇭": "ch",
+  "🏴󠁧󠁢󠁳󠁣󠁴󠁿": "gb-sct",
 };
 
 export default function Flag({

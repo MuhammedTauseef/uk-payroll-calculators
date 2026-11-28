@@ -26,6 +26,7 @@ export const TOOL_CATEGORY_ORDER = [
   "Money & Finance",
   "Business Tools",
   "Converters",
+  "Scotland",
   "US",
   "Australia",
   "Switzerland",
@@ -33,7 +34,7 @@ export const TOOL_CATEGORY_ORDER = [
 
 /**
  * Flags shown before the country-category headings in the
- * homepage directory (the US, Australia and Switzerland tools
+ * homepage directory (the Scotland, US, Australia and Switzerland tools
  * sit under their country names; the UK groups sit under the
  * homepage's "The calculators 🇬🇧" heading).
  */
@@ -41,6 +42,7 @@ export const CATEGORY_FLAGS: Record<string, string> = {
   US: "🇺🇸",
   Australia: "🇦🇺",
   Switzerland: "🇨🇭",
+  Scotland: "🏴󠁧󠁢󠁳󠁣󠁴󠁿",
 };
 
 /** Shared with the homepage directory (its original home). */
@@ -66,7 +68,7 @@ export const CATEGORY_BY_HREF: Record<string, string> = {
   "/pay-rise-calculator": "Pay & Salary",
   "/payslip-calculator": "Pay & Salary",
   "/reverse-salary-calculator": "Pay & Salary",
-  "/salary-calculator-scotland": "Pay & Salary",
+  "/salary-calculator-scotland": "Scotland",
   "/monthly-salary-calculator": "Pay & Salary",
   "/payslip-generator": "Pay & Salary",
   "/salary-sacrifice-calculator": "Pay & Salary",
@@ -657,6 +659,7 @@ function categoryFor(href: string, flag: string): string {
   if (flag === "🇺🇸") return "US";
   if (flag === "🇦🇺") return "Australia";
   if (flag === "🇨🇭") return "Switzerland";
+  if (flag === "🏴󠁧󠁢󠁳󠁣󠁴󠁿") return "Scotland";
   if (CATEGORY_BY_HREF[href]) return CATEGORY_BY_HREF[href];
   if (href.includes("converter")) return "Converters";
   return "Pay & Salary";

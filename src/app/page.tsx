@@ -1364,9 +1364,9 @@ export default async function HomePage() {
         </h2>
         <p className="mt-2 max-w-2xl text-base leading-relaxed text-slate-600 dark:text-slate-300">
           Every calculator and converter on the hub in one list —
-          search by name or keyword, or filter by category. The US,
-          Australia and Switzerland tools are in the same list, under
-          their own country sections.
+          search by name or keyword, or filter by category. The
+          Scotland, US, Australia and Switzerland tools are in the
+          same list, under their own country sections.
         </p>
         <div className="mt-6">
           <ToolsDirectory tools={DIRECTORY_TOOLS} />
