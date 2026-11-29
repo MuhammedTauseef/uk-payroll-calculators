@@ -18,6 +18,15 @@ import type { NextConfig } from "next";
  * Hero backgrounds (2026-11-09): the homepage hero crossfades
  * hotlinked Pexels photos (see src/components/HeroCarousel), so
  * img-src gains exactly the Pexels image CDN origin — nothing else.
+ * Council Energy Support Finder (2026-11-29): the finder's postcode
+ * lookup calls the free postcodes.io API from the browser, so
+ * connect-src gains exactly https://api.postcodes.io — its absence
+ * silently blocked the lookup on the live site.
+ * AdSense verification (2026-11-29): the root layout loads the
+ * adsbygoogle library from pagead2.googlesyndication.com on every
+ * page, but script-src never allowed that origin, so the CSP
+ * silently blocked the verification script. script-src gains
+ * exactly that origin; no ad units are placed by the tag.
  */
 const securityHeaders = [
   { key: "X-Content-Type-Options", value: "nosniff" },
@@ -26,7 +35,7 @@ const securityHeaders = [
   {
     key: "Content-Security-Policy",
     value:
-      "default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://*.supabase.co https://images.pexels.com https:; font-src 'self' data:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://www.google-analytics.com https://analytics.google.com https://*.google-analytics.com; frame-ancestors 'self'; base-uri 'self'; form-action 'self'",
+      "default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://pagead2.googlesyndication.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://*.supabase.co https://images.pexels.com https:; font-src 'self' data:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://www.google-analytics.com https://analytics.google.com https://*.google-analytics.com https://api.postcodes.io; frame-ancestors 'self'; base-uri 'self'; form-action 'self'",
   },
 ];
 
