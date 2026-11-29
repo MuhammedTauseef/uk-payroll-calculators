@@ -223,6 +223,12 @@ export const BaseTemplate = (props: {
             <p>
               © {new Date().getFullYear()} {AppConfig.name}.
             </p>
+            <Link
+              href="/sitemap.xml"
+              className="text-slate-700 dark:text-slate-200 transition hover:text-brand-800 dark:hover:text-brand-300"
+            >
+              Sitemap
+            </Link>
           </div>
         </div>
       </footer>
