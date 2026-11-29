@@ -25,7 +25,7 @@ export default function ToolsSidebar() {
       aria-label="All calculators"
       className="sticky top-16 hidden h-[calc(100dvh-4rem)] w-64 shrink-0 self-start overflow-y-auto border-r border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-3 py-5 xl:block"
     >
-      <p className="px-2 text-xs font-semibold tracking-wider text-slate-400 uppercase dark:text-slate-500">
+      <p className="px-2 text-xs font-semibold tracking-wider text-slate-500 uppercase dark:text-slate-400">
         Calculators
       </p>
       {TOOL_CATEGORY_ORDER.map((category) => {
@@ -33,7 +33,7 @@ export default function ToolsSidebar() {
         if (items.length === 0) return null;
         return (
           <div key={category} className="mt-5">
-            <p className="px-2 text-[11px] font-semibold tracking-wider text-slate-400 uppercase dark:text-slate-500">
+            <p className="px-2 text-[11px] font-semibold tracking-wider text-slate-500 uppercase dark:text-slate-400">
               {category}
             </p>
             <ul className="mt-1.5 space-y-0.5">
@@ -47,7 +47,7 @@ export default function ToolsSidebar() {
                       className={
                         active
                           ? "flex items-center gap-2 rounded-lg bg-brand-50 dark:bg-brand-900/30 px-2 py-1.5 text-[13px] font-semibold text-brand-800 dark:text-brand-300"
-                          : "flex items-center gap-2 rounded-lg px-2 py-1.5 text-[13px] font-medium text-slate-600 dark:text-slate-300 transition hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-brand-800 dark:hover:text-brand-300"
+                          : "flex items-center gap-2 rounded-lg px-2 py-1.5 text-[13px] font-medium text-slate-700 dark:text-slate-200 transition hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-brand-800 dark:hover:text-brand-300"
                       }
                     >
                       <span
@@ -67,7 +67,7 @@ export default function ToolsSidebar() {
       })}
 
       <div className="mt-6 border-t border-slate-100 dark:border-slate-800 pt-4">
-        <p className="px-2 text-[11px] font-semibold tracking-wider text-slate-400 uppercase dark:text-slate-500">
+        <p className="px-2 text-[11px] font-semibold tracking-wider text-slate-500 uppercase dark:text-slate-400">
           Guides
         </p>
         <ul className="mt-1.5 space-y-0.5">
@@ -79,7 +79,7 @@ export default function ToolsSidebar() {
                 className={
                   pathname === guide.href
                     ? "block rounded-lg bg-brand-50 dark:bg-brand-900/30 px-2 py-1.5 text-[13px] font-semibold text-brand-800 dark:text-brand-300"
-                    : "block rounded-lg px-2 py-1.5 text-[13px] font-medium text-slate-600 dark:text-slate-300 transition hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-brand-800 dark:hover:text-brand-300"
+                    : "block rounded-lg px-2 py-1.5 text-[13px] font-medium text-slate-700 dark:text-slate-200 transition hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-brand-800 dark:hover:text-brand-300"
                 }
               >
                 {guide.label}
@@ -89,7 +89,7 @@ export default function ToolsSidebar() {
           <li>
             <Link
               href="/blog"
-              className="block rounded-lg px-2 py-1.5 text-[13px] font-medium text-slate-600 dark:text-slate-300 transition hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-brand-800 dark:hover:text-brand-300"
+              className="block rounded-lg px-2 py-1.5 text-[13px] font-medium text-slate-700 dark:text-slate-200 transition hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-brand-800 dark:hover:text-brand-300"
             >
               Blog — all articles
             </Link>

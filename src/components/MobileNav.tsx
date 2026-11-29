@@ -145,7 +145,7 @@ export default function MobileNav() {
                     type="button"
                     aria-expanded={expanded}
                     onClick={() => setOpenGroup(expanded ? "" : group.flag)}
-                    className="flex min-h-11 w-full items-center px-3 pt-2 text-xs font-semibold tracking-wider text-slate-400 uppercase dark:text-slate-500"
+                    className="flex min-h-11 w-full items-center px-3 pt-2 text-xs font-semibold tracking-wider text-slate-500 uppercase dark:text-slate-400"
                   >
                     {group.heading}
                     <Flag

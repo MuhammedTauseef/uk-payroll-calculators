@@ -33,6 +33,32 @@ export const TOOL_CATEGORY_ORDER = [
 ] as const;
 
 /**
+ * Country-first grouping (owner order 29 Nov 2026 — "har tool
+ * apni country mai jay"): every surface that groups tools — the
+ * homepage directory and the footer — renders these country
+ * sections in this order, with the category groups inside the UK
+ * section. A tool's country comes from its category: the four
+ * country categories are countries in their own right, everything
+ * else is UK, so a Scottish tool can never land under the UK
+ * heading.
+ */
+export const COUNTRY_ORDER = [
+  "UK",
+  "Scotland",
+  "US",
+  "Australia",
+  "Switzerland",
+] as const;
+
+export const COUNTRY_FLAGS: Record<string, string> = {
+  UK: "🇬🇧",
+  Scotland: "🏴󠁧󠁢󠁳󠁣󠁴󠁿",
+  US: "🇺🇸",
+  Australia: "🇦🇺",
+  Switzerland: "🇨🇭",
+};
+
+/**
  * Flags shown before the country-category headings in the
  * homepage directory (the Scotland, US, Australia and Switzerland tools
  * sit under their country names; the UK groups sit under the
@@ -94,6 +120,13 @@ export const CATEGORY_BY_HREF: Record<string, string> = {
   "/vat-calculator": "Tax & HMRC",
   "/annuity-calculator": "Money & Finance",
   "/childcare-calculator": "Family & Baby",
+  "/council-energy-support-finder": "Family & Baby",
+  "/child-benefit-calculator": "Family & Baby",
+  "/p11d-calculator": "Business Tools",
+  "/minimum-wage-calculator": "Pay & Salary",
+  "/self-employed-tax-calculator": "Tax & HMRC",
+  "/income-tax-bands": "Tax & HMRC",
+  "/small-employers-relief-calculator": "Business Tools",
   "/adjusted-net-income-calculator": "Tax & HMRC",
   "/tapered-annual-allowance-calculator": "Tax & HMRC",
   "/pension-drawdown-calculator": "Money & Finance",
@@ -134,12 +167,15 @@ export const RELATED_BY_HREF: Record<string, string[]> = {
     "/hourly-rate-converter",
     "/term-time-pay-calculator",
     "/annual-leave-calculator",
+    "/minimum-wage-calculator",
   ],
   "/employer-national-insurance-calculator": [
     "/employer-cost-calculator",
     "/payslip-generator",
     "/ssp-calculator",
     "/umbrella-company-calculator",
+    "/small-employers-relief-calculator",
+    "/p11d-calculator",
   ],
   "/employer-cost-calculator": [
     "/employer-national-insurance-calculator",
@@ -147,6 +183,9 @@ export const RELATED_BY_HREF: Record<string, string[]> = {
     "/redundancy-pay-calculator",
     "/payslip-generator",
     "/cis-deduction-calculator",
+    "/p11d-calculator",
+    "/minimum-wage-calculator",
+    "/small-employers-relief-calculator",
   ],
   "/nhs-maternity-pay-calculator": [
     "/maternity-pay-calculator",
@@ -179,6 +218,7 @@ export const RELATED_BY_HREF: Record<string, string[]> = {
     "/childcare-calculator",
     "/cms-calculator",
     "/neonatal-care-pay-calculator",
+    "/small-employers-relief-calculator",
   ],
   "/maternity-pay-calculator": [
     "/paternity-pay-calculator",
@@ -187,6 +227,8 @@ export const RELATED_BY_HREF: Record<string, string[]> = {
     "/childcare-calculator",
     "/annual-leave-calculator",
     "/neonatal-care-pay-calculator",
+    "/small-employers-relief-calculator",
+    "/child-benefit-calculator",
   ],
   "/shared-parental-leave-calculator": [
     "/maternity-pay-calculator",
@@ -194,12 +236,14 @@ export const RELATED_BY_HREF: Record<string, string[]> = {
     "/childcare-calculator",
     "/adjusted-net-income-calculator",
     "/neonatal-care-pay-calculator",
+    "/small-employers-relief-calculator",
   ],
   "/neonatal-care-pay-calculator": [
     "/maternity-pay-calculator",
     "/paternity-pay-calculator",
     "/shared-parental-leave-calculator",
     "/ssp-calculator",
+    "/small-employers-relief-calculator",
   ],
   "/redundancy-pay-calculator": [
     "/notice-period-calculator",
@@ -236,6 +280,7 @@ export const RELATED_BY_HREF: Record<string, string[]> = {
     "/hourly-rate-converter",
     "/reverse-salary-calculator",
     "/monthly-salary-calculator",
+    "/income-tax-bands",
   ],
   "/pay-rise-calculator": [
     "/40k-after-tax-uk",
@@ -254,6 +299,7 @@ export const RELATED_BY_HREF: Record<string, string[]> = {
     "/reverse-salary-calculator",
     "/second-job-tax-calculator",
     "/bonus-tax-calculator",
+    "/income-tax-bands",
   ],
   "/reverse-salary-calculator": [
     "/payslip-calculator",
@@ -270,6 +316,7 @@ export const RELATED_BY_HREF: Record<string, string[]> = {
     "/student-loan-repayment-calculator",
     "/salary-sacrifice-calculator",
     "/salary-comparison-calculator",
+    "/income-tax-bands",
   ],
   "/monthly-salary-calculator": [
     "/payslip-calculator",
@@ -292,6 +339,8 @@ export const RELATED_BY_HREF: Record<string, string[]> = {
     "/pay-rise-calculator",
     "/salary-comparison-calculator",
     "/bonus-tax-calculator",
+    "/p11d-calculator",
+    "/income-tax-bands",
   ],
   "/student-loan-repayment-calculator": [
     "/40k-after-tax-uk",
@@ -299,6 +348,7 @@ export const RELATED_BY_HREF: Record<string, string[]> = {
     "/payslip-calculator",
     "/salary-sacrifice-calculator",
     "/salary-comparison-calculator",
+    "/self-employed-tax-calculator",
   ],
   "/umbrella-company-calculator": [
     "/ir35-calculator",
@@ -320,6 +370,7 @@ export const RELATED_BY_HREF: Record<string, string[]> = {
     "/pay-rise-calculator",
     "/marriage-allowance-calculator",
     "/second-job-tax-calculator",
+    "/p11d-calculator",
   ],
   "/annual-leave-calculator": [
     "/pro-rata-holiday-calculator",
@@ -350,6 +401,7 @@ export const RELATED_BY_HREF: Record<string, string[]> = {
     "/pro-rata-salary-calculator",
     "/40k-after-tax-uk",
     "/day-rate-calculator",
+    "/minimum-wage-calculator",
   ],
   "/ir35-calculator": [
     "/umbrella-company-calculator",
@@ -359,6 +411,7 @@ export const RELATED_BY_HREF: Record<string, string[]> = {
     "/side-hustle-tax-calculator-uk",
     "/dividend-tax-calculator",
     "/cis-deduction-calculator",
+    "/self-employed-tax-calculator",
   ],
   "/cis-deduction-calculator": [
     "/ir35-calculator",
@@ -382,9 +435,64 @@ export const RELATED_BY_HREF: Record<string, string[]> = {
   ],
   "/childcare-calculator": [
     "/cms-calculator",
+    "/council-energy-support-finder",
     "/maternity-pay-calculator",
     "/paternity-pay-calculator",
     "/term-time-pay-calculator",
+    "/child-benefit-calculator",
+  ],
+  "/council-energy-support-finder": [
+    "/childcare-calculator",
+    "/cms-calculator",
+    "/marriage-allowance-calculator",
+    "/40k-after-tax-uk",
+    "/child-benefit-calculator",
+  ],
+  "/p11d-calculator": [
+    "/employer-cost-calculator",
+    "/employer-national-insurance-calculator",
+    "/salary-sacrifice-calculator",
+    "/hmrc-tax-code-checker",
+    "/income-tax-bands",
+    "/small-employers-relief-calculator",
+  ],
+  "/minimum-wage-calculator": [
+    "/hourly-rate-converter",
+    "/pro-rata-salary-calculator",
+    "/salary-sacrifice-calculator",
+    "/employer-cost-calculator",
+    "/payslip-calculator",
+  ],
+  "/child-benefit-calculator": [
+    "/adjusted-net-income-calculator",
+    "/childcare-calculator",
+    "/cms-calculator",
+    "/council-energy-support-finder",
+    "/maternity-pay-calculator",
+  ],
+  "/self-employed-tax-calculator": [
+    "/side-hustle-tax-calculator-uk",
+    "/free-invoice-generator-uk",
+    "/ir35-calculator",
+    "/day-rate-calculator",
+    "/income-tax-bands",
+    "/student-loan-repayment-calculator",
+  ],
+  "/income-tax-bands": [
+    "/payslip-calculator",
+    "/40k-after-tax-uk",
+    "/adjusted-net-income-calculator",
+    "/salary-calculator-scotland",
+    "/self-employed-tax-calculator",
+    "/salary-sacrifice-calculator",
+  ],
+  "/small-employers-relief-calculator": [
+    "/maternity-pay-calculator",
+    "/paternity-pay-calculator",
+    "/employer-national-insurance-calculator",
+    "/employer-cost-calculator",
+    "/neonatal-care-pay-calculator",
+    "/shared-parental-leave-calculator",
   ],
   "/adjusted-net-income-calculator": [
     "/tapered-annual-allowance-calculator",
@@ -392,6 +500,8 @@ export const RELATED_BY_HREF: Record<string, string[]> = {
     "/salary-sacrifice-calculator",
     "/40k-after-tax-uk",
     "/pension-drawdown-calculator",
+    "/child-benefit-calculator",
+    "/income-tax-bands",
   ],
   "/tapered-annual-allowance-calculator": [
     "/adjusted-net-income-calculator",
@@ -406,9 +516,11 @@ export const RELATED_BY_HREF: Record<string, string[]> = {
   ],
   "/cms-calculator": [
     "/childcare-calculator",
+    "/council-energy-support-finder",
     "/maternity-pay-calculator",
     "/paternity-pay-calculator",
     "/40k-after-tax-uk",
+    "/child-benefit-calculator",
   ],
   "/stone-to-kg-converter": [
     "/kg-to-stone-converter",
@@ -519,6 +631,7 @@ export const RELATED_BY_HREF: Record<string, string[]> = {
     "/employer-cost-calculator",
     "/free-invoice-generator-uk",
     "/side-hustle-tax-calculator-uk",
+    "/self-employed-tax-calculator",
   ],
   "/free-invoice-generator-uk": [
     "/payslip-generator",
@@ -527,6 +640,7 @@ export const RELATED_BY_HREF: Record<string, string[]> = {
     "/umbrella-company-calculator",
     "/side-hustle-tax-calculator-uk",
     "/cis-deduction-calculator",
+    "/self-employed-tax-calculator",
   ],
   "/marriage-allowance-calculator": [
     "/hmrc-tax-code-checker",
@@ -540,6 +654,7 @@ export const RELATED_BY_HREF: Record<string, string[]> = {
     "/ir35-calculator",
     "/hmrc-tax-code-checker",
     "/second-job-tax-calculator",
+    "/self-employed-tax-calculator",
   ],
   "/second-job-tax-calculator": [
     "/side-hustle-tax-calculator-uk",
@@ -625,6 +740,13 @@ const KEYWORDS_BY_HREF: Record<string, string> = {
   "/adjusted-net-income-calculator": "adjusted net income ani 100k tax trap child benefit charge personal allowance grossed up pension gift aid",
   "/tapered-annual-allowance-calculator": "tapered annual allowance pension taper threshold income adjusted income carry forward mpaa high earner pension tax",
   "/childcare-calculator": "childcare tax free childcare hours funding",
+  "/council-energy-support-finder": "council energy support finder crisis payment crisis and resilience fund household energy payment 100 energy payment council tax band discretionary fund local council help cost of living",
+  "/child-benefit-calculator": "child benefit calculator high income child benefit charge hicbc 60000 adjusted net income opt out national insurance credits",
+  "/p11d-calculator": "p11d calculator benefit in kind bik company car tax class 1a p11d(b) taxable benefits payrolling benefits",
+  "/minimum-wage-calculator": "minimum wage calculator uk national living wage underpaid check employer arrears accommodation offset salary sacrifice",
+  "/self-employed-tax-calculator": "self employed tax calculator sole trader class 4 class 2 payments on account trading allowance self assessment scotland",
+  "/income-tax-bands": "income tax bands uk which tax band am i in 60% tax trap personal allowance taper scotland bands higher rate",
+  "/small-employers-relief-calculator": "small employers relief calculator 45000 test 109% reclaim statutory maternity pay smp claim back eps advance funding",
   "/pension-drawdown-calculator": "pension drawdown flexi access income",
   "/cms-calculator": "child maintenance service cms child support",
   "/stone-to-kg-converter": "stone to kg kilograms weight",
@@ -647,12 +769,491 @@ const KEYWORDS_BY_HREF: Record<string, string> = {
     "switzerland salary net gross tax canton zurich zug",
 };
 
+/**
+ * Homepage/directory card copy per tool (owner order 29 Nov 2026:
+ * the registry is the single source of truth — a tool added to
+ * AppConfig.nav, with its category in CATEGORY_BY_HREF above,
+ * appears in the homepage directory, the footer categories, the
+ * sidebar and the search automatically; this record only carries
+ * the longer card wording. Entries for the tools that were on the
+ * homepage before the registry migration keep their exact
+ * original strings; the seven tools added on 29 Nov 2026 use
+ * their page metadata descriptions. A tool with no entry here
+ * still appears everywhere, with the nav label as its card title
+ * and a generic link line — add its copy here when it is written.
+ */
+export interface ToolCardCopy {
+  title: string;
+  description: string;
+  audience: string;
+  linkText: string;
+}
+
+export const CARD_COPY_BY_HREF: Record<string, ToolCardCopy> = {
+  "/ssp-calculator": {
+    title: "SSP Calculator",
+    description: "Work out Statutory Sick Pay under the April 2026 rules — the lower of £123.25 a week or 80% of average weekly earnings.",
+    audience: "Payable from the first full day of sickness.",
+    linkText: "Open the SSP calculator →",
+  },
+  "/notice-period-calculator": {
+    title: "Notice Period Calculator",
+    description: "Work out the statutory minimum notice for employers and employees under the Employment Rights Act 1996, and compare it with the contract period.",
+    audience: "Finds the earliest last working day.",
+    linkText: "Open the notice period calculator →",
+  },
+  "/pro-rata-salary-calculator": {
+    title: "Pro Rata Salary Calculator",
+    description: "Work out part-time pay from the full-time salary, by hours or days per week: pro-rata annual, monthly and weekly pay, and the FTE fraction.",
+    audience: "Also works out pro-rata holiday entitlement in days.",
+    linkText: "Open the pro-rata calculator →",
+  },
+  "/employer-national-insurance-calculator": {
+    title: "Employer National Insurance Calculator",
+    description: "Work out employer Class 1 NICs on a salary — 15% on earnings above the £5,000 Secondary Threshold (2026/27 rates), with the Employment Allowance.",
+    audience: "Also shows the total cost of employing someone.",
+    linkText: "Open the employer NI calculator →",
+  },
+  "/employer-cost-calculator": {
+    title: "Employer Cost Calculator",
+    description: "What a salary really costs the employer: gross pay plus employer National Insurance at 15% above the £5,000 Secondary Threshold and workplace pension on qualifying earnings.",
+    audience: "The total cost of employing, per year and per month.",
+    linkText: "Open the employer cost calculator →",
+  },
+  "/p11d-calculator": {
+    title: "P11D Calculator",
+    description: "Work out the taxable value of company cars, vans, medical insurance and other benefits in kind, the tax the employee pays, and the employer's total Class 1A National Insurance at the 2026/27 rate of 15%.",
+    audience: "Adds up every benefit for the P11D(b) total, not just one at a time.",
+    linkText: "Open the P11D calculator →",
+  },
+  "/small-employers-relief-calculator": {
+    title: "Small Employers' Relief Calculator",
+    description: "Run the £45,000 National Insurance test and see what you reclaim on maternity, paternity, adoption, shared parental, bereavement and neonatal pay — 109% if you qualify, 92% if not, in pounds, with the advance funding route explained.",
+    audience: "Covers maternity, paternity, adoption, shared parental, bereavement and neonatal pay.",
+    linkText: "Open the small employers' relief calculator →",
+  },
+  "/nhs-maternity-pay-calculator": {
+    title: "NHS Maternity Pay Calculator",
+    description: "Maternity pay under Agenda for Change — 8 weeks at full pay, 18 weeks at half pay plus SMP, 13 weeks at SMP — or Statutory Maternity Pay only.",
+    audience: "Worked out stage by stage from your salary.",
+    linkText: "Open the maternity pay calculator →",
+  },
+  "/nhs-pay-calculator": {
+    title: "NHS Pay Calculator",
+    description: "NHS pay on the 2025/26 Agenda for Change scales for England: pick your band and pay step for annual, monthly, weekly and hourly pay.",
+    audience: "Plus an estimated take-home after NHS pension, tax and NI.",
+    linkText: "Open the NHS pay calculator →",
+  },
+  "/teaching-pay-calculator": {
+    title: "Teaching Pay Calculator",
+    description: "Teacher take-home pay on the STPCD scales for England: every pay point in all four regions for 2025/26 and 2026/27, with TLR and SEN allowances, Teachers' Pension tiers, your own tax code and student loans.",
+    audience: "M1 starts at £34,069, worth £2,169.37 a month after deductions.",
+    linkText: "Open the teaching pay calculator →",
+  },
+  "/paternity-pay-calculator": {
+    title: "Paternity Pay Calculator",
+    description: "Statutory Paternity Pay for one or two weeks of leave: the lower of £194.32 a week or 90% of average weekly earnings.",
+    audience: "The two weeks can be taken together or separately.",
+    linkText: "Open the paternity pay calculator →",
+  },
+  "/maternity-pay-calculator": {
+    title: "Maternity Pay Calculator",
+    description: "Statutory Maternity Pay from your salary and due date: 6 weeks at 90% of average weekly earnings, then 33 weeks at £194.32 — £10,151.02 in total on a £36,000 salary.",
+    audience: "With eligibility checks, your key dates and a month-by-month breakdown.",
+    linkText: "Open the maternity pay calculator →",
+  },
+  "/shared-parental-leave-calculator": {
+    title: "Shared Parental Leave Calculator",
+    description: "Plan shared parental leave from your due date: both parents' blocks with real dates, the 8-week notice deadline for each block, the first-birthday cut-off, and shared parental pay at £194.32 a week in 2026/27.",
+    audience: "Shows the pool the mother creates (up to 50 weeks of leave, 37 of pay), what each parent gets, and whether sharing costs the household anything.",
+    linkText: "Open the shared parental leave calculator →",
+  },
+  "/neonatal-care-pay-calculator": {
+    title: "Neonatal Care Pay Calculator",
+    description: "Statutory Neonatal Care Pay for babies born on or after 6 April 2025: one week of leave and pay for every full week in neonatal care, up to 12 weeks, at £194.32 a week or 90% of earnings if lower.",
+    audience: "With the 26-week service and earnings tests, your 68-week deadline and what your employer can reclaim.",
+    linkText: "Open the neonatal care pay calculator →",
+  },
+  "/redundancy-pay-calculator": {
+    title: "Redundancy Pay Calculator",
+    description: "Statutory redundancy pay worked out year by year from your dates of birth and employment: the £751 weekly pay cap, the age bands and your notice pay.",
+    audience: "Also shows how your package sits against the £30,000 tax-free limit.",
+    linkText: "Open the redundancy pay calculator →",
+  },
+  "/pilon-calculator": {
+    title: "PILON & PENP Calculator",
+    description: "Pay in lieu of notice and termination payments taxed the HMRC way: post-employment notice pay from the ((BP × D) ÷ P) − T formula, taxed as earnings, with what is left measured against the £30,000 exemption.",
+    audience: "For anyone leaving a job with notice unworked — or settling a package.",
+    linkText: "Open the PILON calculator →",
+  },
+  "/holiday-pay-calculator": {
+    title: "Holiday Pay Calculator",
+    description: "Holiday pay in pounds, not just days: a week's pay for regular staff, average pay over 52 weeks when pay varies, the 12.07% accrual for irregular-hours workers and rolled-up holiday pay.",
+    audience: "Also works out the (A × B) − C payment owed when a job ends.",
+    linkText: "Open the holiday pay calculator →",
+  },
+  "/40k-after-tax-uk": {
+    title: "£40k After Tax UK",
+    description: "Take-home pay on a £40,000 salary in 2026/27 — £32,319.60 a year after Income Tax and National Insurance.",
+    audience: "The calculator works for any salary you enter.",
+    linkText: "Open the take-home calculator →",
+  },
+  "/payslip-generator": {
+    title: "Payslip Generator",
+    description: "Create a UK payslip from an employer name, an employee name, the gross pay and a tax code, with Income Tax and employee National Insurance worked out monthly or weekly.",
+    audience: "Ready to print or save as a PDF.",
+    linkText: "Open the payslip generator →",
+  },
+  "/free-invoice-generator-uk": {
+    title: "Free Invoice Generator UK",
+    description: "Build a UK invoice in your browser — your details, your client, lines with VAT at 20%, 5% or 0%, an optional discount and a CIS deduction taken from the labour only.",
+    audience: "Print it or save it as a PDF. No sign-up, and your data never leaves your browser.",
+    linkText: "Open the invoice generator →",
+  },
+  "/hmrc-tax-code-checker": {
+    title: "Tax Code Checker",
+    description: "Check what your tax code means — 1257L, BR, D0, 0T, a K code or an emergency W1/M1 ending: the tax-free allowance it gives you and what each part stands for.",
+    audience: "Also shows how much more or less tax it takes than the standard 1257L on your salary.",
+    linkText: "Open the tax code checker →",
+  },
+  "/marriage-allowance-calculator": {
+    title: "Marriage Allowance Calculator",
+    description: "Check whether transferring £1,260 of Personal Allowance to your spouse or civil partner saves you tax — the real couple figure, both sides of the transfer worked.",
+    audience: "Includes backdating to 2022/23, worth up to £1,008 on top of this year's £252.",
+    linkText: "Open the marriage allowance calculator →",
+  },
+  "/side-hustle-tax-calculator-uk": {
+    title: "Side Hustle Tax Calculator UK",
+    description: "Work out the extra tax on a second income for 2025/26 — your salary plus the side profit through the real bands, with the £1,000 trading allowance or your expenses, whichever saves more, and Class 4 NI where it applies.",
+    audience: "Shows the amount to set aside and what you keep. For Etsy, Vinted, freelancing and evening work alongside a job.",
+    linkText: "Open the side hustle tax calculator →",
+  },
+  "/self-employed-tax-calculator": {
+    title: "Self Employed Tax Calculator",
+    description: "Enter turnover and expenses to see your 2026/27 Income Tax, Class 4 National Insurance, Class 2 position and student loan — plus the true first-year total with payments on account, and Scottish rates if you pay tax in Scotland.",
+    audience: "Scottish rates included if you pay tax in Scotland.",
+    linkText: "Open the self employed tax calculator →",
+  },
+  "/second-job-tax-calculator": {
+    title: "Second Job Tax Calculator",
+    description: "Two PAYE jobs taxed the way HMRC does it for 2026/27 — Income Tax on the two salaries added together with one Personal Allowance, National Insurance worked out per job, and a payslip view showing what BR and D0 codes really deduct.",
+    audience: "Leads with what you keep from the second job — per £100 and per month — plus any refund the payslips are heading for.",
+    linkText: "Open the second job tax calculator →",
+  },
+  "/salary-comparison-calculator": {
+    title: "Salary Comparison Calculator",
+    description: "Compare two salaries after tax for 2026/27, side by side — take-home a year, a month, a week and an hour, how much of the rise you actually keep, and the marginal rate at the new salary.",
+    audience: "Compares total reward too — employer pension included — and names the £100,000–£125,140 60% tax trap when a salary lands in it.",
+    linkText: "Open the salary comparison calculator →",
+  },
+  "/dividend-tax-calculator": {
+    title: "Dividend Tax Calculator",
+    description: "Work out the tax on your dividends for 2026/27 the way HMRC stacks it — Personal Allowance first, the £500 dividend allowance inside the bands, then 10.75%, 35.75% and 39.35% slice by slice, with the full breakdown shown.",
+    audience: "Includes the salary-and-dividend optimiser: give it the company profit and it finds the split that leaves the most in your pocket, Corporation Tax included.",
+    linkText: "Open the dividend tax calculator →",
+  },
+  "/corporation-tax-calculator": {
+    title: "Corporation Tax Calculator",
+    description: "Work out your company's Corporation Tax for 2026/27 — 19% up to £50,000, 25% from £250,000 and Marginal Relief in between with the (upper limit − profit) × 3/200 formula shown on your own numbers, limits divided by your associated companies.",
+    audience: "Builds taxable profit from the accounts figure, then gives the bill, the effective rate, the profit after tax, your pay and CT600 filing deadlines and the monthly amount to set aside. It is also the limited company tax calculator — the same tax, one page.",
+    linkText: "Open the corporation tax calculator →",
+  },
+  "/adjusted-net-income-calculator": {
+    title: "Adjusted Net Income Calculator",
+    description: "Work out your adjusted net income (ANI) — total taxable income less grossed-up pension contributions and Gift Aid — and what it does to your Child Benefit charge and Personal Allowance at the £100k tax trap.",
+    audience: "Shows where you land against the £60,000, £80,000, £100,000 and £125,140 lines, and the extra pension contribution that brings you back under £100,000.",
+    linkText: "Open the adjusted net income calculator →",
+  },
+  "/income-tax-bands": {
+    title: "Income Tax Bands",
+    description: "See exactly which UK income tax band you are in for 2026/27: enter your income and watch it split across the bands, with the full England and Scotland tables, the £100,000 Personal Allowance taper and the 60% tax trap on your own figures.",
+    audience: "Shows the £100,000 Personal Allowance taper and the 60% tax trap on your own figures.",
+    linkText: "Open the income tax bands calculator →",
+  },
+  "/tapered-annual-allowance-calculator": {
+    title: "Tapered Annual Allowance Calculator",
+    description: "Work out your threshold income and adjusted income from your pay and pension inputs — then your tapered annual allowance, carry forward from the last three years, and the personal contribution that switches the taper off.",
+    audience: "For 2025/26 and 2026/27, with the £10,000 MPAA comparison if you have flexibly accessed a pension, and the tax charge on any excess.",
+    linkText: "Open the tapered annual allowance calculator →",
+  },
+  "/annual-leave-calculator": {
+    title: "Annual Leave Calculator",
+    description: "Work out statutory holiday entitlement: 5.6 weeks a year in your own working days — 28 days on a five-day week, pro-rata part-time, part-year starters, and the 12.07% accrual for irregular-hours workers.",
+    audience: "Less the leave already taken.",
+    linkText: "Open the annual leave calculator →",
+  },
+  "/nhs-annual-leave-calculator": {
+    title: "NHS Annual Leave Calculator",
+    description: "NHS annual leave under Agenda for Change: 27, 29 or 33 days plus public holidays by length of service, in days and hours.",
+    audience: "Pro-rata for part-time staff, starters and leavers, for all four nations.",
+    linkText: "Open the NHS annual leave calculator →",
+  },
+  "/overtime-calculator": {
+    title: "Overtime Calculator",
+    description: "Work out overtime pay at the rate in your contract — flat, time and a quarter, time and a half or double time — from an hourly rate or a salary.",
+    audience: "Includes a National Minimum Wage check on your average pay.",
+    linkText: "Open the overtime calculator →",
+  },
+  "/minimum-wage-calculator": {
+    title: "Minimum Wage Calculator",
+    description: "Check hourly pay or a salary against the April 2026 minimum wage rates, including deductions, salary sacrifice and the accommodation offset — with the shortfall, arrears owed, and the employer's full top-up cost.",
+    audience: "Shows the shortfall, any arrears owed, and the employer's full cost of putting it right.",
+    linkText: "Open the minimum wage calculator →",
+  },
+  "/hourly-rate-converter": {
+    title: "Hourly Rate Converter",
+    description: "Convert an hourly rate to a salary — and a salary back to an hourly rate — at your actual hours and weeks.",
+    audience: "Monthly and weekly figures shown alongside.",
+    linkText: "Open the hourly rate converter →",
+  },
+  "/day-rate-calculator": {
+    title: "Day Rate Calculator",
+    description: "Turn a contractor day rate into a yearly, monthly and hourly figure — or a salary into the day rate it needs — on your own billable days.",
+    audience: "With a take-home estimate on the 2026/27 tax rules, and the benefits uplift shown, not hidden.",
+    linkText: "Open the day rate calculator →",
+  },
+  "/ir35-calculator": {
+    title: "IR35 Calculator",
+    description: "Check whether a contract is inside or outside IR35 from eight questions about control, substitution and the other status factors.",
+    audience: "Then compare inside vs outside take-home pay on your day rate.",
+    linkText: "Open the IR35 calculator →",
+  },
+  "/cis-deduction-calculator": {
+    title: "CIS Deduction Calculator",
+    description: "Work out a Construction Industry Scheme deduction: 20% of the labour element for a verified subcontractor, 30% if unverified, 0% with gross payment status — materials, plant hire and VAT are never deducted from.",
+    audience: "With the CIS300 deadlines, the reclaim routes and the April 2026 changes.",
+    linkText: "Open the CIS deduction calculator →",
+  },
+  "/salary-calculator-scotland": {
+    title: "Salary Calculator Scotland",
+    description: "Take-home pay on Scotland's six Income Tax bands for 2026/27 — starter 19%, intermediate 21%, higher 42% from £43,663 — with your tax shown band by band.",
+    audience: "With the exact point where Scotland starts costing more than England: £33,494.",
+    linkText: "Open the Scotland salary calculator →",
+  },
+  "/monthly-salary-calculator": {
+    title: "Monthly Salary Calculator",
+    description: "Enter your pay per month, per year or per week and see the monthly take-home pay for 2026/27 after Income Tax and National Insurance, broken down month by month.",
+    audience: "Built on the same engine as the payslip calculator, so the two can never disagree.",
+    linkText: "Open the monthly salary calculator →",
+  },
+  "/vat-calculator": {
+    title: "VAT Calculator UK",
+    description: "Add VAT to a net price or strip it out of a gross price at 20%, 5% or 0%.",
+    audience: "The UK VAT rates, the manual formulas and the VAT fraction explained.",
+    linkText: "Open the VAT calculator →",
+  },
+  "/annuity-calculator": {
+    title: "Annuity Calculator UK",
+    description: "Estimate the guaranteed income a pension pot buys at 55 to 75 — single or joint life, level or rising payments, guarantee periods.",
+    audience: "The full annuity rate table is printed, not hidden.",
+    linkText: "Open the annuity calculator →",
+  },
+  "/childcare-calculator": {
+    title: "Childcare Calculator UK",
+    description: "Work out your Tax-Free Childcare top-up per child — up to £2,000 a year, £4,000 if disabled — and what to pay in each month.",
+    audience: "Also checks whether the £100,000 rule or the minimum-earnings check stops your claim.",
+    linkText: "Open the childcare calculator →",
+  },
+  "/child-benefit-calculator": {
+    title: "Child Benefit Calculator",
+    description: "Work out how much Child Benefit your family gets per week, month and year, and the High Income Child Benefit Charge at incomes between £60,000 and £80,000 — with both partners' incomes, pension and Gift Aid deductions, and the claim or opt-out choice compared.",
+    audience: "Compares claiming, stopping the payments and not claiming, National Insurance credits included.",
+    linkText: "Open the child benefit calculator →",
+  },
+  "/council-energy-support-finder": {
+    title: "Council Energy Support Finder",
+    description: "Enter your postcode to find your council, check the £100 Household Energy Payment against the official rules, and get your council's Crisis Payment criteria, application link, phone number and deadlines.",
+    audience: "With the apply link, phone number and deadlines for your own council.",
+    linkText: "Open the energy support finder →",
+  },
+  "/pension-drawdown-calculator": {
+    title: "Pension Drawdown Calculator UK",
+    description: "See how long your pension pot lasts in drawdown, year by year, with 2026/27 tax, the 25% tax-free amount and the State Pension alongside.",
+    audience: "Also finds the withdrawal that lasts to 95.",
+    linkText: "Open the drawdown calculator →",
+  },
+  "/pro-rata-holiday-calculator": {
+    title: "Pro Rata Holiday Calculator",
+    description: "Holiday entitlement for part-time staff and mid-year starters or leavers: the full-time entitlement pro-rated by days worked, in days and hours.",
+    audience: "Checked against the statutory 5.6-week floor.",
+    linkText: "Open the pro-rata holiday calculator →",
+  },
+  "/term-time-pay-calculator": {
+    title: "Term Time Pay Calculator",
+    description: "Term-time-only pay from the full-time salary — working weeks plus the statutory holiday uplift most calculators miss.",
+    audience: "Shown per year, per month and per week.",
+    linkText: "Open the term-time pay calculator →",
+  },
+  "/payslip-calculator": {
+    title: "Payslip Calculator",
+    description: "What your monthly payslip will show: gross pay, tax from your tax code, National Insurance, pension and student loan.",
+    audience: "Line by line, before payday.",
+    linkText: "Open the payslip calculator →",
+  },
+  "/reverse-salary-calculator": {
+    title: "Required Salary Calculator",
+    description: "The reverse salary calculator: name the take-home pay you need — or build it from your rent, bills and savings goal — and see the gross salary that produces it in 2026/27.",
+    audience: "Solved to the penny, with the full breakdown at that salary.",
+    linkText: "Open the required salary calculator →",
+  },
+  "/pay-rise-calculator": {
+    title: "Pay Rise Calculator",
+    description: "Enter a rise as a percentage, an amount or a target salary — and see the extra take-home pay after tax, National Insurance, pension and student loan.",
+    audience: "Not just the gross headline.",
+    linkText: "Open the pay rise calculator →",
+  },
+  "/bonus-tax-calculator": {
+    title: "Bonus Tax Calculator",
+    description: "There is no special bonus tax rate — a bonus is taxed where it lands on your salary. See the Income Tax, National Insurance and student loan on yours, including the 60% trap over £100,000.",
+    audience: "And what paying some of it into a pension instead would save.",
+    linkText: "Open the bonus tax calculator →",
+  },
+  "/salary-sacrifice-calculator": {
+    title: "Salary Sacrifice Calculator",
+    description: "What sacrificing salary into a pension saves in tax AND National Insurance — the cost per £1 in the pension.",
+    audience: "The employer NI saving shown on top.",
+    linkText: "Open the salary sacrifice calculator →",
+  },
+  "/student-loan-repayment-calculator": {
+    title: "Student Loan Repayment Calculator",
+    description: "What you repay each month and year on Plans 1, 2, 4 and 5 and the Postgraduate Loan.",
+    audience: "At the 2026/27 GOV.UK thresholds.",
+    linkText: "Open the student loan calculator →",
+  },
+  "/umbrella-company-calculator": {
+    title: "Umbrella Company Calculator",
+    description: "Take-home pay from the assignment rate, with every deduction shown.",
+    audience: "Margin, employer NI, apprenticeship levy, holiday pay, tax and NI.",
+    linkText: "Open the umbrella calculator →",
+  },
+  "/capital-gains-tax-calculator": {
+    title: "Capital Gains Tax Calculator",
+    description: "The tax on a gain at the 2026/27 rates — £3,000 allowance, 18% inside the basic-rate band, 24% above.",
+    audience: "Uses GOV.UK's own method and examples.",
+    linkText: "Open the capital gains calculator →",
+  },
+  "/stone-to-kg-converter": {
+    title: "Stone to Kg Converter",
+    description: "Stones and pounds into kilograms — enter both parts for the exact figure, with the formula.",
+    audience: "The full conversion table from 1 to 60 stone, half-stone combinations included.",
+    linkText: "Open the stone to kg converter →",
+  },
+  "/kg-to-stone-converter": {
+    title: "Kg to Stone Converter",
+    description: "Kilograms split into stones and pounds — 76 kg is 11 st 13.6 lb — with the formula.",
+    audience: "A kilogram-by-kilogram table from 40 to 150 kg.",
+    linkText: "Open the kg to stone converter →",
+  },
+  "/miles-to-km-converter": {
+    title: "Miles to Km Converter",
+    description: "Miles to kilometres and back again, with the 5K, 10K and marathon distances worked out.",
+    audience: "The full 1–100 mile table included.",
+    linkText: "Open the miles to km converter →",
+  },
+  "/cm-to-inches-converter": {
+    title: "Cm to Inches Converter",
+    description: "Centimetres to inches — and to feet and inches for heights — with the formula.",
+    audience: "A full table from 1 to 200 cm.",
+    linkText: "Open the cm to inches converter →",
+  },
+  "/litres-to-gallons-converter": {
+    title: "Litres to Gallons Converter",
+    description: "Litres into UK imperial gallons for fuel and mpg figures — with US gallons shown separately.",
+    audience: "The full 1–100 litre table included.",
+    linkText: "Open the litres to gallons converter →",
+  },
+  "/cms-calculator": {
+    title: "CMS Calculator",
+    description: "Child maintenance under the Child Maintenance Service: the weekly figure on the standard rates from the paying parent's gross income.",
+    audience: "For the Direct Pay and Collect & Pay arrangements.",
+    linkText: "Open the CMS calculator →",
+  },
+  "/us/texas-paycheck-calculator": {
+    title: "Texas Paycheck Calculator",
+    description: "Net pay on a Texas salary or hourly wage under the 2026 IRS rules: federal income tax withholding, Social Security and Medicare worked out line by line.",
+    audience: "A Texas state income tax line of exactly $0, because Texas has none.",
+    linkText: "Open the Texas paycheck calculator →",
+  },
+  "/us/ohio-paycheck-calculator": {
+    title: "Ohio Paycheck Calculator",
+    description: "Net pay on an Ohio salary or hourly wage under the 2026 rules: federal tax and FICA, and the Ohio HB 96 flat tax (0% on the first $26,050, then 2.75%).",
+    audience: "Plus your city income tax and school district tax where they apply.",
+    linkText: "Open the Ohio paycheck calculator →",
+  },
+  "/us/colorado-paycheck-calculator": {
+    title: "Colorado Paycheck Calculator",
+    description: "Net pay on a Colorado salary under the 2026 rules: federal tax and FICA, the flat 4.40% state tax on federal taxable income, and the 0.44% employee FAMLI premium.",
+    audience: "Plus the Denver head tax if you work in Denver.",
+    linkText: "Open the Colorado paycheck calculator →",
+  },
+  "/us/arizona-paycheck-calculator": {
+    title: "Arizona Paycheck Calculator",
+    description: "Net pay on an Arizona salary under the 2026 rules: federal tax and FICA plus Arizona's flat 2.5% income tax — the lowest flat rate in the country — after the state standard deduction.",
+    audience: "No city or local income tax anywhere in Arizona.",
+    linkText: "Open the Arizona paycheck calculator →",
+  },
+  "/us/florida-paycheck-calculator": {
+    title: "Florida Paycheck Calculator",
+    description: "Net pay on a Florida salary under the 2026 rules: federal income tax, Social Security and Medicare only — Florida has no state income tax, so the state line is exactly $0.",
+    audience: "See what the missing state tax is worth against a taxed state.",
+    linkText: "Open the Florida paycheck calculator →",
+  },
+  "/us/illinois-paycheck-calculator": {
+    title: "Illinois Paycheck Calculator",
+    description: "Net pay on an Illinois salary under the 2026 rules: federal tax and FICA plus the flat 4.95% state tax after the $2,925 personal exemption — and no Chicago city tax.",
+    audience: "Set your IL-W-4 exemption count for an exact figure.",
+    linkText: "Open the Illinois paycheck calculator →",
+  },
+  "/us/north-carolina-paycheck-calculator": {
+    title: "North Carolina Paycheck Calculator",
+    description: "Net pay on a North Carolina salary under the 2026 rules: federal tax and FICA plus the flat 3.99% state tax after NC's own standard deduction and the child deduction.",
+    audience: "Parents: the per-child deduction is modelled, not skipped.",
+    linkText: "Open the North Carolina paycheck calculator →",
+  },
+  "/us/pennsylvania-paycheck-calculator": {
+    title: "Pennsylvania Paycheck Calculator",
+    description: "Net pay on a Pennsylvania salary under the 2026 rules: federal tax and FICA, the 3.07% state tax, your local earned income tax, and the 0.07% employee UC contribution.",
+    audience: "Philadelphia wage-tax presets included — resident and non-resident.",
+    linkText: "Open the Pennsylvania paycheck calculator →",
+  },
+  "/us/new-jersey-paycheck-calculator": {
+    title: "New Jersey Paycheck Calculator",
+    description: "Net pay on a New Jersey salary under the 2026 rules: federal tax and FICA, the graduated NJ income tax, and the UI, TDI and FLI worker contributions at the official 2026 rates and caps.",
+    audience: "All eight lines of a real NJ stub, including the capped ones.",
+    linkText: "Open the New Jersey paycheck calculator →",
+  },
+  "/us/oregon-paycheck-calculator": {
+    title: "Oregon Paycheck Calculator",
+    description: "Net pay on an Oregon salary under the 2026 rules: federal tax and FICA, Oregon income tax with the federal tax subtraction, the 0.1% statewide transit tax and 0.6% Paid Leave Oregon.",
+    audience: "The federal subtraction most calculators skip — worth about $678 a year at $75,000.",
+    linkText: "Open the Oregon paycheck calculator →",
+  },
+  "/au/tax-rate-calculator": {
+    title: "Australia Tax Rate Calculator",
+    description: "Income tax and the Medicare levy on any Australian income under the ATO 2025–26 rates — your marginal and effective tax rate side by side.",
+    audience: "For residents and non-residents alike.",
+    linkText: "Open the Australia tax rate calculator →",
+  },
+  "/salary-calculator-switzerland": {
+    title: "Salary Calculator Switzerland",
+    description: "Net pay on a Swiss salary under the 2026 rules for all 26 cantons: AHV/IV/EO, ALV, pension and federal, cantonal and municipal tax, line by line.",
+    audience: "For employees in Switzerland — and anyone weighing a Swiss job offer.",
+    linkText: "Open the Switzerland salary calculator →",
+  },
+};
 export interface ToolIndexEntry {
   href: string;
   title: string;
   category: string;
   icon: string;
   keywords: string;
+  /** Card wording for the homepage directory (CARD_COPY_BY_HREF). */
+  cardTitle: string;
+  description: string;
+  audience: string;
+  linkText: string;
+  /** Country section the tool belongs to (COUNTRY_ORDER). */
+  country: string;
 }
 
 function categoryFor(href: string, flag: string): string {
@@ -665,15 +1266,36 @@ function categoryFor(href: string, flag: string): string {
   return "Pay & Salary";
 }
 
+function countryFor(category: string): string {
+  if (
+    category === "Scotland" ||
+    category === "US" ||
+    category === "Australia" ||
+    category === "Switzerland"
+  ) {
+    return category;
+  }
+  return "UK";
+}
+
 export const TOOLS_INDEX: ToolIndexEntry[] = AppConfig.nav
   .filter((item) => item.href !== "/" && item.href !== "/blog")
-  .map((item) => ({
-    href: item.href,
-    title: item.label,
-    category: categoryFor(item.href, item.flag),
-    icon: item.icon,
-    keywords: KEYWORDS_BY_HREF[item.href] ?? "",
-  }));
+  .map((item) => {
+    const copy = CARD_COPY_BY_HREF[item.href];
+    const category = categoryFor(item.href, item.flag);
+    return {
+      href: item.href,
+      title: item.label,
+      category,
+      icon: item.icon,
+      keywords: KEYWORDS_BY_HREF[item.href] ?? "",
+      cardTitle: copy?.title ?? item.label,
+      description: copy?.description ?? "",
+      audience: copy?.audience ?? "",
+      linkText: copy?.linkText ?? "Open the calculator →",
+      country: countryFor(category),
+    };
+  });
 
 export interface SearchEntry {
   href: string;

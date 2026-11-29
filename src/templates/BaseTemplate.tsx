@@ -1,5 +1,12 @@
 import Link from "next/link";
 import SubscribeBox from "@/components/SubscribeBox";
+import Flag from "@/components/Flag";
+import {
+  COUNTRY_FLAGS,
+  COUNTRY_ORDER,
+  TOOL_CATEGORY_ORDER,
+  TOOLS_INDEX,
+} from "@/lib/tools-index";
 import { AppConfig } from "@/utils/AppConfig";
 
 /**
@@ -90,32 +97,92 @@ export const BaseTemplate = (props: {
             <SubscribeBox variant="footer" />
           </div>
 
-          {/* Calculators directory (friendly-fix, 19 Nov 2026):
-              the full tool list is 34 links — as a single column
-              it made the footer ~1,500px tall with empty space
-              beside its lower two-thirds. It now spans the full
-              width on its own row under the brand / Guides / Site
-              row (grid-flow-dense backfills those three into the
-              first row) and the list itself flows through CSS
-              columns: 2 on phones, 3 from sm, 4 from xl.
-              break-inside-avoid keeps each link whole, and every
-              link and href is unchanged. */}
+          {/* Calculators directory (registry-driven, owner order
+              29 Nov 2026): every tool built from TOOLS_INDEX — the
+              same registry that drives the homepage directory, the
+              sidebar and the header search — so a new tool appears
+              here automatically, with no footer edit. Grouped
+              country-first, like the homepage directory: a UK
+              section with the category columns inside it, then
+              Scotland, US, Australia and Switzerland, each with
+              only its own tools. It spans the full width on its
+              own row under the brand / Guides / Site row
+              (grid-flow-dense backfills those three into the first
+              row); the UK categories sit in a responsive grid of
+              compact columns (1 on phones, 2 from sm, 3 from lg)
+              and each other country's tools flow through CSS
+              columns. Tool names render at slate-700 / slate-200
+              so they stay clearly legible in both modes. */}
           <nav aria-label="Calculator links" className="sm:col-span-3">
-            <p className="text-sm font-semibold text-slate-900 dark:text-slate-50">Calculators</p>
-            <ul className="mt-3 columns-2 gap-x-8 text-sm sm:columns-3 xl:columns-4">
-              {AppConfig.nav
-                .filter((item) => item.href !== "/")
-                .map((item) => (
-                  <li key={item.href} className="break-inside-avoid">
-                    <Link
-                      href={item.href}
-                      className="block py-1.5 text-slate-600 dark:text-slate-300 transition hover:text-brand-800 dark:hover:text-brand-300"
-                    >
-                      {item.label}
-                    </Link>
-                  </li>
-                ))}
-            </ul>
+            <div className="space-y-10">
+              {COUNTRY_ORDER.map((country) => {
+                const countryTools = TOOLS_INDEX.filter(
+                  (tool) => tool.country === country,
+                );
+                if (countryTools.length === 0) return null;
+                const flag = COUNTRY_FLAGS[country];
+                return (
+                  <div key={country}>
+                    <p className="text-base font-bold text-slate-900 dark:text-slate-50">
+                      {flag ? (
+                        <>
+                          <Flag flag={flag} />{" "}
+                        </>
+                      ) : null}
+                      {country}
+                    </p>
+                    {country === "UK" ? (
+                      <div className="mt-4 grid gap-x-8 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
+                        {TOOL_CATEGORY_ORDER.map((category) => {
+                          const tools = countryTools.filter(
+                            (tool) => tool.category === category,
+                          );
+                          if (tools.length === 0) return null;
+                          return (
+                            <div
+                              key={category}
+                              className="break-inside-avoid"
+                            >
+                              <p className="text-sm font-semibold text-slate-900 dark:text-slate-50">
+                                {category}
+                              </p>
+                              <ul className="mt-3 space-y-1 text-sm">
+                                {tools.map((tool) => (
+                                  <li key={tool.href}>
+                                    <Link
+                                      href={tool.href}
+                                      className="block py-1 text-slate-700 dark:text-slate-200 transition hover:text-brand-800 dark:hover:text-brand-300"
+                                    >
+                                      {tool.title}
+                                    </Link>
+                                  </li>
+                                ))}
+                              </ul>
+                            </div>
+                          );
+                        })}
+                      </div>
+                    ) : (
+                      <ul className="mt-4 columns-2 gap-x-8 text-sm sm:columns-3 xl:columns-4">
+                        {countryTools.map((tool) => (
+                          <li
+                            key={tool.href}
+                            className="break-inside-avoid"
+                          >
+                            <Link
+                              href={tool.href}
+                              className="block py-1 text-slate-700 dark:text-slate-200 transition hover:text-brand-800 dark:hover:text-brand-300"
+                            >
+                              {tool.title}
+                            </Link>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
           </nav>
 
           <nav aria-label="Guide links">
