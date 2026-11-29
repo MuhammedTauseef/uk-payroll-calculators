@@ -78,7 +78,7 @@ export default function SalaryHeroBox() {
           className="min-h-11 w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-4 py-2.5 text-base text-slate-900 dark:text-slate-50 shadow-sm transition focus:border-brand-700 focus:outline-none focus:ring-1 focus:ring-brand-700"
         />
         <Link
-          href="/40k-after-tax-uk"
+          href="/take-home-pay-calculator"
           className="flex min-h-11 shrink-0 items-center justify-center rounded-full bg-brand-700 px-5 py-2.5 text-sm font-semibold whitespace-nowrap text-white shadow-sm transition hover:bg-brand-800"
         >
           Full breakdown
@@ -108,7 +108,7 @@ export default function SalaryHeroBox() {
           ({gbp0.format(result.takeHome.netMonthly)} a month) — before
           pension and student loan deductions.{" "}
           <Link
-            href="/40k-after-tax-uk"
+            href="/take-home-pay-calculator"
             className="font-semibold text-brand-700 dark:text-brand-300 underline"
           >
             See the full breakdown →

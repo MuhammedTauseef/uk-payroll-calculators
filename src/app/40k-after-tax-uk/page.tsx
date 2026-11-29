@@ -132,6 +132,15 @@ export default function FortyKAfterTaxPage() {
           {gbp.format(at40k.employeeNationalInsurance)} of National
           Insurance. The calculator below starts at £40,000 and works for
           any salary: change the figure and the breakdown updates instantly.
+          For the full version — your own tax code, pension percentage and
+          student loan plan on any salary — use the{" "}
+          <Link
+            href="/take-home-pay-calculator"
+            className="font-semibold text-brand-700 dark:text-brand-300 underline decoration-brand-300 underline-offset-2 hover:text-brand-800 dark:hover:text-brand-300"
+          >
+            take-home pay calculator
+          </Link>
+          .
         </p>
       </section>
 

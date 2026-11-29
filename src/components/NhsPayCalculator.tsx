@@ -25,8 +25,13 @@ const inputClass =
   "w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2.5 text-base text-slate-900 dark:text-slate-50 shadow-sm transition focus:border-brand-700 focus:outline-none focus:ring-1 focus:ring-brand-700";
 const labelClass = "block text-sm font-medium text-slate-700 dark:text-slate-300";
 
-export default function NhsPayCalculator() {
-  const [bandIndex, setBandIndex] = useState(3); // Band 5
+export default function NhsPayCalculator({
+  initialBandIndex = 3,
+}: {
+  /** Band the selector starts on (Band 5 by default; the per-band pages preset their own band). */
+  initialBandIndex?: number;
+} = {}) {
+  const [bandIndex, setBandIndex] = useState(initialBandIndex);
   const [stepIndex, setStepIndex] = useState(0); // Entry
   const [hours, setHours] = useState("37.5");
   const [pensionEdited, setPensionEdited] = useState<string | null>(null);

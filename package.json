@@ -70,7 +70,8 @@
     "verify:dividend-tax": "node scripts/verify-dividend-tax.ts",
     "verify:corporation-tax": "node scripts/verify-corporation-tax.ts",
     "verify:scotland-tax": "node scripts/verify-scotland-tax.ts",
-    "verify:monthly-salary": "node scripts/verify-monthly-salary.ts"
+    "verify:monthly-salary": "node scripts/verify-monthly-salary.ts",
+    "verify:sdlt": "node scripts/verify-sdlt.ts"
   },
   "version": "0.1.0"
 }

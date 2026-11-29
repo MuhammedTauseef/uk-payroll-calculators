@@ -12,6 +12,7 @@ import {
   nhsPensionRateFor,
 } from "@/lib/nhs-pay";
 import { PAYE_RATES_LABEL } from "@/lib/rates";
+import { NHS_BAND_PAGES } from "@/lib/nhs-band-content";
 import { AppConfig } from "@/utils/AppConfig";
 import SubscribeBox from "@/components/SubscribeBox";
 import ReviewCard from "@/components/ReviewCard";
@@ -245,6 +246,65 @@ export default function NhsPayCalculatorPage() {
           the London High Cost Area Supplement is not included, and
           Scotland, Wales and Northern Ireland set their own scales.
         </p>
+      </section>
+
+      <section className="space-y-3">
+        <h2 className="text-xl font-semibold text-slate-900 dark:text-slate-50">
+          Pay by band: the detailed guides
+        </h2>
+        <p className="max-w-2xl text-base leading-relaxed text-slate-700 dark:text-slate-300">
+          Each of the most-searched bands has its own page — the pay
+          points with take-home pay at every step, who works in the
+          band, how progression works, and the London figures. The four
+          senior bands are covered together in one section, as their
+          posts are few.
+        </p>
+        <div className="grid gap-4 sm:grid-cols-2">
+          {NHS_BAND_PAGES.map((page) => {
+            const band = AFC_BANDS[page.bandIndex];
+            const top = band.steps[band.steps.length - 1];
+            return (
+              <Link
+                key={page.slug}
+                href={page.slug}
+                className="group block rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 shadow-sm transition hover:-translate-y-0.5 hover:border-brand-300 dark:hover:border-brand-700 hover:shadow-md"
+              >
+                <h3 className="text-base font-semibold text-slate-900 dark:text-slate-50">
+                  {band.band} pay — {gbp.format(band.steps[0].annual)} to{" "}
+                  {gbp.format(top.annual)}
+                </h3>
+                <p className="mt-1 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+                  For {page.headlineRoles}.
+                </p>
+                <span className="mt-3 inline-block text-sm font-semibold text-brand-700 dark:text-brand-300 group-hover:text-brand-800 dark:hover:text-brand-300">
+                  Open the {band.band} pay guide →
+                </span>
+              </Link>
+            );
+          })}
+          <Link
+            href="/nhs-band-8a-pay#bands-8b-9"
+            className="group block rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 shadow-sm transition hover:-translate-y-0.5 hover:border-brand-300 dark:hover:border-brand-700 hover:shadow-md sm:col-span-2"
+          >
+            <h3 className="text-base font-semibold text-slate-900 dark:text-slate-50">
+              Bands 8b to 9 pay — {gbp.format(AFC_BANDS[7].steps[0].annual)}{" "}
+              to{" "}
+              {gbp.format(
+                AFC_BANDS[10].steps[AFC_BANDS[10].steps.length - 1].annual,
+              )}
+            </h3>
+            <p className="mt-1 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+              The full pay points and take-home estimates for senior
+              matrons and heads of service (8b), associate directors (8c),
+              chief nurses and divisional directors (8d), and directors of
+              nursing and chief officers (Band 9) — including what the
+              £100,000 Personal Allowance taper does at these salaries.
+            </p>
+            <span className="mt-3 inline-block text-sm font-semibold text-brand-700 dark:text-brand-300 group-hover:text-brand-800 dark:hover:text-brand-300">
+              Open the Bands 8b to 9 section →
+            </span>
+          </Link>
+        </div>
       </section>
 
       <section className="space-y-3">
