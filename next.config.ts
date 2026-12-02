@@ -85,6 +85,25 @@ const nextConfig: NextConfig = {
         destination: "https://payrollcalc.co.uk/:path*",
         permanent: true,
       },
+      // Retired blog URLs (2 Dec 2026): these three /blog/ paths still earn
+      // thousands of impressions in Search Console but 404 today — the
+      // content moved to the live pages below, so the old paths permanently
+      // redirect (308) to their successors.
+      {
+        source: "/blog/best-hr-software",
+        destination: "/blog/hr-software-uk",
+        permanent: true,
+      },
+      {
+        source: "/blog/annuity-calculator",
+        destination: "/annuity-calculator",
+        permanent: true,
+      },
+      {
+        source: "/blog/kg-to-stone",
+        destination: "/kg-to-stone-converter",
+        permanent: true,
+      },
     ];
   },
   async headers() {
