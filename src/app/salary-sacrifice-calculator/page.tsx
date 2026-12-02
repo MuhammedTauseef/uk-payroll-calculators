@@ -243,6 +243,15 @@ export default function SalarySacrificeCalculatorPage() {
           that is worth {gbp.format(exBasic.employerNiSaved)} a year,
           so it is worth asking before you set the amount.
         </p>
+        <p className={bodyClass}>
+          And when a pot built up this way is eventually turned into
+          retirement income, the annuity-versus-drawdown choice decides
+          what it pays each year — our{" "}
+          <Link href="/blog/pension-annuity-comparison-uk" className={linkClass}>
+            pension annuity comparison
+          </Link>{" "}
+          runs the current rates side by side.
+        </p>
       </section>
 
       <section className="space-y-3">
