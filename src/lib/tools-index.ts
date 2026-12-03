@@ -136,6 +136,7 @@ export const CATEGORY_BY_HREF: Record<string, string> = {
   "/adjusted-net-income-calculator": "Tax & HMRC",
   "/tapered-annual-allowance-calculator": "Tax & HMRC",
   "/pension-drawdown-calculator": "Money & Finance",
+  "/annuity-quote-calculator": "Money & Finance",
   "/cms-calculator": "Family & Baby",
   "/stone-to-kg-converter": "Converters",
   "/kg-to-stone-converter": "Converters",
@@ -483,6 +484,7 @@ export const RELATED_BY_HREF: Record<string, string[]> = {
     "/free-invoice-generator-uk",
   ],
   "/annuity-calculator": [
+    "/annuity-quote-calculator",
     "/pension-drawdown-calculator",
     "/salary-sacrifice-calculator",
     "/capital-gains-tax-calculator",
@@ -564,9 +566,15 @@ export const RELATED_BY_HREF: Record<string, string[]> = {
     "/annuity-calculator",
   ],
   "/pension-drawdown-calculator": [
+    "/annuity-quote-calculator",
     "/annuity-calculator",
     "/salary-sacrifice-calculator",
     "/capital-gains-tax-calculator",
+  ],
+  "/annuity-quote-calculator": [
+    "/pension-drawdown-calculator",
+    "/annuity-calculator",
+    "/salary-sacrifice-calculator",
   ],
   "/cms-calculator": [
     "/childcare-calculator",
@@ -808,6 +816,7 @@ const KEYWORDS_BY_HREF: Record<string, string> = {
   "/income-tax-bands": "income tax bands uk which tax band am i in 60% tax trap personal allowance taper scotland bands higher rate",
   "/small-employers-relief-calculator": "small employers relief calculator 45000 test 109% reclaim statutory maternity pay smp claim back eps advance funding",
   "/pension-drawdown-calculator": "pension drawdown flexi access income",
+  "/annuity-quote-calculator": "annuity quote calculator annuity rates calculator joint annuity calculator joint life annuity calculator annuity quotes best annuity rates uk pension annuity quote",
   "/cms-calculator": "child maintenance service cms child support",
   "/stone-to-kg-converter": "stone to kg kilograms weight",
   "/kg-to-stone-converter": "kg to stone kilograms weight",
@@ -1161,6 +1170,12 @@ export const CARD_COPY_BY_HREF: Record<string, ToolCardCopy> = {
     description: "See how long your pension pot lasts in drawdown, year by year, with 2026/27 tax, the 25% tax-free amount and the State Pension alongside.",
     audience: "Also finds the withdrawal that lasts to 95.",
     linkText: "Open the drawdown calculator →",
+  },
+  "/annuity-quote-calculator": {
+    title: "Annuity Quote Calculator UK",
+    description: "An instant annuity quote estimate for your own pot — single or joint life, level, 3% or RPI-linked, guarantee periods and a health uplift — priced from the dated Hargreaves Lansdown best-buy rates table, after tax.",
+    audience: "No email, no callback: the full rates table is printed on the page.",
+    linkText: "Open the annuity quote calculator →",
   },
   "/pro-rata-holiday-calculator": {
     title: "Pro Rata Holiday Calculator",
