@@ -5,6 +5,8 @@ import PensionDrawdownCalculator from "@/components/PensionDrawdownCalculator";
 import {
   calculateDrawdown,
   sustainableWithdrawal,
+  ANNUITY_RATES_PER_100K,
+  ANNUITY_RATES_DATE,
   DRAWDOWN_CONSTANTS,
 } from "@/lib/pension-drawdown";
 import { AppConfig } from "@/utils/AppConfig";
@@ -16,7 +18,7 @@ import RelatedCalculators from "@/components/RelatedCalculators";
 export const metadata: Metadata = pageMetadata(
   "/pension-drawdown-calculator",
   "Pension Drawdown Calculator UK — How Long Will Your Pot Last?",
-  "Free UK pension drawdown calculator: see how long your pot lasts year by year with 2026/27 income tax, the 25% tax-free amount and Lump Sum Allowance, the State Pension alongside, the withdrawal that lasts to 95, and a 500-path market simulation.",
+  "Free UK pension drawdown calculator: how long your pot lasts, year by year, with real 2026/27 income tax (England, Wales, NI or Scotland), both tax-free cash routes, the State Pension alongside, results in today's money, market stress tests and the annuity the same pot could buy. No sign-up.",
 );
 
 const gbp = new Intl.NumberFormat("en-GB", {
@@ -25,18 +27,24 @@ const gbp = new Intl.NumberFormat("en-GB", {
   maximumFractionDigits: 0,
 });
 
+const linkClass =
+  "font-semibold text-brand-700 dark:text-brand-300 underline decoration-brand-300 underline-offset-2 hover:text-brand-800 dark:hover:text-brand-300";
+
 const exampleInput = {
   currentAge: 60,
   pot: 400000,
+  taxFreeMode: "pcls" as const,
   taxFreeCashNow: 100000,
   annualWithdrawal: 12000,
   indexWithdrawals: true,
   growthPercent: 5,
+  chargesPercent: 0,
   inflationPercent: 2.5,
   statePensionAnnual: DRAWDOWN_CONSTANTS.fullNewStatePension,
   statePensionAge: 67,
   otherIncomeAnnual: 0,
   planToAge: 95,
+  taxRegion: "rUK" as const,
 };
 const example = calculateDrawdown(exampleInput);
 const exampleSustainable = sustainableWithdrawal(exampleInput);
@@ -45,19 +53,24 @@ const exampleSustainable = sustainableWithdrawal(exampleInput);
 // Same assumptions as the £400,000 example (60, 5% growth, 2.5%
 // inflation, withdrawals rising with inflation, plan to 95), at the
 // 4% rule's £4,000 starting withdrawal, at 5%, and with no State
-// Pension, so the three can be compared line by line.
+// Pension, so the three can be compared line by line. No lump sum is
+// taken up front here: the 25% tax-free amount rides on each
+// withdrawal instead (UFPLS).
 const pot100Base = {
   currentAge: 60,
   pot: 100000,
+  taxFreeMode: "ufpls" as const,
   taxFreeCashNow: 0,
   annualWithdrawal: 4000,
   indexWithdrawals: true,
   growthPercent: 5,
+  chargesPercent: 0,
   inflationPercent: 2.5,
   statePensionAnnual: DRAWDOWN_CONSTANTS.fullNewStatePension,
   statePensionAge: 67,
   otherIncomeAnnual: 0,
   planToAge: 95,
+  taxRegion: "rUK" as const,
 };
 const pot100at4 = calculateDrawdown(pot100Base);
 const pot100at5 = calculateDrawdown({ ...pot100Base, annualWithdrawal: 5000 });
@@ -81,43 +94,28 @@ const POT100_ROWS = [
 
 const FAQS: { question: string; answer: string }[] = [
   {
-    question: "How long will a £400,000 pension pot last in drawdown?",
+    question: "How much tax do I pay if I draw down my pension?",
     answer:
-      "It depends on the withdrawal, growth and when the State Pension starts. On this page's example — £100,000 taken as tax-free cash at 60, then £12,000 a year rising with inflation, 5% growth and the full State Pension from 67 — the pot is still going at 95. Push the withdrawal to £20,000 a year and the same pot runs out at 79. That gap is the whole drawdown problem in one comparison, which is why the calculator shows every year rather than a single number.",
+      "Each withdrawal is taxed as income in the year you take it, stacked on top of your State Pension and any other income. The tax-free part (25% as a lump sum, or 25% of each UFPLS payment, up to the £268,275 Lump Sum Allowance) pays nothing; the rest is taxed at 2026/27 rates — nothing on the first £12,570, then 20% up to £50,270, 40% to £125,140 and 45% above in England, Wales and Northern Ireland, with different bands in Scotland. So a £20,000 withdrawal with no other income costs £1,486 in tax, while the same withdrawal on top of the full State Pension costs more, because the State Pension has already used up most of the personal allowance. One warning: the first taxable payment is usually taxed on an emergency month-1 code, so too much is deducted at first — it is reclaimable on form P55, P53Z or P50Z.",
   },
   {
-    question: "How is pension drawdown taxed?",
+    question: "Is income drawdown better than an annuity?",
     answer:
-      "Withdrawals are taxed as income in the year you take them, on top of the State Pension and any other income. With UFPLS withdrawals, 25% of each payment is tax-free until your Lump Sum Allowance (£268,275) is used up, and the other 75% is taxed at your marginal rate — 20%, 40% or 45% in 2026/27. Taking a large withdrawal in one year can push you into a higher band, which is why spreading withdrawals across tax years usually costs less tax.",
+      "They pay differently, so the honest answer is a comparison, not a verdict. At 65, £100,000 buys about £8,177 a year of annuity income, guaranteed for life (Hargreaves Lansdown best-buy rates, 26 November 2026) — but the money is gone, and the income stops at death unless you pay extra for joint life or a guarantee. The same £100,000 in drawdown from 65, growing at 5%, supports roughly £4,620 a year to age 95 on this calculator — less income, but the pot stays invested, flexible and inheritable, and you can raise or lower withdrawals. Drawdown wins on control and what is left behind; the annuity wins on certainty. Many people blend the two, and the calculator above shows the annuity your own pot could buy next to the drawdown result.",
   },
   {
-    question: "What is the difference between UFPLS and flexi-access drawdown?",
+    question: "What are the disadvantages of a drawdown pension?",
     answer:
-      "Under UFPLS, every withdrawal is a separate lump sum that is 25% tax-free and 75% taxed. Under flexi-access drawdown you normally take your 25% tax-free cash up front, move the rest into drawdown, and every later withdrawal is fully taxable. The end result is similar if you take the same total; the timing of the tax-free cash and the tax bills differs. This calculator models the UFPLS pattern, or a tax-free lump sum at the start if you choose it.",
+      "Four, mainly. The income is not guaranteed: a bad run of markets early in retirement does lasting damage, because you are selling investments to fund withdrawals while prices are down. The pot can run out — take too much, or live longer than the plan, and income falls back to the State Pension alone. The tax takes managing: one large withdrawal can drag a whole year into the 40% band, and the first payment is usually emergency-taxed. And taking taxable income triggers the Money Purchase Annual Allowance, cutting what you can pay into pensions afterwards from £60,000 to £10,000 a year — a nasty surprise if you are still working.",
   },
   {
-    question: "How long will a £100,000 pension pot last?",
+    question: "What is the average return on a drawdown pension?",
+    answer:
+      "There is no single average — it depends entirely on what the pot is invested in, from near-cash funds at one end to global equities at the other. Mixed investment funds holding shares and bonds have historically returned roughly 4–6% a year before charges over long periods, but individual years swing widely, and a 20% fall in year one does far more damage than the same fall a decade in — the stress tests in the calculator show exactly that. That is why the calculator asks for your growth figure and your charges separately: test 3%, 5% and 7% and plan on the answer still working at the lower end.",
+  },
+  {
+    question: "How long will a £100,000 pension pot last in drawdown?",
     answer: `It depends mainly on the withdrawal — and on the growth you assume. On this page's assumptions — start at 60, 5% growth, withdrawals rising with 2.5% inflation, the full State Pension from 67 — £4,000 a year ${pot100at4.lastsToPlanAge ? `lasts to 95 with ${gbp.format(pot100at4.potAtPlanAge)} still invested` : `runs out at ${pot100at4.depletionAge}`}, £5,000 a year ${pot100at5.lastsToPlanAge ? "also lasts to 95" : `runs out at ${pot100at5.depletionAge}`}, and the same £4,000 without any State Pension ${pot100NoState.lastsToPlanAge ? "still lasts to 95" : `runs out at ${pot100NoState.depletionAge}`} — in this calculator the State Pension changes the tax on the plan, not the pot's path, because the withdrawal is the amount you choose to take. The sustainable withdrawal the calculator solves for on these inputs is about ${gbp.format(pot100Sustainable)} a year. Change the growth to 3% and every one of those answers gets worse — the pot size alone never decides it.`,
-  },
-  {
-    question: "What is the 4% rule — and does it work in the UK?",
-    answer:
-      "The 4% rule comes from 1990s US research: withdraw 4% of the pot in the first year, then raise the amount with inflation each year, and a stock-and-bond portfolio historically survived 30 years of US retirement. It was never designed for the UK: it takes no account of tax on withdrawals, it assumes a 30-year horizon (a pot started at 60 and needed at 95 must last 35), and it ignores the State Pension, which in the UK arrives part-way through and takes over part of the income. Treat it as a rough first guess — £4,000 a year from £100,000 — and then test your own figures, because the sustainable withdrawal this calculator solves for your inputs is the number that reflects your tax, your State Pension and your plan age.",
-  },
-  {
-    question: "What withdrawal rate is sustainable from a pension pot?",
-    answer:
-      "There is no universal safe rate — it depends on your age, growth, inflation, tax and how long the pot must last. The calculator solves it for your figures: the sustainable withdrawal it prints is the largest yearly amount that still leaves the pot standing at your plan age. As a rough cross-check, £20,000 a year from a £400,000 pot at 60 is a 5% starting rate before the State Pension arrives, and materially less demanding after it starts.",
-  },
-  {
-    question: "Drawdown or annuity — which is better?",
-    answer:
-      "They solve different problems. Drawdown keeps your pot invested and flexible, and anything left can pass to your family, but the income is not guaranteed and a bad run of markets early on does lasting damage. An annuity swaps the pot for a guaranteed income for life — no market risk, but no flexibility and usually nothing left. Many people blend them: drawdown first, then buying an annuity later when rates improve with age. Our annuity calculator shows what the same pot buys as guaranteed income.",
-  },
-  {
-    question: "Does taking drawdown income affect my State Pension?",
-    answer:
-      "No — the State Pension is not means-tested and drawdown withdrawals do not reduce it. It is, however, taxable, so it uses up part of your personal allowance and basic-rate band before your withdrawals are taxed. That interaction is built into this calculator: the State Pension is taxed alongside each year's withdrawal from the age you set.",
   },
 ];
 
@@ -170,11 +168,18 @@ export default function PensionDrawdownCalculatorPage() {
         </h1>
         <p className="max-w-2xl text-base leading-relaxed text-slate-700 dark:text-slate-300">
           See how long your pension pot lasts in drawdown, year by year:
-          your withdrawals, the tax on them at 2026/27 rates, the 25%
-          tax-free amount, and the State Pension arriving alongside.
-          The calculator also solves for the withdrawal that lasts to
-          your plan age, and can stress-test the plan against 500
-          simulated market paths.
+          your withdrawals, the real tax on them at 2026/27 rates —
+          England, Wales and Northern Ireland, or Scotland — the 25%
+          tax-free amount taken as a lump sum or in slices, and the
+          State Pension arriving alongside. Results are shown in
+          today&apos;s money, stress-tested against a market fall, and
+          set next to the annuity the same pot could buy. Free, with no
+          sign-up: your numbers never leave your browser.
+        </p>
+        <p className="max-w-2xl text-base leading-relaxed text-slate-700 dark:text-slate-300">
+          You can normally start from age 55 — but from 6 April 2028
+          the minimum pension age rises to 57, so a plan that starts at
+          55 or 56 has a closing window.
         </p>
       </section>
 
@@ -195,26 +200,25 @@ export default function PensionDrawdownCalculatorPage() {
             ? `lasts past age 95 with ${gbp.format(example.potAtPlanAge)} still invested`
             : `runs out at age ${example.depletionAge}`}
           , total tax across the plan comes to{" "}
-          {gbp.format(example.totalTax)}, and the largest withdrawal
-          that still lasts to 95 is about{" "}
-          {gbp.format(exampleSustainable)} a year in today&apos;s money.
-          Push the withdrawal up to £20,000 a year instead and the same
-          plan runs out at age 79 — the difference between a comfortable
-          plan and a failed one is often just the withdrawal rate.
-          Change any assumption — growth of 3% instead of 5%, or
-          withdrawals of £25,000 — and the picture shifts by years,
-          which is exactly the sensitivity a drawdown plan has to be
-          managed against.
+          {gbp.format(example.totalTaxReal)} in today&apos;s money, and
+          the largest withdrawal that still lasts to 95 is about{" "}
+          {gbp.format(exampleSustainable)} a year. Push the withdrawal
+          up to £20,000 a year instead and the same plan runs out at
+          age 79 — the difference between a comfortable plan and a
+          failed one is often just the withdrawal rate. Change any
+          assumption — growth of 3% instead of 5%, or withdrawals of
+          £25,000 — and the picture shifts by years, which is exactly
+          the sensitivity a drawdown plan has to be managed against.
         </p>
         <p className="max-w-2xl text-base leading-relaxed text-slate-700 dark:text-slate-300">
           Two features of the example are easy to miss. First, the early
           years are the expensive ones: before the State Pension starts,
           the pot carries the whole withdrawal, so a market fall at 61
-          does far more damage than the same fall at 75 — the
-          simulation button above exists to show that spread. Second,
-          tax is not a fixed percentage of the withdrawal: once the
-          State Pension starts it fills the personal allowance first,
-          and more of each withdrawal lands in the 40% band.
+          does far more damage than the same fall at 75 — the stress
+          tests above exist to show that spread. Second, tax is not a
+          fixed percentage of the withdrawal: once the State Pension
+          starts it fills the personal allowance first, and more of
+          each withdrawal lands in the 40% band.
         </p>
       </section>
 
@@ -251,7 +255,7 @@ export default function PensionDrawdownCalculatorPage() {
                       ? `Lasts to 95, with ${gbp.format(row.result.potAtPlanAge)} left`
                       : `Runs out at age ${row.result.depletionAge}`}
                   </td>
-                  <td className={tdClass}>{gbp.format(row.result.totalTax)}</td>
+                  <td className={tdClass}>{gbp.format(row.result.totalTaxReal)} (today&apos;s money)</td>
                 </tr>
               ))}
             </tbody>
@@ -268,14 +272,12 @@ export default function PensionDrawdownCalculatorPage() {
           to take from the pot in both, and the State Pension is paid
           on top of it, not into it. What the State Pension changes
           in this model is the tax: with it filling your personal
-          allowance from 67, far more of each withdrawal is taxed —{" "}
-          {gbp.format(pot100at4.totalTax)} of tax across the plan,
-          against none without it, on these frozen-band assumptions. In real planning the
-          State Pension extends a pot a different way: it is income
-          you no longer need to draw, so you can set a lower
-          withdrawal after 67 — run the calculator with a smaller
-          withdrawal and the pot&apos;s life stretches with it.
-          Inflation is the quieter force in every row: because
+          allowance from 67, far more of each withdrawal is taxed. In
+          real planning the State Pension extends a pot a different
+          way: it is income you no longer need to draw, so you can set
+          a lower withdrawal after 67 — run the calculator with a
+          smaller withdrawal and the pot&apos;s life stretches with
+          it. Inflation is the quieter force in every row: because
           withdrawals rise at 2.5% a year, the £4,000 first-year
           withdrawal is over £6,000 in cash terms by the mid-70s and
           still climbing, which is why a pot that looks comfortable
@@ -319,6 +321,54 @@ export default function PensionDrawdownCalculatorPage() {
 
       <section className="space-y-3">
         <h2 className="text-xl font-semibold text-slate-900 dark:text-slate-50">
+          Two ways to take your tax-free cash
+        </h2>
+        <p className="max-w-2xl text-base leading-relaxed text-slate-700 dark:text-slate-300">
+          The 25% tax-free amount is not per pot — it is 25% of what
+          you take, across all your pensions combined, and the total
+          tax-free cash is capped at the £268,275 Lump Sum Allowance.
+          You can take it two ways, and the calculator models both.
+          As a lump sum at the start (a pension commencement lump sum,
+          the usual flexi-access drawdown route): the cash comes out
+          in one go, and every withdrawal after that is fully taxable.
+          Or in slices (UFPLS): each withdrawal is 25% tax-free and
+          75% taxed, so the tax-free amount drips out over the whole
+          retirement. The end result is similar if you take the same
+          total — what differs is the timing, and with it the tax
+          bills: slices keep early withdrawals smaller for tax, while
+          a lump sum gets money out of the pension wrapper entirely,
+          which matters more since unused pension funds are due to
+          count towards your estate for inheritance tax from April
+          2027.
+        </p>
+      </section>
+
+      <section className="space-y-3">
+        <h2 className="text-xl font-semibold text-slate-900 dark:text-slate-50">
+          The two traps: emergency tax and the MPAA
+        </h2>
+        <p className="max-w-2xl text-base leading-relaxed text-slate-700 dark:text-slate-300">
+          The first taxable withdrawal is usually taxed as if it were
+          the first of twelve monthly payments — the emergency
+          month-1 tax code — because the provider has no current tax
+          code for you. On a £20,000 first withdrawal that can mean
+          several thousand pounds too much tax deducted. It is not
+          lost: reclaim it in-year on form P55 (part of the pot
+          taken), P53Z (whole pot taken, other income exists) or P50Z
+          (whole pot, no other income), or it is corrected after the
+          tax year. The second trap is quieter. The moment you take
+          taxable income — not tax-free cash alone — the Money
+          Purchase Annual Allowance switches on, and tax-relieved
+          contributions to money-purchase pensions are capped at
+          £10,000 a year instead of £60,000, for good. If you are
+          still working and contributing, that trigger can cost more
+          than the withdrawal is worth — check before the first
+          taxable payment, not after.
+        </p>
+      </section>
+
+      <section className="space-y-3">
+        <h2 className="text-xl font-semibold text-slate-900 dark:text-slate-50">
           The tax rules inside the calculator
         </h2>
         <div className={tableWrapClass}>
@@ -334,7 +384,7 @@ export default function PensionDrawdownCalculatorPage() {
               <tr>
                 <td className={`${tdClass} font-medium text-slate-900 dark:text-slate-50`}>Tax-free cash</td>
                 <td className={tdClass}>25% of each UFPLS withdrawal, or a lump sum up front</td>
-                <td className={tdClass}>Capped by the Lump Sum Allowance across your lifetime</td>
+                <td className={tdClass}>Capped by the Lump Sum Allowance across all your pensions</td>
               </tr>
               <tr>
                 <td className={`${tdClass} font-medium text-slate-900 dark:text-slate-50`}>Lump Sum Allowance</td>
@@ -357,6 +407,11 @@ export default function PensionDrawdownCalculatorPage() {
                 <td className={tdClass}>One large withdrawal can drag a year&apos;s income through both</td>
               </tr>
               <tr>
+                <td className={`${tdClass} font-medium text-slate-900 dark:text-slate-50`}>Scotland</td>
+                <td className={tdClass}>19% starter to 48% top, six bands</td>
+                <td className={tdClass}>Scottish taxpayers can pick Scottish bands in the calculator — the tax differs by hundreds of pounds a year on the same plan</td>
+              </tr>
+              <tr>
                 <td className={`${tdClass} font-medium text-slate-900 dark:text-slate-50`}>Full new State Pension</td>
                 <td className={tdClass}>£12,547.60 a year (£241.30 a week)</td>
                 <td className={tdClass}>Starts at State Pension age — 66 to 68 depending on birth year</td>
@@ -365,25 +420,18 @@ export default function PensionDrawdownCalculatorPage() {
           </table>
         </div>
         <p className="max-w-2xl text-base leading-relaxed text-slate-700 dark:text-slate-300">
-          The bands above are the England, Wales and Northern Ireland
-          rates, held at their 2026/27 values for the whole projection —
+          The bands are held at their 2026/27 values for the whole
+          projection — the England, Wales and Northern Ireland
           thresholds are legislated to stay frozen until April 2031 in
-          any case. Scottish taxpayers have different bands and will see
-          somewhat different tax. If you are still building the pot
-          rather than drawing it, pension contributions remain the most
-          efficient way in: the{" "}
-          <Link
-            href="/salary-sacrifice-calculator"
-            className="font-semibold text-brand-700 dark:text-brand-300 underline decoration-brand-300 underline-offset-2 hover:text-brand-800 dark:hover:text-brand-300"
-          >
+          any case. If you are still building the pot rather than
+          drawing it, pension contributions remain the most efficient
+          way in: the{" "}
+          <Link href="/salary-sacrifice-calculator" className={linkClass}>
             salary sacrifice calculator
           </Link>{" "}
           shows the tax and National Insurance saved on the way in, and
           the{" "}
-          <Link
-            href="/40k-after-tax-uk"
-            className="font-semibold text-brand-700 dark:text-brand-300 underline decoration-brand-300 underline-offset-2 hover:text-brand-800 dark:hover:text-brand-300"
-          >
+          <Link href="/40k-after-tax-uk" className={linkClass}>
             take-home pay calculator
           </Link>{" "}
           shows how the same bands treat a salary.
@@ -401,40 +449,81 @@ export default function PensionDrawdownCalculatorPage() {
           page is only as good as its growth assumption. An annuity is
           the opposite trade: the pot is exchanged for an income that
           cannot run out and cannot fall, at the cost of flexibility and
-          any inheritance from that pot. The honest comparison is a
-          number, not an opinion: run the same pot through our{" "}
-          <Link
-            href="/annuity-calculator"
-            className="font-semibold text-brand-700 dark:text-brand-300 underline decoration-brand-300 underline-offset-2 hover:text-brand-800 dark:hover:text-brand-300"
-          >
+          any inheritance from that pot. Here is the trade in numbers,
+          from Hargreaves Lansdown&apos;s best-buy annuity rates of{" "}
+          {ANNUITY_RATES_DATE} — the yearly income a £100,000 purchase
+          buys, single life, level payments, no guarantee:
+        </p>
+        <div className={tableWrapClass}>
+          <table className="w-full text-left text-sm table-stack">
+            <thead>
+              <tr className="border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800">
+                <th className={thClass}>Age you buy</th>
+                <th className={thClass}>Annuity income per £100,000</th>
+                <th className={thClass}>As a rate</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+              {ANNUITY_RATES_PER_100K.map((row) => (
+                <tr key={row.age}>
+                  <td className={`${tdClass} font-medium text-slate-900 dark:text-slate-50`}>{row.age}</td>
+                  <td className={tdClass}>{gbp.format(row.income)} a year for life</td>
+                  <td className={tdClass}>{(row.income / 1000).toFixed(2)}%</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p className="max-w-2xl text-base leading-relaxed text-slate-700 dark:text-slate-300">
+          Set that against drawdown on the same money: £100,000 in
+          drawdown from 65, growing at 5%, supports about £4,620 a year
+          to 95 on this calculator — less than the annuity&apos;s
+          £8,177, because the annuity spends the capital and pools the
+          risk of living long, while drawdown keeps the pot yours. A
+          bigger pot shows the same shape: £187,500 left after taking
+          tax-free cash from a £250,000 pot at 65 buys about £15,332 a
+          year of level annuity income, or about £10,560 a year rising
+          with inflation. The gap between the two columns is the price
+          of the guarantee — and for many people the right answer is
+          both: drawdown through the active early years, an annuity
+          later when a year of life buys more income. Run the same pot
+          through our{" "}
+          <Link href="/annuity-calculator" className={linkClass}>
             annuity calculator
           </Link>{" "}
-          and set the guaranteed figure it prints next to the
-          sustainable withdrawal this calculator solves for. The gap
-          between the two is the price of the guarantee — and for many
-          people the right answer is both: drawdown through the active
-          early years, an annuity later when a year of life buys more
-          income.
-        </p>
-        <p className="max-w-2xl text-base leading-relaxed text-slate-700 dark:text-slate-300">
-          If you are weighing drawdown against a guaranteed income,
-          our{" "}
-          <Link
-            href="/blog/pension-annuity-comparison-uk"
-            className="font-semibold text-brand-700 dark:text-brand-300 underline decoration-brand-300 underline-offset-2 hover:text-brand-800 dark:hover:text-brand-300"
-          >
+          for the joint-life, escalation and guarantee options, and
+          read our{" "}
+          <Link href="/blog/pension-annuity-comparison-uk" className={linkClass}>
             pension annuity comparison UK guide
           </Link>{" "}
-          compares the annuity types, rates and tax side by side.
+          for the side-by-side detail. If you die with money still in
+          drawdown, it can normally pass to your beneficiaries — but
+          from 6 April 2027 most unused pension funds count towards
+          your estate for inheritance tax, which makes the
+          drawdown-versus-annuity choice a tax question as well as an
+          income one.
         </p>
+      </section>
+
+      <section className="space-y-3">
+        <h2 className="text-xl font-semibold text-slate-900 dark:text-slate-50">
+          The middle way: a guaranteed floor, drawdown for the rest
+        </h2>
         <p className="max-w-2xl text-base leading-relaxed text-slate-700 dark:text-slate-300">
-          One warning belongs on every drawdown plan: taking a taxable
-          withdrawal (beyond tax-free cash alone) triggers the Money
-          Purchase Annual Allowance, cutting what you can pay into
-          pensions afterwards from £60,000 to £10,000 a year. If you are
-          still working and contributing, that trigger can cost more
-          than the withdrawal is worth — check before the first taxable
-          payment, not after.
+          Most couples do not actually choose one or the other — and
+          nothing says you have to. The version people land on most
+          often is an underpin: work out what the essentials cost —
+          housing, bills, food, the car — and cover that floor with
+          income that cannot run out: the State Pension first, then an
+          annuity bought with part of the pot if the floor is not yet
+          covered. Everything above the floor stays in drawdown, where
+          it can flex with your life, keep growing, and pass to your
+          family. The floor removes the fear from the plan: a market
+          fall can shrink the flexible part, but it can never touch
+          the essentials. The calculator above is built for exactly
+          this split — run it on the part of the pot you would keep in
+          drawdown, and use the annuity comparison alongside it to size
+          the part you would swap for certainty.
         </p>
       </section>
 
@@ -464,8 +553,11 @@ export default function PensionDrawdownCalculatorPage() {
           This calculator is a planning illustration, not financial
           advice and not a forecast. It assumes one pot, one person,
           smooth investment growth at the rate you set (the simulation
-          varies it), 2026/27 tax bands held flat, and no charges.
-          Real drawdown decisions — especially taking tax-free cash or
+          varies it), 2026/27 tax bands held flat, and charges at the
+          rate you set. Annuity figures are estimates scaled from
+          Hargreaves Lansdown&apos;s published best-buy table of{" "}
+          {ANNUITY_RATES_DATE}; your own quotes will differ. Real
+          drawdown decisions — especially taking tax-free cash or
           triggering the Money Purchase Annual Allowance — deserve
           regulated advice; Pension Wise offers free guidance to the
           over-50s.
