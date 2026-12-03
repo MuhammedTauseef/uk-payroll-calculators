@@ -17,8 +17,8 @@ import RelatedGuides from "@/components/RelatedGuides";
 
 export const metadata: Metadata = pageMetadata(
   "/annuity-calculator",
-  "Annuity Calculator UK — How Much Does £100,000 Pay?",
-  "UK annuity calculator with the full rate table printed: what a pension pot pays a year at 55–75, single or joint life, level or rising, after tax-free cash.",
+  "Pension Annuity Calculator UK — How Much Does £100,000 Pay?",
+  "UK pension annuity calculator with the full rate table printed: what a pot pays a year at 55–75, single or joint life, level or rising, after tax-free cash.",
 );
 
 const gbp = new Intl.NumberFormat("en-GB", {
@@ -141,9 +141,9 @@ const FAQS: { question: string; answer: string }[] = [
       "They do different jobs. An annuity swaps the pot for a guaranteed income for life: it can never run out and never falls with the stock market, but it usually dies with you (or your spouse, on a joint-life policy) and cannot be changed later. Drawdown keeps the money invested and flexible — you choose what to take and what is left can be passed on — but the income is not guaranteed and a bad run of returns can shrink the pot. Many people mix the two: an annuity for the essential bills, drawdown for the rest. This calculator estimates the annuity side; the drawdown calculator on this site models the other side.",
   },
   {
-    question: "Do annuity rates go up with age?",
+    question: "Can my wife inherit my annuity?",
     answer:
-      "Yes. The provider expects to pay an older buyer for fewer years, so the income per £100,000 rises with the age at purchase — on the rates used here, from about £7,150 a year at 55 to about £10,600 at 75, for the same single-life, level annuity. Waiting is not automatically a better deal, though: a higher rate at 70 has to make up for the five years of income you did not receive between 65 and 70, and rates themselves move with gilt yields in the meantime.",
+      "Only if you buy that protection at the start — it cannot be added later. A single-life annuity stops at your death, whenever that is, and your wife or partner gets nothing more from it. A joint-life annuity keeps paying a chosen share of the income to your spouse or partner for the rest of their life: on the rates used here, a 50% joint-life annuity at 65 pays about £7,533 a year per £100,000 while you are alive — about £567 a year less than the single-life rate — and half of it, about £3,767 a year, continues to your partner after your death. A guarantee period or value protection can pass something on too, but only joint life pays a partner an income for life.",
   },
   {
     question: "What is an enhanced annuity?",
@@ -165,7 +165,7 @@ const faqJsonLd = {
 const webAppJsonLd = {
   "@context": "https://schema.org",
   "@type": "WebApplication",
-  name: "Annuity Calculator UK",
+  name: "Pension Annuity Calculator UK",
   url: `${AppConfig.siteUrl}/annuity-calculator`,
   applicationCategory: "FinanceApplication",
   operatingSystem: "Any",
@@ -192,7 +192,7 @@ export default function AnnuityCalculatorPage() {
 
       <section className="space-y-3">
         <h1 className="text-3xl font-bold tracking-tight text-slate-900 dark:text-slate-50 sm:text-4xl">
-          Annuity Calculator UK
+          Pension Annuity Calculator UK
         </h1>
         {/* Answer-first intro (40–60 words). */}
         <p className={bodyClass}>
@@ -682,6 +682,131 @@ export default function AnnuityCalculatorPage() {
 
       <section className="space-y-3">
         <h2 className="text-xl font-semibold text-slate-900 dark:text-slate-50">
+          Compare annuities: best-buy rates at 65
+        </h2>
+        <p className={bodyClass}>
+          The tables above use typical market rates, so the
+          calculator stays honest when no provider is named. This
+          table is the other half of the comparison: what the best
+          quote in the market actually paid on one fixed date — the
+          Hargreaves Lansdown best-buy table of 26 November 2026,
+          standard health, per £100,000 used to buy the annuity at
+          65:
+        </p>
+        <div className={tableWrapClass}>
+          <table className="w-full text-left text-sm table-stack">
+            <thead>
+              <tr className="border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800">
+                <th className={thClass}>Annuity type at 65</th>
+                <th className={thClass}>Best-buy income a year</th>
+                <th className={thClass}>Per month</th>
+                <th className={thClass}>The trade in one line</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+              <tr>
+                <td
+                  className={`${tdClass} font-medium text-slate-900 dark:text-slate-50`}
+                >
+                  Single life, level
+                </td>
+                <td className={tdClass}>{gbp.format(8177)}</td>
+                <td className={tdClass}>{gbp.format(681)}</td>
+                <td className={tdClass}>
+                  The highest starting income — but fixed for life,
+                  so inflation erodes it every year.
+                </td>
+              </tr>
+              <tr>
+                <td
+                  className={`${tdClass} font-medium text-slate-900 dark:text-slate-50`}
+                >
+                  Joint life (50%), level
+                </td>
+                <td className={tdClass}>{gbp.format(7617)}</td>
+                <td className={tdClass}>{gbp.format(635)}</td>
+                <td className={tdClass}>
+                  £560 a year less while both partners live; half
+                  the income then continues to the survivor for
+                  life.
+                </td>
+              </tr>
+              <tr>
+                <td
+                  className={`${tdClass} font-medium text-slate-900 dark:text-slate-50`}
+                >
+                  Single life, RPI-linked
+                </td>
+                <td className={tdClass}>{gbp.format(5632)}</td>
+                <td className={tdClass}>{gbp.format(469)}</td>
+                <td className={tdClass}>
+                  Starts £2,545 a year lower, then rises with
+                  inflation every year.
+                </td>
+              </tr>
+              <tr>
+                <td
+                  className={`${tdClass} font-medium text-slate-900 dark:text-slate-50`}
+                >
+                  Single life, level — smoker
+                </td>
+                <td className={tdClass}>{gbp.format(8753)}</td>
+                <td className={tdClass}>{gbp.format(729)}</td>
+                <td className={tdClass}>
+                  The enhanced end of the table: £576 a year more
+                  than the standard-health profile.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p className={bodyClass}>
+          Read across the rows and the comparison buyers actually
+          face appears. Level against RPI: the RPI-linked income
+          starts £2,545 a year behind, and if inflation averages 3%
+          a year its yearly payment does not pass the level payment
+          until about age 78 — and the total received does not
+          catch up until about age 90. Single against joint: £560 a
+          year is the whole price of knowing a partner keeps an
+          income for life. And health is worth money in this
+          direction: the table&apos;s smoker profile is paid £576 a
+          year more than its standard profile, which is why the
+          health questions on a quote form are never a formality.
+        </p>
+        <p className={bodyClass}>
+          One question this table settles: is a 7% annuity rate
+          good? {gbp.format(8177)} a year per £100,000 is a payout
+          rate of about 8.2% — so at 65, in standard health, a 7%
+          quote sits below the best in the market and is worth
+          shopping around on. The payout rate is not an interest
+          rate: it hands your own capital back alongside the
+          insurer&apos;s return, which is why it can sit above
+          anything a savings account pays.
+        </p>
+        <p className={bodyClass}>
+          Scale the table up and it answers the larger-pot
+          questions too: £200,000 buys twice the £100,000 rows —{" "}
+          {gbp.format(16354)} a year ({gbp.format(1363)} a month)
+          as a single-life, level annuity at 65 on the same
+          best-buy basis. What it cannot tell you is the best rate
+          today: best-buy tables are republished as gilt yields
+          move, and a real quote is only guaranteed for the short
+          window the provider states on it. The{" "}
+          <Link href="/annuity-quote-calculator" className={linkClass}>
+            annuity quote calculator
+          </Link>{" "}
+          prices your own pot, age and options from this same
+          best-buy table and shows the after-tax figure, and the{" "}
+          <Link href="/pension-drawdown-calculator" className={linkClass}>
+            pension drawdown calculator
+          </Link>{" "}
+          shows the same money kept invested instead — the two
+          comparisons worth running before any quote is accepted.
+        </p>
+      </section>
+
+      <section className="space-y-3">
+        <h2 className="text-xl font-semibold text-slate-900 dark:text-slate-50">
           Annuity or drawdown: which one fits your retirement?
         </h2>
         <p className={bodyClass}>
@@ -843,7 +968,9 @@ export default function AnnuityCalculatorPage() {
           rates, 12 November 2026 · Money to the Masses best-buy
           check, 5 November 2026 · Sharing Pensions standard and
           smoker annuity rate tables, updated 14 November 2026 ·
-          MoneyHelper and GOV.UK for the 25% tax-free cash rules and
+          Hargreaves Lansdown best-buy annuity table, 26 November
+          2026 (the comparison table above) · MoneyHelper and
+          GOV.UK for the 25% tax-free cash rules and
           the {gbp.format(LUMP_SUM_ALLOWANCE)} Lump Sum Allowance ·
           2026/27 Income Tax bands and the State Pension rate for
           the tax examples. Annuity rates track gilt yields — the
