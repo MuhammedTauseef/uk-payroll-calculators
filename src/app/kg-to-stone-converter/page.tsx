@@ -2,7 +2,12 @@ import type { Metadata } from "next";
 import { pageMetadata } from "@/utils/metadata";
 import Link from "next/link";
 import KgToStoneConverter from "@/components/KgToStoneConverter";
-import { fmt, kgToStoneParts } from "@/lib/converters";
+import {
+  decimalStoneToKg,
+  fmt,
+  kgToStoneParts,
+  stoneToKg,
+} from "@/lib/converters";
 import { AppConfig } from "@/utils/AppConfig";
 import SubscribeBox from "@/components/SubscribeBox";
 import ReviewCard from "@/components/ReviewCard";
@@ -12,7 +17,7 @@ import RelatedCalculators from "@/components/RelatedCalculators";
 export const metadata: Metadata = pageMetadata(
   "/kg-to-stone-converter",
   "Kg to Stone Converter — Kilograms to Stones and Pounds",
-  "Free kg to stone converter: enter kilograms for the stones-and-pounds figure, with the formula, worked examples and a full conversion table from 40 to 150 kg.",
+  "Free kg to stone converter — and stone to pounds: enter kilograms for the stones-and-pounds figure, or switch the converter to turn stone into pounds and kg, with the formulas, worked examples and conversion tables for both directions.",
 );
 
 const bodyClass =
@@ -39,6 +44,17 @@ const GLANCE_ROWS = [50, 57, 63.5, 70, 76.3, 80, 88.9, 90, 100, 110, 120, 127].m
   (kg) => ({ kg, parts: kgToStoneParts(kg) }),
 );
 
+// The reverse direction: whole stones into pounds and kilograms,
+// computed by the same lib functions so the printed table always
+// matches the converter above it.
+const STONE_ROWS = Array.from({ length: 20 }, (_, i) => i + 1).map((st) => ({
+  st,
+  pounds: st * 14,
+  kg: decimalStoneToKg(st),
+}));
+const EX_115_KG = decimalStoneToKg(11.5);
+const EX_12_7_KG = stoneToKg(12, 7);
+
 const FAQS: { question: string; answer: string }[] = [
   {
     question: "How many stone is 76 kg?",
@@ -61,9 +77,9 @@ const FAQS: { question: string; answer: string }[] = [
       "Most often because the scale rounds the pounds part to a whole number, or truncates instead of rounding. 76 kg is 11 st 13.6 lb, which a scale may show as 11 st 13 lb or round up to 12 st 0 lb. This converter shows the pounds to one decimal place so you can see which way a scale has rounded.",
   },
   {
-    question: "What is a healthy weight in stone for my height?",
+    question: "How many pounds are in a stone?",
     answer:
-      "That depends on your height — the usual yardstick is BMI, which divides your weight in kilograms by the square of your height in metres. As a rough guide only, for someone 5 ft 9 in (175 cm) the commonly quoted healthy BMI range of 18.5–24.9 works out at about 56.7–76.3 kg, or 8 st 12.9 lb to 12 st. It is a population guide, not a personal target — a GP or nurse can advise on your own case.",
+      "Exactly 14 — the figure is a definition, not an approximation, so converting stone to pounds is a single multiplication: 10 st is 140 lb and 12 st is 168 lb. For a stones-and-pounds weight, multiply the stones by 14 and add the pounds: 11 st 7 lb is 161 lb, which is also 73.03 kg. The converter at the top of this page runs this direction too — switch it to the stone setting. One trap: 11.5 st is 11 st 7 lb, not 11 st 5 lb, because the .5 is half a stone.",
   },
 ];
 
@@ -241,6 +257,88 @@ export default function KgToStoneConverterPage() {
           into the stones and pounds you would say out loud.
           Going the other way, from a stones-and-pounds weight to
           kilograms, use the{" "}
+          <Link href="/stone-to-kg-converter" className={linkClass}>
+            stone to kg converter
+          </Link>
+          .
+        </p>
+      </section>
+
+      <section className="space-y-3">
+        <h2 className="text-xl font-semibold text-slate-900 dark:text-slate-50">
+          Stone to pounds converter — and stone to kg
+        </h2>
+        <p className={bodyClass}>
+          Starting from stone instead — a weight from a slimming-club
+          card, a form that wants pounds, an American chart — the
+          converter at the top of this page runs the other way: switch
+          it to the stone setting, type the stone figure, and it gives
+          the pounds and the kilograms. One stone is exactly 14
+          pounds, so this is the simplest conversion on the page:
+        </p>
+        <p className="max-w-2xl rounded-xl bg-slate-100 dark:bg-slate-800 px-4 py-3 font-mono text-sm text-slate-800 dark:text-slate-100">
+          pounds = stone × 14 · kg = stone × 6.35029
+        </p>
+        <h3 className="text-base font-semibold text-slate-900 dark:text-slate-50">
+          Worked examples
+        </h3>
+        <p className={bodyClass}>
+          <strong>11.5 stone.</strong> 11.5 × 14 = 161 lb, and 11.5 ×
+          6.35029 = {fmt(EX_115_KG, 2)} kg. Read as stones and pounds,
+          11.5 st is 11 st 7 lb — the .5 is half a stone, and half of
+          14 is 7. Reading it as 11 st 5 lb is the commonest mistake
+          with decimal stone; that weight would be 159 lb, a full
+          2 lb lighter.
+        </p>
+        <p className={bodyClass}>
+          <strong>12 st 7 lb.</strong> A stones-and-pounds weight
+          converts in two parts: 12 × 14 = 168 lb, plus the 7 lb,
+          gives 175 lb altogether. In kilograms that is 175 ×
+          0.45359237 = {fmt(EX_12_7_KG, 2)} kg. In stones and pounds
+          the pounds part never reaches 14 — at 14 it rolls into
+          another stone, just as 12 inches roll into another foot.
+        </p>
+        <h3 className="text-base font-semibold text-slate-900 dark:text-slate-50">
+          Stone to pounds and kg conversion table — 1 to 20 stone
+        </h3>
+        <div className={tableWrapClass}>
+          <table className="w-full text-left text-sm table-stack">
+            <thead>
+              <tr className="border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800">
+                <th className={thClass}>Stone</th>
+                <th className={thClass}>Pounds</th>
+                <th className={thClass}>Kilograms</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+              {STONE_ROWS.map((row) => (
+                <tr key={row.st}>
+                  <td className={`${tdClass} font-medium text-slate-900 dark:text-slate-50`}>
+                    {row.st} st
+                  </td>
+                  <td className={tdClass}>{row.pounds} lb</td>
+                  <td className={tdClass}>{fmt(row.kg, 2)} kg</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p className={bodyClass}>
+          By hand, multiply by 14 as × 10 plus × 4: 12 st is 120 + 48
+          = 168 lb. The fractions split cleanly too — half a stone is
+          7 lb and a quarter is 3.5 lb, so 11.25 st is 11 st 3.5 lb,
+          or 157.5 lb in total.
+        </p>
+        <p className={bodyClass}>
+          The kilograms column matters because the NHS weighs and
+          records in kilograms: it is the unit of the medical record,
+          and doses are worked out per kilogram of body weight, so a
+          clinic letter or app export quotes kg even when the
+          conversation in the room was in stone. Stone is the spoken
+          figure; kg is the filed one — the table gives both so the
+          number works either way. For a stones-and-pounds weight
+          straight into kilograms, with the full 1–60 stone table, use
+          the{" "}
           <Link href="/stone-to-kg-converter" className={linkClass}>
             stone to kg converter
           </Link>
