@@ -1,0 +1,558 @@
+import type { Metadata } from "next";
+import { pageMetadata } from "@/utils/metadata";
+import Link from "next/link";
+import PayrollCutOffCalculator from "@/components/PayrollCutOffCalculator";
+import {
+  calculatePayrollSchedule,
+  formatUkShortDate,
+  type PayRun,
+} from "@/lib/payroll-cut-off";
+import { AppConfig } from "@/utils/AppConfig";
+import SubscribeBox from "@/components/SubscribeBox";
+import ReviewCard from "@/components/ReviewCard";
+import ShareButtons from "@/components/ShareButtons";
+import RelatedCalculators from "@/components/RelatedCalculators";
+
+export const metadata: Metadata = pageMetadata(
+  "/payroll-cut-off-date-calculator",
+  "Payroll Cut Off Date Calculator UK — Plan 12 Pay Runs Ahead",
+  "Free payroll cut off date calculator for UK employers: enter your pay date, pay frequency and cut-off rule and see the cut-off date, BACS submission date and pay period for your next 12 pay runs — weekly, fortnightly, four-weekly or monthly, with England & Wales bank holidays counted properly.",
+);
+
+const linkClass =
+  "font-semibold text-brand-700 dark:text-brand-300 underline decoration-brand-300 underline-offset-2 hover:text-brand-800 dark:hover:text-brand-300";
+
+const tableWrapClass =
+  "overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm";
+const thClass = "px-4 py-2 font-semibold text-slate-700 dark:text-slate-300";
+const tdClass = "px-4 py-2";
+
+// Worked examples — computed by the same engine the calculator
+// runs, so the page can never disagree with itself.
+const exMonthly = calculatePayrollSchedule({
+  firstPayDate: "2026-12-31",
+  frequency: "monthly",
+  cutOffRule: "days-before",
+  cutOffDays: 5,
+  dayCount: "working",
+  fixedDay: 15,
+  payLagDays: 0,
+  runs: 6,
+});
+
+const exFixedDay = calculatePayrollSchedule({
+  firstPayDate: "2027-01-25",
+  frequency: "monthly",
+  cutOffRule: "fixed-day",
+  cutOffDays: 5,
+  dayCount: "working",
+  fixedDay: 15,
+  payLagDays: 0,
+  runs: 6,
+});
+
+const exWeekly = calculatePayrollSchedule({
+  firstPayDate: "2027-01-08",
+  frequency: "weekly",
+  cutOffRule: "days-before",
+  cutOffDays: 2,
+  dayCount: "working",
+  fixedDay: 15,
+  payLagDays: 5,
+  runs: 4,
+});
+
+function RunTable({ runs }: { runs: PayRun[] }) {
+  return (
+    <div className={tableWrapClass}>
+      <table className="w-full text-left text-sm table-stack">
+        <thead>
+          <tr className="border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800">
+            <th className={thClass}>Pay period</th>
+            <th className={thClass}>Cut-off date</th>
+            <th className={thClass}>BACS submission</th>
+            <th className={thClass}>Pay date</th>
+          </tr>
+        </thead>
+        <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+          {runs.map((run) => (
+            <tr key={run.payDate}>
+              <td className={tdClass}>
+                {formatUkShortDate(run.periodStart)} – {formatUkShortDate(run.periodEnd)}
+              </td>
+              <td className={`${tdClass} font-medium text-slate-900 dark:text-slate-50`}>
+                {formatUkShortDate(run.cutOffDate)}
+              </td>
+              <td className={tdClass}>{formatUkShortDate(run.bacsDate)}</td>
+              <td className={tdClass}>{formatUkShortDate(run.payDate)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
+const FAQS: { question: string; answer: string }[] = [
+  {
+    question: "What is a payroll cut-off date?",
+    answer:
+      "A payroll cut-off date is the last day on which timesheets, overtime, expenses and payroll changes — a new starter, a leaver, a pay rise, new bank details — can be submitted and still be included in that pay run. Anything that arrives after the cut-off is not lost, but it waits: it is processed in the next pay run instead. The cut-off exists because the pay run itself takes time — the figures have to be checked, the tax and National Insurance worked out, the Full Payment Submission sent to HMRC and the payment file sent to the bank — and none of that can start until the inputs stop moving.",
+  },
+  {
+    question: "How many working days before payday should the cut-off be?",
+    answer:
+      "Three to five working days is the normal UK range. Three suits a small, simple payroll with mostly salaried staff and few variable hours. Five suits a larger payroll, shift workers with lots of overtime, or any payroll a bureau runs, because the bureau's own deadline sits on top of yours. The hard floor underneath the choice is the BACS cycle: the payment file must reach the bank three working days before payday, so a three-working-day cut-off leaves no checking time at all — the day the inputs close is the day the file has to go. Five working days leaves two clear days to check the run and fix what is wrong before the file is sent.",
+  },
+  {
+    question: "What happens if overtime or expenses miss the cut-off?",
+    answer:
+      "They are paid in the next pay run, as arrears, alongside that run's own pay — the money is delayed, not lost, and it is taxed in the month it is actually paid. The same applies to a pay rise agreed too late, a starter whose details arrived after the cut-off, and a leaver's final figures that were not ready in time. The exception employers make is for mistakes that would leave someone seriously short — a whole missing week's pay, say — where a separate off-cycle payment can be made, usually by Faster Payments. That costs time and sometimes a bank fee, which is why it is the exception and not the routine.",
+  },
+  {
+    question: "How long does BACS take, and why does it set the latest possible cut-off?",
+    answer:
+      "BACS Direct Credit works on a three-working-day cycle: the payment file is submitted on day one, processed on day two, and the money arrives in employees' accounts on day three. So for a Friday payday, the file must be submitted on the Tuesday — Wednesday and Thursday are the processing days in between. Weekends and bank holidays are not BACS days, which is why a payday just after a bank holiday pulls the submission date further back. Nothing inside the run can be finished after the file has gone, so the BACS date is the wall the whole timetable is built against: cut-off first, checking next, file submission last.",
+  },
+  {
+    question: "What happens when payday falls on a weekend or a bank holiday?",
+    answer:
+      "The standard UK practice is to pay on the previous working day, never the next one — staff are paid early, not late. A monthly payday set for the 31st becomes Friday 29 January when the 31st is a Sunday, and a payday that lands on Christmas Day moves to the last working day before it. The cut-off and the BACS submission date move back with the pay date, which is why December and Easter pay runs always feel a week tighter than the calendar suggests. This calculator moves monthly pay dates back automatically and shows you the real dates; whatever your own pattern, publish the moved dates to staff well ahead — most payroll complaints are about a date nobody was told had changed.",
+  },
+];
+
+const faqJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: FAQS.map((f) => ({
+    "@type": "Question",
+    name: f.question,
+    acceptedAnswer: { "@type": "Answer", text: f.answer },
+  })),
+};
+
+const webAppJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  name: "Payroll Cut Off Date Calculator UK",
+  url: `${AppConfig.siteUrl}/payroll-cut-off-date-calculator`,
+  applicationCategory: "FinanceApplication",
+  operatingSystem: "Any",
+  browserRequirements: "Requires JavaScript",
+  offers: { "@type": "Offer", price: "0", priceCurrency: "GBP" },
+  publisher: {
+    "@type": "Organization",
+    name: AppConfig.name,
+    url: AppConfig.siteUrl,
+  },
+};
+
+export default function PayrollCutOffDateCalculatorPage() {
+  return (
+    <div className="space-y-10">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(webAppJsonLd) }}
+      />
+
+      <section className="space-y-3">
+        <h1 className="text-3xl font-bold tracking-tight text-slate-900 dark:text-slate-50 sm:text-4xl">
+          Payroll Cut Off Date Calculator UK
+        </h1>
+        <p className="max-w-2xl text-base leading-relaxed text-slate-700 dark:text-slate-300">
+          A payroll cut-off date is the last day on which timesheets,
+          overtime, expenses and payroll changes can be submitted and
+          still be included in that pay run. Anything that arrives
+          after it waits for the next run. Most cut-off calculators
+          answer for one date; this one takes your own pay pattern —
+          your pay date, your frequency, your cut-off rule — and
+          works out the cut-off date, the BACS submission date and
+          the pay period for your next twelve pay runs, with England
+          &amp; Wales bank holidays counted properly, so you can
+          publish the whole calendar to staff in one go.
+        </p>
+        <p className="max-w-2xl text-base leading-relaxed text-slate-700 dark:text-slate-300">
+          Set the pay date your runs start from, choose weekly,
+          fortnightly, four-weekly or monthly, and pick your cut-off
+          rule: a number of days before the pay date, or — for
+          monthly payrolls — a fixed day of the month such as the
+          15th. The schedule updates as you type.
+        </p>
+      </section>
+
+      <PayrollCutOffCalculator />
+
+      <section className="space-y-3">
+        <h2 className="text-xl font-semibold text-slate-900 dark:text-slate-50">
+          Three dates, three different jobs
+        </h2>
+        <p className="max-w-2xl text-base leading-relaxed text-slate-700 dark:text-slate-300">
+          Most cut-off confusion comes from treating three different
+          dates as one. The pay period is the stretch of work being
+          paid for. The cut-off date is the deadline for everything
+          about that work to reach payroll. The pay date is when the
+          money lands. A change can be inside the pay period and
+          still miss the pay date — if it arrives after the cut-off,
+          it is paid in the following run. That single distinction
+          settles most &ldquo;why isn&apos;t my overtime in this
+          month&apos;s pay?&rdquo; questions before they are asked.
+        </p>
+        <div className={tableWrapClass}>
+          <table className="w-full text-left text-sm table-stack">
+            <thead>
+              <tr className="border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800">
+                <th className={thClass}>Date</th>
+                <th className={thClass}>What it is</th>
+                <th className={thClass}>Who it matters to</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+              <tr>
+                <td className={`${tdClass} font-medium text-slate-900 dark:text-slate-50`}>Pay period</td>
+                <td className={tdClass}>The days of work this run pays for — a calendar month, or the week ending five days before a Friday payday.</td>
+                <td className={tdClass}>Employees checking their hours; managers approving timesheets.</td>
+              </tr>
+              <tr>
+                <td className={`${tdClass} font-medium text-slate-900 dark:text-slate-50`}>Cut-off date</td>
+                <td className={tdClass}>The last day timesheets, overtime, expenses, starters, leavers and changes can be submitted for this run.</td>
+                <td className={tdClass}>Everyone with something to submit — miss it and the item waits a run.</td>
+              </tr>
+              <tr>
+                <td className={`${tdClass} font-medium text-slate-900 dark:text-slate-50`}>BACS submission date</td>
+                <td className={tdClass}>The day the payment file must reach the bank — three working days before the pay date.</td>
+                <td className={tdClass}>Whoever runs the payroll; nothing can change after the file has gone.</td>
+              </tr>
+              <tr>
+                <td className={`${tdClass} font-medium text-slate-900 dark:text-slate-50`}>Pay date</td>
+                <td className={tdClass}>The day the money arrives in employees&apos; bank accounts.</td>
+                <td className={tdClass}>Employees — and HMRC, whose Full Payment Submission is due on or before this day.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section className="space-y-3">
+        <h2 className="text-xl font-semibold text-slate-900 dark:text-slate-50">
+          Worked example: monthly pay on the last working day, cut-off five working days before
+        </h2>
+        <p className="max-w-2xl text-base leading-relaxed text-slate-700 dark:text-slate-300">
+          The commonest UK pattern. Payday is the last working day of
+          the month and the cut-off is five working days earlier —
+          worked out by the calculator above, starting from
+          31 December 2026:
+        </p>
+        <RunTable runs={exMonthly} />
+        <p className="max-w-2xl text-base leading-relaxed text-slate-700 dark:text-slate-300">
+          Watch what the bank holidays do. In December, Christmas Day
+          and the Boxing Day substitute day sit inside the count, so
+          the cut-off lands on Tuesday 22 December and the BACS file
+          has to go on Christmas Eve. In March 2027, Good Friday
+          (26 March) and Easter Monday (29 March) both fall in the
+          run-up to the 31 March payday, which pulls the cut-off all
+          the way back to Monday 22 March — nine calendar days before
+          payday, for a rule that says five. And in May the pay date
+          itself moves: 31 May is the spring bank holiday, so payday
+          becomes Friday 28 May and every other date moves with it.
+          A cut-off calendar copied from last year&apos;s dates will
+          be wrong in at least three months of this year.
+        </p>
+      </section>
+
+      <section className="space-y-3">
+        <h2 className="text-xl font-semibold text-slate-900 dark:text-slate-50">
+          Worked example: paid on the 25th, cut-off fixed on the 15th
+        </h2>
+        <p className="max-w-2xl text-base leading-relaxed text-slate-700 dark:text-slate-300">
+          The other classic monthly pattern. The cut-off never moves
+          with the pay date — it is always the 15th — which makes it
+          easy to communicate and hard to misunderstand:
+        </p>
+        <RunTable runs={exFixedDay} />
+        <p className="max-w-2xl text-base leading-relaxed text-slate-700 dark:text-slate-300">
+          Two things to see in this table. First, the fixed day still
+          moves when it has to: in May 2027 the 15th is a Saturday,
+          so the cut-off becomes Friday 14 May, and in April the pay
+          date moves back from Sunday 25 April to Friday 23 April.
+          Second, the trade this pattern makes: the period is the
+          whole calendar month, but the cut-off falls on the 15th,
+          so hours worked after the 15th cannot be known when the
+          run is built. Employers on this pattern either estimate the
+          last part of the month and correct it next month, or pay
+          variable items — overtime, expenses, bonuses — a month in
+          arrears as a matter of policy. Neither is wrong; what
+          causes trouble is staff not knowing which one applies to
+          them.
+        </p>
+      </section>
+
+      <section className="space-y-3">
+        <h2 className="text-xl font-semibold text-slate-900 dark:text-slate-50">
+          Worked example: weekly pay on a Friday
+        </h2>
+        <p className="max-w-2xl text-base leading-relaxed text-slate-700 dark:text-slate-300">
+          Weekly payroll runs on a much tighter clock. The usual
+          shape is a week ending on Sunday, paid the following
+          Friday — five days in arrears — with timesheets closing two
+          working days before payday. From Friday 8 January 2027:
+        </p>
+        <RunTable runs={exWeekly} />
+        <p className="max-w-2xl text-base leading-relaxed text-slate-700 dark:text-slate-300">
+          The first run pays for Monday 28 December 2026 to Sunday
+          3 January 2027; timesheets close on Wednesday 6 January and
+          the money arrives on Friday 8 January. Notice that the BACS
+          submission (Tuesday 5 January) falls before the cut-off
+          here — with a two-working-day cut-off, the file has
+          already gone when the last timesheets arrive, which is why
+          weekly employers with a Friday payday so often work a week
+          further in arrears, or close timesheets on the Monday and
+          estimate the last days. If your weekly cut-off keeps
+          colliding with the BACS date, the fix is a longer lag
+          between period end and pay date, not a later cut-off.
+        </p>
+      </section>
+
+      <section className="space-y-3">
+        <h2 className="text-xl font-semibold text-slate-900 dark:text-slate-50">
+          The BACS three-day clock, and where the cut-off has to sit
+        </h2>
+        <p className="max-w-2xl text-base leading-relaxed text-slate-700 dark:text-slate-300">
+          BACS Direct Credit — the system almost every UK payroll
+          uses — moves money on a three-working-day cycle. The file
+          is submitted on day one, processed on day two, and the
+          money arrives in employees&apos; accounts on day three.
+          For a Friday payday the file must therefore be submitted
+          on the Tuesday. There is no faster setting inside BACS: a
+          file sent a day late pays a day late. Everything else in
+          the timetable has to fit before that submission moment —
+          the cut-off closes the inputs, the payroll is calculated
+          and checked, the Full Payment Submission goes to HMRC (it
+          must be sent on or before the pay date, and most payrolls
+          send it with the run), and only then does the file leave.
+        </p>
+        <p className="max-w-2xl text-base leading-relaxed text-slate-700 dark:text-slate-300">
+          That is the real reason cut-offs sit where they do. A
+          cut-off five working days before payday leaves two working
+          days between the cut-off and the BACS deadline — room to
+          check the run and fix errors. A cut-off three working days
+          before payday is the BACS deadline: the file goes the same
+          day the inputs close, and any error found afterwards is a
+          correction in the next run or an off-cycle payment.
+          Faster Payments can move money the same day and is the
+          usual rescue route for a missed payment, but at payroll
+          scale most employers stay on BACS because the three-day
+          cycle is predictable and cheap.
+        </p>
+      </section>
+
+      <section className="space-y-3">
+        <h2 className="text-xl font-semibold text-slate-900 dark:text-slate-50">
+          Choosing your cut-off: how many days, and which rule
+        </h2>
+        <p className="max-w-2xl text-base leading-relaxed text-slate-700 dark:text-slate-300">
+          The days-before rule keeps the gap between cut-off and
+          payday constant, so the checking time is the same every
+          run; the fixed-day rule keeps the deadline date constant,
+          so staff only ever have to remember one number. Either
+          works. What does not work is changing the pattern month to
+          month — the cut-off earns its keep by being predictable.
+          Typical lead times by frequency:
+        </p>
+        <div className={tableWrapClass}>
+          <table className="w-full text-left text-sm table-stack">
+            <thead>
+              <tr className="border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800">
+                <th className={thClass}>Pay frequency</th>
+                <th className={thClass}>Typical cut-off</th>
+                <th className={thClass}>Why</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+              <tr>
+                <td className={`${tdClass} font-medium text-slate-900 dark:text-slate-50`}>Weekly</td>
+                <td className={tdClass}>1–2 working days before payday</td>
+                <td className={tdClass}>The cycle is short; the arrears lag, not the cut-off, provides the processing time.</td>
+              </tr>
+              <tr>
+                <td className={`${tdClass} font-medium text-slate-900 dark:text-slate-50`}>Fortnightly</td>
+                <td className={tdClass}>2–3 working days before payday</td>
+                <td className={tdClass}>Twice the timesheets of a weekly run, on the same weekly rhythm.</td>
+              </tr>
+              <tr>
+                <td className={`${tdClass} font-medium text-slate-900 dark:text-slate-50`}>Four-weekly</td>
+                <td className={tdClass}>3–5 working days before payday</td>
+                <td className={tdClass}>Thirteen runs a year, each a month of hours to check — monthly-sized work, weekly-style dates.</td>
+              </tr>
+              <tr>
+                <td className={`${tdClass} font-medium text-slate-900 dark:text-slate-50`}>Monthly</td>
+                <td className={tdClass}>3–5 working days before payday, or a fixed day such as the 15th</td>
+                <td className={tdClass}>Five days if a bureau is involved or hours vary a lot; three for a small, mostly salaried payroll.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p className="max-w-2xl text-base leading-relaxed text-slate-700 dark:text-slate-300">
+          One deadline hides inside another: if a bureau or
+          accountant runs your payroll, the date in this table is
+          when they need the finished file — your own cut-off for
+          staff has to be earlier by whatever checking time you need
+          before sending it to them. Work backwards from the pay
+          date through their deadline to yours, and publish both.
+          When the run is done, the same calendar discipline applies
+          to what you hand employees: our{" "}
+          <Link href="/payslip-generator" className={linkClass}>
+            payslip generator
+          </Link>{" "}
+          produces the finished payslips, and the{" "}
+          <Link href="/employer-cost-calculator" className={linkClass}>
+            employer cost calculator
+          </Link>{" "}
+          shows what the run costs the business on top of the wages
+          themselves.
+        </p>
+      </section>
+
+      <section className="space-y-3">
+        <h2 className="text-xl font-semibold text-slate-900 dark:text-slate-50">
+          What happens to overtime and expenses after the cut-off
+        </h2>
+        <p className="max-w-2xl text-base leading-relaxed text-slate-700 dark:text-slate-300">
+          Nothing is lost — it is paid in the next run, as arrears.
+          Overtime worked before the cut-off but claimed after it,
+          an expense receipt submitted late, a bonus approved the
+          day after the deadline: all of them land in the following
+          pay run, taxed in the month they are paid. The same
+          applies in reverse to starters and leavers. A starter
+          whose bank details arrive after the cut-off is set up for
+          the next run (and paid both periods then), and a
+          leaver&apos;s final pay waits if their leaving date or
+          accrued holiday was not confirmed in time — which is why
+          HR teams chase leaver details harder than anything else
+          in the run-up to a cut-off.
+        </p>
+        <p className="max-w-2xl text-base leading-relaxed text-slate-700 dark:text-slate-300">
+          The exception is the off-cycle payment: a separate payment
+          made outside the normal run, usually by Faster Payments,
+          for the cases where waiting a month would be unreasonable
+          — a new starter who would otherwise go six weeks without
+          pay, or a payroll error that left someone seriously short.
+          Off-cycle payments cost time, sometimes a bank fee, and
+          still have to be reported to HMRC properly, so most
+          employers treat them as the rescue route, not a second
+          payroll. If the same item misses the cut-off every month,
+          the answer is to move the cut-off or the claim deadline —
+          not to normalise the rescue.
+        </p>
+      </section>
+
+      <section className="space-y-3">
+        <h2 className="text-xl font-semibold text-slate-900 dark:text-slate-50">
+          Bank holidays and weekends: why the dates move
+        </h2>
+        <p className="max-w-2xl text-base leading-relaxed text-slate-700 dark:text-slate-300">
+          Working days are Monday to Friday excluding bank
+          holidays, and payroll teams count in working days because
+          those are the days anyone is there to process the run. The
+          count is simple until a bank holiday lands inside it — and
+          then every date in the run moves. December is the extreme
+          case: with Christmas Day and the Boxing Day substitute
+          day inside the window, a five-working-day cut-off for a
+          31 December payday lands on 22 December, and the BACS file
+          goes on Christmas Eve. Easter does the same thing in
+          spring, and because Easter moves, the affected month
+          changes every year.
+        </p>
+        <p className="max-w-2xl text-base leading-relaxed text-slate-700 dark:text-slate-300">
+          Two cautions. First, the bank holiday lists differ across
+          the UK: England and Wales share one list of eight,
+          Scotland has nine (with 2 January and a summer holiday at
+          the start of August, and no Easter Monday), and Northern
+          Ireland has ten. A cut-off that is right for a payroll in
+          England can be a day out for one in Scotland — this
+          calculator uses the England and Wales list, so check
+          Scottish and Northern Irish runs against their own
+          calendars. Second, when a pay date itself falls on a
+          weekend or bank holiday, the settled practice is to pay on
+          the previous working day — early, never late — and to
+          tell staff the moved date well in advance. The calculator
+          moves monthly pay dates back automatically; weekly cycles
+          keep their weekday, so check any weekly pay date that
+          lands on a bank holiday, such as Good Friday, against your
+          own policy.
+        </p>
+      </section>
+
+      <section className="space-y-3">
+        <h2 className="text-xl font-semibold text-slate-900 dark:text-slate-50">
+          How this calculator works
+        </h2>
+        <p className="max-w-2xl text-base leading-relaxed text-slate-700 dark:text-slate-300">
+          The engine applies your rule exactly as written, run after
+          run. Weekly, fortnightly and four-weekly pay dates step
+          forward from the first pay date you give; monthly pay
+          dates repeat on the same day of the month, moving back to
+          the previous working day when that day is a weekend or an
+          England &amp; Wales bank holiday. A monthly pay period is
+          the calendar month the run covers; a weekly, fortnightly
+          or four-weekly period is the 7, 14 or 28 days ending the
+          number of days before the pay date that you set. The
+          days-before cut-off counts back from the pay date in
+          working days (bank holidays excluded) or calendar days,
+          as you choose; the fixed-day cut-off takes that day of the
+          month, moving back off weekends and bank holidays, and
+          dropping to the previous month if it would land on or
+          after the pay date. The BACS date is always three working
+          days before the pay date. Bank holidays are the GOV.UK
+          England and Wales list for 2026 to 2028, built into the
+          engine — the same list the worked examples above are
+          calculated from, so the examples and the calculator
+          cannot drift apart.
+        </p>
+        <p className="max-w-2xl text-base leading-relaxed text-slate-700 dark:text-slate-300">
+          What the calculator cannot know is your own organisation:
+          a bureau&apos;s earlier deadline, a finance team that only
+          approves on Thursdays, a factory shutdown week. Treat its
+          output as the skeleton of your payroll calendar, add those
+          local rules on top, and then publish the result — a
+          cut-off only works if the people submitting timesheets
+          know it exists. Related tools for the rest of the run:
+          the{" "}
+          <Link href="/payslip-calculator" className={linkClass}>
+            payslip calculator
+          </Link>{" "}
+          for what each employee&apos;s pay will show, the{" "}
+          <Link href="/employer-national-insurance-calculator" className={linkClass}>
+            employer NI calculator
+          </Link>{" "}
+          for the employer&apos;s National Insurance on the run, and
+          the{" "}
+          <Link href="/ssp-calculator" className={linkClass}>
+            SSP calculator
+          </Link>{" "}
+          for the statutory sick pay that so often arrives as a
+          last-minute change before the cut-off.
+        </p>
+      </section>
+
+      <section className="space-y-3">
+        <p className="max-w-2xl text-sm leading-relaxed text-slate-500 dark:text-slate-400">
+          This calculator is a planning tool, not payroll advice.
+          Cut-off dates are set by each employer&apos;s own policy
+          and contracts; the dates here follow the conventions
+          described above and the England &amp; Wales bank holiday
+          list. Check your own calendar against your payroll
+          provider&apos;s deadlines before publishing it to staff.
+        </p>
+      </section>
+
+      <RelatedCalculators href="/payroll-cut-off-date-calculator" />
+      <ShareButtons />
+      <ReviewCard />
+      <SubscribeBox />
+    </div>
+  );
+}

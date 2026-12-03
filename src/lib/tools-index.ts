@@ -78,6 +78,7 @@ export const CATEGORY_BY_HREF: Record<string, string> = {
   "/pro-rata-salary-calculator": "Pay & Salary",
   "/employer-national-insurance-calculator": "Business Tools",
   "/employer-cost-calculator": "Business Tools",
+  "/payroll-cut-off-date-calculator": "Business Tools",
   "/nhs-maternity-pay-calculator": "Family & Baby",
   "/nhs-pay-calculator": "Pay & Salary",
   "/nhs-band-5-pay": "Pay & Salary",
@@ -193,6 +194,15 @@ export const RELATED_BY_HREF: Record<string, string[]> = {
     "/p11d-calculator",
     "/minimum-wage-calculator",
     "/small-employers-relief-calculator",
+    "/payroll-cut-off-date-calculator",
+  ],
+  "/payroll-cut-off-date-calculator": [
+    "/employer-cost-calculator",
+    "/payslip-generator",
+    "/payslip-calculator",
+    "/employer-national-insurance-calculator",
+    "/ssp-calculator",
+    "/minimum-wage-calculator",
   ],
   "/nhs-maternity-pay-calculator": [
     "/maternity-pay-calculator",
@@ -379,6 +389,7 @@ export const RELATED_BY_HREF: Record<string, string[]> = {
     "/employer-national-insurance-calculator",
     "/40k-after-tax-uk",
     "/free-invoice-generator-uk",
+    "/payroll-cut-off-date-calculator",
   ],
   "/salary-sacrifice-calculator": [
     "/pension-drawdown-calculator",
@@ -817,6 +828,7 @@ const KEYWORDS_BY_HREF: Record<string, string> = {
   "/small-employers-relief-calculator": "small employers relief calculator 45000 test 109% reclaim statutory maternity pay smp claim back eps advance funding",
   "/pension-drawdown-calculator": "pension drawdown flexi access income",
   "/annuity-quote-calculator": "annuity quote calculator annuity rates calculator joint annuity calculator joint life annuity calculator annuity quotes best annuity rates uk pension annuity quote",
+  "/payroll-cut-off-date-calculator": "payroll cut off date calculator payroll cutoff date cut off date calculator payroll deadline timesheet deadline pay run dates bacs submission date",
   "/cms-calculator": "child maintenance service cms child support",
   "/stone-to-kg-converter": "stone to kg kilograms weight",
   "/kg-to-stone-converter": "kg to stone kilograms weight",
@@ -1176,6 +1188,12 @@ export const CARD_COPY_BY_HREF: Record<string, ToolCardCopy> = {
     description: "An instant annuity quote estimate for your own pot — single or joint life, level, 3% or RPI-linked, guarantee periods and a health uplift — priced from the dated Hargreaves Lansdown best-buy rates table, after tax.",
     audience: "No email, no callback: the full rates table is printed on the page.",
     linkText: "Open the annuity quote calculator →",
+  },
+  "/payroll-cut-off-date-calculator": {
+    title: "Payroll Cut-Off Date Calculator UK",
+    description: "Your cut-off date, BACS submission date and pay period for the next 12 pay runs — weekly, fortnightly, four-weekly or monthly, by days-before-payday or a fixed day of the month, with England & Wales bank holidays counted properly.",
+    audience: "For employers, payroll managers and bureaux publishing a payroll calendar.",
+    linkText: "Open the payroll cut-off calculator →",
   },
   "/pro-rata-holiday-calculator": {
     title: "Pro Rata Holiday Calculator",
