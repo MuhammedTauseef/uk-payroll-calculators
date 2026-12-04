@@ -7,7 +7,10 @@ import {
 
 /**
  * Editorial content for the per-band NHS pay pages
- * (/nhs-band-5-pay … /nhs-band-9-pay), added 29 November 2026.
+ * (/nhs-band-2-pay … /nhs-band-8a-pay; Bands 5 to 8a added
+ * 29 November 2026, Bands 2, 3 and 4 on 4 December 2026 — the
+ * take-home searches for those bands had Semrush-verified demand
+ * and no pages of their own).
  *
  * Every figure in this file is either read from AFC_BANDS (the
  * verified 2026/27 Agenda for Change scales in nhs-pay.ts) or
@@ -77,6 +80,120 @@ function metaDescription(bandIndex: number, roles: string): string {
 }
 
 export const NHS_BAND_PAGES: NhsBandContent[] = [
+  {
+    slug: "/nhs-band-2-pay",
+    bandIndex: 0,
+    headlineRoles:
+      "healthcare assistants, porters, receptionists, domestic and catering staff",
+    metaTitle: "NHS Band 2 Pay 2026/27 — Salary, Steps & Take-Home Pay",
+    metaDescription: `Band 2 pay in 2026/27 on the Agenda for Change scales: a single rate of ${gbp.format(AFC_BANDS[0].steps[0].annual)} a year (${gbp.format(AFC_BANDS[0].steps[0].hourly)} an hour), with estimated take-home pay of ${gbp.format(calculateNhsPay({ bandIndex: 0, stepIndex: 0, hoursPerWeek: 37.5, pensionRatePercent: nhsPensionRateFor(AFC_BANDS[0].steps[0].annual) }).netMonthly)} a month full time. For healthcare assistants, porters, receptionists and support staff.`,
+    intro:
+      "Band 2 is the NHS's foundation band — the grade of the support staff every ward, clinic and office depends on, and one of the largest bands in the service by headcount. Unusually, it has a single pay point: there are no steps to climb inside the band, so the rate you start on is the rate you stay on until the annual pay award moves it, or you move up to Band 3.",
+    whoFor:
+      "Band 2 covers healthcare assistants and clinical support workers on wards and in clinics, porters, receptionists and medical records staff, domestic and catering staff, pharmacy and sterile-services assistants, and entry-level admin staff. A large share of Band 2 posts involve shifts — nights, weekends and bank holidays — and Band 2 carries the most generous unsocial-hours enhancements in the service: an extra 41% for Saturdays and for hours worked between 8pm and 6am, and 83% for Sundays and public holidays, paid on top of the basic rate. For many Band 2 staff those enhancements, not the basic salary, are what decide the size of the payslip.",
+    progression:
+      "There is no progression inside Band 2 — no intermediate or top step — which is why the band's pay debate is always about the annual award and the move up. The step into Band 3 looks small at first (its entry point is only a few hundred pounds higher) but Band 3 has a top step of its own and opens the door to senior support roles; beyond that sit the Band 4 associate posts and, for healthcare assistants who train as nursing associates, a registered route into Band 5.",
+    faqs: (f) => [
+      {
+        question: "What is the Band 2 salary in 2026/27?",
+        answer: `Band 2 has a single pay point: ${gbp.format(f.entry.annual)} a year — ${gbp.format(f.entry.hourly)} an hour — for a full-time 37.5-hour week in England. It is the same rate as the closed Band 1. Unsocial-hours enhancements, overtime and the London supplement all come on top of the basic rate.`,
+      },
+      {
+        question: "How much does a Band 2 healthcare assistant take home?",
+        answer: `Full time on the single Band 2 rate, this site's calculator estimates take-home pay of ${gbp.format(f.entry.result.netMonthly)} a month after a ${f.entry.pensionRate}% NHS pension contribution (${gbp.format(f.entry.result.pensionAnnual)} a year), Income Tax of ${gbp.format(f.entry.result.incomeTax)} and National Insurance of ${gbp.format(f.entry.result.employeeNationalInsurance)}. Shift enhancements would add to that — Band 2 staff working regular nights and weekends often take home noticeably more.`,
+      },
+      {
+        question: "Does Band 2 pay go up the longer you stay?",
+        answer: `Not inside the band: Band 2 is a single rate, so there is no step to move up to — your pay rises only when the annual Agenda for Change award lifts the rate itself. The next rise comes from a Band 3 post, which starts at ${gbp.format(f.nextBandEntryAnnual ?? 0)} and climbs to ${gbp.format(AFC_BANDS[1].steps[AFC_BANDS[1].steps.length - 1].annual)} at its top step.`,
+      },
+      {
+        question: "What is Band 2 pay in London?",
+        answer: `London staff receive the High Cost Area Supplement on top of basic pay: 20% in Inner London (minimum ${gbp.format(5794)}, maximum ${gbp.format(8746)}), 15% in Outer London and 5% in the Fringe. Twenty per cent of the Band 2 rate is less than the Inner London minimum, so the minimum applies: the supplement is ${gbp.format(f.hcasInnerSupplement)}, taking basic pay to ${gbp.format(f.hcasInnerTotal)} before tax. HCAS is pensionable and taxed like the rest of your pay.`,
+      },
+      {
+        question: "What does a part-time Band 2 worker earn?",
+        answer: `Part-time pay is pro-rata: the annual salary shrinks in proportion to your hours while the hourly rate (${gbp.format(f.entry.hourly)}) stays the same. At 30 hours a week, gross pay is ${gbp.format(f.partTime30.grossAnnual)} a year and the estimated take-home is ${gbp.format(f.partTime30.netMonthly)} a month, with the pension contribution set by the tier your actual pay falls into.`,
+      },
+    ],
+  },
+  {
+    slug: "/nhs-band-3-pay",
+    bandIndex: 1,
+    headlineRoles:
+      "senior healthcare assistants, clinical support workers, therapy assistants and admin officers",
+    metaTitle: "NHS Band 3 Pay 2026/27 — Salary, Steps & Take-Home Pay",
+    metaDescription: metaDescription(
+      1,
+      "senior healthcare assistants, clinical support workers and admin officers",
+    ),
+    intro:
+      "Band 3 is the senior support band: the grade of experienced healthcare assistants, clinical support workers and skilled admin staff who have moved beyond entry-level duties. It has two pay points — entry, and a top step reached after two years — and it is the highest band most non-registered support staff reach without taking an associate or registered qualification.",
+    whoFor:
+      "Band 3 covers senior healthcare assistants and clinical support workers who take observations, run clinics or work in theatres and outpatients, therapy assistants supporting physiotherapists and occupational therapists, pharmacy assistants, medical secretaries and senior admin officers, and support staff in specialist areas such as dialysis, endoscopy and phlebotomy teams. Shift work is common, and Band 3 unsocial-hours enhancements add 35% for Saturdays and night hours and 69% for Sundays and public holidays on top of basic pay — a meaningful slice of a real Band 3 payslip.",
+    progression:
+      "Two years on the entry step takes you to the top step, subject to the pay progression rules — the shortest climb of any band that has steps. After that the band is flat: the next rise is a Band 4 post (nursing associate, associate practitioner, pharmacy technician), and Band 4's entry point sits only a little above the Band 3 top step, so the first promotion step is modest — it is Band 4's own top step, three years later, where the gap opens up.",
+    faqs: (f) => [
+      {
+        question: "What is the Band 3 salary in 2026/27?",
+        answer: `Band 3 pays ${gbp.format(f.entry.annual)} a year at the entry step and ${gbp.format(f.top.annual)} at the top step, for a full-time 37.5-hour week in England — ${gbp.format(f.entry.hourly)} an hour at entry, ${gbp.format(f.top.hourly)} at the top. Those are basic rates: unsocial-hours enhancements, overtime and the London supplement come on top.`,
+      },
+      {
+        question: "How much does a Band 3 take home per month?",
+        answer: `On the entry step, this site's calculator estimates take-home pay of ${gbp.format(f.entry.result.netMonthly)} a month after a ${f.entry.pensionRate}% NHS pension contribution (${gbp.format(f.entry.result.pensionAnnual)} a year), Income Tax of ${gbp.format(f.entry.result.incomeTax)} and National Insurance of ${gbp.format(f.entry.result.employeeNationalInsurance)}. At the top step the estimate is ${gbp.format(f.top.result.netMonthly)} a month — the pension rate is ${f.top.pensionRate}% at both steps.`,
+      },
+      {
+        question: "How long does it take to reach the top of Band 3?",
+        answer: `Two years: you move from the entry step (${gbp.format(f.entry.annual)}) to the top step (${gbp.format(f.top.annual)}) after two years in the band, subject to the pay progression rules in the NHS terms and conditions. The move is worth ${gbp.format(f.top.annual - f.entry.annual)} a year in gross pay, and about ${gbp.format(f.top.result.netMonthly - f.entry.result.netMonthly)} a month in estimated take-home pay.`,
+      },
+      {
+        question: "What is Band 3 pay in London?",
+        answer: `London staff receive the High Cost Area Supplement on top of basic pay: 20% in Inner London (minimum ${gbp.format(5794)}, maximum ${gbp.format(8746)}), 15% in Outer London and 5% in the Fringe. At the entry step, 20% of basic pay falls below the Inner London minimum, so the minimum applies: the supplement is ${gbp.format(f.hcasInnerSupplement)}, taking basic pay to ${gbp.format(f.hcasInnerTotal)} before tax. HCAS is pensionable and taxed like the rest of your pay.`,
+      },
+      {
+        question: "What does a part-time Band 3 worker earn?",
+        answer: `Part-time pay is pro-rata: the annual salary shrinks in proportion to your hours while the hourly rate (${gbp.format(f.entry.hourly)} at entry) stays the same. At 30 hours a week on the entry step, gross pay is ${gbp.format(f.partTime30.grossAnnual)} a year and the estimated take-home is ${gbp.format(f.partTime30.netMonthly)} a month, with the pension contribution set by the tier your actual pay falls into.`,
+      },
+    ],
+  },
+  {
+    slug: "/nhs-band-4-pay",
+    bandIndex: 2,
+    headlineRoles:
+      "nursing associates, pharmacy technicians, associate practitioners and senior support staff",
+    metaTitle: "NHS Band 4 Pay 2026/27 — Salary, Steps & Take-Home Pay",
+    metaDescription: metaDescription(
+      2,
+      "nursing associates, pharmacy technicians and associate practitioners",
+    ),
+    intro:
+      "Band 4 is the associate band — the highest Agenda for Change grade below registered practice, and the bridge into it. Its best-known role, the nursing associate, is a registered profession in its own right, and Band 4 is where support-workforce pay stops being flat: two steps, three years apart, and a pension contribution that jumps a tier halfway up the band.",
+    whoFor:
+      "Band 4 covers nursing associates (registered with the NMC, working alongside registered nurses), associate practitioners in therapies, sciences and theatres, pharmacy technicians, senior medical secretaries and team administrators, bed and discharge coordinators, and experienced support staff carrying their own caseloads or supervising Band 2 and 3 colleagues. Unsocial-hours enhancements at this band pay the standard Agenda for Change rates — an extra 30% for Saturdays and night hours, 60% for Sundays and public holidays — and many Band 4 posts, nursing associates especially, work the same rotating shifts as the nurses they support.",
+    progression:
+      "Three years on the entry step is the longest wait in the support bands before the top step, and the step up comes with a quirk: the entry step sits in the 6.5% NHS pension tier while the top step crosses the tier boundary into 8.3%, so the pension takes a bigger slice of a bigger salary and the take-home gain is smaller than the gross gap suggests. Beyond Band 4, most routes into Band 5 run through registration — nursing associates can top up to a registered nurse degree, and pharmacy technicians and associate practitioners move up through their own professional qualifications.",
+    faqs: (f) => [
+      {
+        question: "What is the Band 4 salary in 2026/27?",
+        answer: `Band 4 pays ${gbp.format(f.entry.annual)} a year at the entry step and ${gbp.format(f.top.annual)} at the top step, for a full-time 37.5-hour week in England — ${gbp.format(f.entry.hourly)} an hour at entry, ${gbp.format(f.top.hourly)} at the top. You reach the top step after three years in the band, subject to the pay progression rules. Basic rates only — enhancements, overtime and London weighting are extra.`,
+      },
+      {
+        question: "How much does a Band 4 take home per month?",
+        answer: `On the entry step, this site's calculator estimates take-home pay of ${gbp.format(f.entry.result.netMonthly)} a month after a ${f.entry.pensionRate}% NHS pension contribution (${gbp.format(f.entry.result.pensionAnnual)} a year), Income Tax of ${gbp.format(f.entry.result.incomeTax)} and National Insurance of ${gbp.format(f.entry.result.employeeNationalInsurance)}. At the top step the estimate is ${gbp.format(f.top.result.netMonthly)} a month.`,
+      },
+      {
+        question: "Why is the pension 6.5% at Band 4 entry but 8.3% at the top?",
+        answer: `Because the NHS pension contribution is a flat rate on all your pensionable pay, set by the tier your pay falls into — and Band 4 straddles a tier boundary. The entry step (${gbp.format(f.entry.annual)}) sits in the tier that ends at ${gbp.format(28854)}, so the rate is ${f.entry.pensionRate}%. The top step (${gbp.format(f.top.annual)}) is over the ${gbp.format(28855)} line, so the rate is ${f.top.pensionRate}% on the whole salary. It is why the top step's take-home gain is smaller than the ${gbp.format(f.top.annual - f.entry.annual)} gross gap suggests.`,
+      },
+      {
+        question: "What is Band 4 pay in London?",
+        answer: `London staff receive the High Cost Area Supplement on top of basic pay: 20% in Inner London (minimum ${gbp.format(5794)}, maximum ${gbp.format(8746)}), 15% in Outer London and 5% in the Fringe. At the entry step, 20% of basic pay falls just below the Inner London minimum, so the minimum applies: the supplement is ${gbp.format(f.hcasInnerSupplement)}, taking basic pay to ${gbp.format(f.hcasInnerTotal)} before tax. HCAS is pensionable and taxed like the rest of your pay.`,
+      },
+      {
+        question: "What does a part-time Band 4 worker earn?",
+        answer: `Part-time pay is pro-rata: the annual salary shrinks in proportion to your hours while the hourly rate (${gbp.format(f.entry.hourly)} at entry) stays the same. At 30 hours a week on the entry step, gross pay is ${gbp.format(f.partTime30.grossAnnual)} a year and the estimated take-home is ${gbp.format(f.partTime30.netMonthly)} a month, with the pension contribution set by the tier your actual — pro-rata — pay falls into.`,
+      },
+    ],
+  },
   {
     slug: "/nhs-band-5-pay",
     bandIndex: 3,

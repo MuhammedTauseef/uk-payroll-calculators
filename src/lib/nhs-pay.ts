@@ -1,4 +1,8 @@
 import { employeeNiFor, incomeTaxFor } from "./takehome.ts";
+import {
+  calculateStudentLoan,
+  type StudentLoanPlanId,
+} from "./student-loan.ts";
 
 /**
  * NHS Agenda for Change (AfC) pay — England, 2026/27.
@@ -30,6 +34,10 @@ import { employeeNiFor, incomeTaxFor } from "./takehome.ts";
  * gross − pension) but National Insurance is still charged on the full
  * gross. Tax and NI reuse the site's take-home helpers (2026/27 PAYE,
  * England/Wales/NI) so the estimate matches the take-home calculator.
+ * A student loan repayment, when a plan is chosen, is charged on the
+ * full gross pay as well (PAYE works the same way) and reuses the
+ * site's student-loan helper with the GOV.UK 2026/27 thresholds; with
+ * no plan chosen it is zero, so every pre-loan figure is unchanged.
  */
 
 export interface NhsPayStep {
@@ -187,6 +195,10 @@ export interface NhsPayInput {
   hoursPerWeek: number;
   /** Pension contribution, % of pensionable pay (editable on the page). */
   pensionRatePercent: number;
+  /** Undergraduate student loan plan, if any (added 4 December 2026). */
+  studentLoanPlan?: StudentLoanPlanId | null;
+  /** True when the member also repays a Postgraduate Loan. */
+  hasPostgraduateLoan?: boolean;
 }
 
 export interface NhsPayResult {
@@ -204,6 +216,9 @@ export interface NhsPayResult {
   pensionMonthly: number;
   incomeTax: number;
   employeeNationalInsurance: number;
+  /** Student loan repayment (zero unless a plan was chosen). */
+  studentLoanAnnual: number;
+  studentLoanMonthly: number;
   /** Estimated take-home pay. */
   netAnnual: number;
   netMonthly: number;
@@ -227,7 +242,14 @@ export function calculateNhsPay(input: NhsPayInput): NhsPayResult {
   // Net pay arrangement: tax is charged after pension, NI on full gross.
   const tax = incomeTaxFor(Math.max(0, gross - pension));
   const ni = employeeNiFor(gross);
-  const net = gross - pension - tax - ni;
+  // Student loan is charged on the full gross pay too, when a plan
+  // has been chosen; it never reduces tax or NI.
+  const studentLoan = calculateStudentLoan({
+    annualIncome: gross,
+    undergraduatePlan: input.studentLoanPlan ?? null,
+    hasPostgraduateLoan: input.hasPostgraduateLoan ?? false,
+  });
+  const net = gross - pension - tax - ni - studentLoan.totalAnnual;
 
   return {
     band: band.band,
@@ -241,6 +263,8 @@ export function calculateNhsPay(input: NhsPayInput): NhsPayResult {
     pensionMonthly: round2(pension / 12),
     incomeTax: round2(tax),
     employeeNationalInsurance: round2(ni),
+    studentLoanAnnual: studentLoan.totalAnnual,
+    studentLoanMonthly: studentLoan.totalMonthly,
     netAnnual: round2(net),
     netMonthly: round2(net / 12),
     netWeekly: round2(net / 52),

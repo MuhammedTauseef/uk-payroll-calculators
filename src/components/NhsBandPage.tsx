@@ -21,8 +21,9 @@ import ShareButtons from "@/components/ShareButtons";
 import RelatedCalculators from "@/components/RelatedCalculators";
 
 /**
- * The per-band NHS pay pages (Bands 5, 6, 7 and 8a), added
- * 29 November 2026. One shared renderer: every figure on every
+ * The per-band NHS pay pages (Bands 2, 3, 4, 5, 6, 7 and 8a; Bands
+ * 5 to 8a added 29 November 2026, Bands 2 to 4 on 4 December 2026).
+ * One shared renderer: every figure on every
  * band page is computed from AFC_BANDS by calculateNhsPay — the
  * same engine the NHS pay calculator runs — and the band-specific
  * writing lives in src/lib/nhs-band-content.ts. Bands 8b to 9 have
@@ -273,14 +274,27 @@ export default function NhsBandPage({
         <h1 className="text-3xl font-bold tracking-tight text-slate-900 dark:text-slate-50 sm:text-4xl">
           NHS {band.band} Pay
         </h1>
-        {/* Answer-first intro (40–60 words), then the band's own story. */}
+        {/* Answer-first intro (40–60 words), then the band's own story.
+            Single-point bands (Band 2) get a single-rate lead-in. */}
         <p className={bodyClass}>
-          {band.band} pays {gbp.format(facts.entry.annual)} a year at the
-          entry step and {gbp.format(facts.top.annual)} at the top step
-          in 2026/27 — estimated take-home of{" "}
-          {gbp.format(facts.entry.result.netMonthly)} to{" "}
-          {gbp.format(facts.top.result.netMonthly)} a month after NHS
-          pension, Income Tax and National Insurance. {content.intro}
+          {facts.top.annual > facts.entry.annual ? (
+            <>
+              {band.band} pays {gbp.format(facts.entry.annual)} a year
+              at the entry step and {gbp.format(facts.top.annual)} at
+              the top step in 2026/27 — estimated take-home of{" "}
+              {gbp.format(facts.entry.result.netMonthly)} to{" "}
+              {gbp.format(facts.top.result.netMonthly)} a month after
+              NHS pension, Income Tax and National Insurance.{" "}
+            </>
+          ) : (
+            <>
+              {band.band} pays {gbp.format(facts.entry.annual)} a year
+              at its single pay point in 2026/27 — estimated take-home
+              of {gbp.format(facts.entry.result.netMonthly)} a month
+              after NHS pension, Income Tax and National Insurance.{" "}
+            </>
+          )}
+          {content.intro}
         </p>
       </section>
 
@@ -350,11 +364,27 @@ export default function NhsBandPage({
         <h2 className={h2Class}>Pay progression in {band.band}</h2>
         <p className={bodyClass}>{content.progression}</p>
         <p className={bodyClass}>
-          In numbers: entry to top is worth{" "}
-          {gbp.format(facts.top.annual - facts.entry.annual)} a year in
-          gross pay, and about{" "}
-          {gbp.format(facts.top.result.netMonthly - facts.entry.result.netMonthly)}{" "}
-          a month in estimated take-home pay at full time.
+          {facts.top.annual > facts.entry.annual ? (
+            <>
+              In numbers: entry to top is worth{" "}
+              {gbp.format(facts.top.annual - facts.entry.annual)} a
+              year in gross pay, and about{" "}
+              {gbp.format(
+                facts.top.result.netMonthly -
+                  facts.entry.result.netMonthly,
+              )}{" "}
+              a month in estimated take-home pay at full time.
+            </>
+          ) : (
+            <>
+              In numbers: there is no step to price — the full-time
+              rate is {gbp.format(facts.entry.annual)} however long
+              you have been in the band, so the next rise has to come
+              from the annual pay award or from {facts.nextBandLabel},
+              which starts at{" "}
+              {gbp.format(facts.nextBandEntryAnnual ?? 0)}.
+            </>
+          )}
           {facts.prevBandTopAnnual !== null && (
             <>
               {" "}
@@ -429,7 +459,8 @@ export default function NhsBandPage({
           <Link href="/nhs-band-8a-pay#bands-8b-9" className={linkClass}>
             Band 8b, 8c, 8d and Band 9 pay
           </Link>
-          . Band 2, 3 and 4 pay points are in the full table on the{" "}
+          . Every band's pay points are also set out in the full
+          table on the{" "}
           <Link href="/nhs-pay-calculator" className={linkClass}>
             NHS pay calculator
           </Link>{" "}

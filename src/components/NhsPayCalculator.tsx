@@ -10,6 +10,10 @@ import {
   nhsPensionRateFor,
   NHS_FULL_TIME_HOURS,
 } from "@/lib/nhs-pay";
+import {
+  STUDENT_LOAN_PLANS,
+  type StudentLoanPlanId,
+} from "@/lib/student-loan";
 
 const gbp = new Intl.NumberFormat("en-GB", {
   style: "currency",
@@ -35,6 +39,12 @@ export default function NhsPayCalculator({
   const [stepIndex, setStepIndex] = useState(0); // Entry
   const [hours, setHours] = useState("37.5");
   const [pensionEdited, setPensionEdited] = useState<string | null>(null);
+  // Student loan (added 4 December 2026): "" is no loan; a plan id is
+  // that plan; "postgraduate" on its own is a Postgraduate Loan only.
+  const [loanPlan, setLoanPlan] = useState<"" | StudentLoanPlanId>("");
+  const [alsoPostgraduate, setAlsoPostgraduate] = useState(false);
+  const hasUndergraduatePlan =
+    loanPlan !== "" && loanPlan !== "postgraduate";
 
   const band = AFC_BANDS[bandIndex];
   const hoursNumber = parseAmount(hours);
@@ -56,8 +66,19 @@ export default function NhsPayCalculator({
         stepIndex: Math.min(stepIndex, band.steps.length - 1),
         hoursPerWeek: hoursNumber,
         pensionRatePercent: pensionRate,
+        studentLoanPlan: loanPlan === "" ? null : loanPlan,
+        hasPostgraduateLoan: hasUndergraduatePlan && alsoPostgraduate,
       }),
-    [bandIndex, stepIndex, band, hoursNumber, pensionRate],
+    [
+      bandIndex,
+      stepIndex,
+      band,
+      hoursNumber,
+      pensionRate,
+      loanPlan,
+      hasUndergraduatePlan,
+      alsoPostgraduate,
+    ],
   );
 
   return (
@@ -157,6 +178,47 @@ export default function NhsPayCalculator({
             your pay — change it if yours differs.
           </p>
         </div>
+
+        <div>
+          <label htmlFor="nhs-student-loan" className={labelClass}>
+            Student loan
+          </label>
+          <select
+            id="nhs-student-loan"
+            value={loanPlan}
+            onChange={(e) =>
+              setLoanPlan(e.target.value as "" | StudentLoanPlanId)
+            }
+            className={inputClass}
+          >
+            <option value="">No student loan</option>
+            {STUDENT_LOAN_PLANS.map((plan) => (
+              <option key={plan.id} value={plan.id}>
+                {plan.id === "postgraduate"
+                  ? "Postgraduate Loan only"
+                  : `${plan.label} — repay over ${gbp.format(plan.annualThreshold)}`}
+              </option>
+            ))}
+          </select>
+          <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
+            Repayments are worked out on your full gross pay, using the
+            2026/27 thresholds.
+          </p>
+          {hasUndergraduatePlan && (
+            <label className="mt-2 flex items-start gap-2 text-sm text-slate-700 dark:text-slate-300">
+              <input
+                type="checkbox"
+                checked={alsoPostgraduate}
+                onChange={(e) => setAlsoPostgraduate(e.target.checked)}
+                className="mt-0.5 h-4 w-4 rounded border-slate-300 dark:border-slate-700"
+              />
+              <span>
+                I also have a Postgraduate Loan (both repayments run at
+                once)
+              </span>
+            </label>
+          )}
+        </div>
       </div>
 
       <div className="mt-6 rounded-xl border border-brand-100 dark:border-brand-900 bg-brand-50 dark:bg-brand-900/30 p-5 print:mt-0 print:border-slate-300">
@@ -171,7 +233,15 @@ export default function NhsPayCalculator({
           </p>
           <p>
             {result.band}, {result.stepLabel.toLowerCase()} step ·{" "}
-            {hoursNumber} hours a week · pension {pensionRate}%.
+            {hoursNumber} hours a week · pension {pensionRate}%
+            {loanPlan !== "" &&
+              ` · student loan: ${
+                loanPlan === "postgraduate"
+                  ? "Postgraduate Loan"
+                  : (STUDENT_LOAN_PLANS.find((p) => p.id === loanPlan)
+                      ?.label ?? "")
+              }${hasUndergraduatePlan && alsoPostgraduate ? " + Postgraduate Loan" : ""}`}
+            .
           </p>
         </div>
 
@@ -248,13 +318,24 @@ export default function NhsPayCalculator({
               {gbp.format(result.employeeNationalInsurance)} a year.
             </dd>
           </div>
+          {loanPlan !== "" && (
+            <div>
+              <dt className="inline font-medium">Student loan: </dt>
+              <dd className="inline">
+                {gbp.format(result.studentLoanAnnual)} a year (
+                {gbp.format(result.studentLoanMonthly)} a month),
+                charged on your full gross pay.
+              </dd>
+            </div>
+          )}
         </dl>
 
         <p className="mt-3 text-sm text-slate-600 dark:text-slate-300">
           This is an estimate: it uses basic England pay without the
           London High Cost Area Supplement, unsocial-hours enhancements
-          or overtime, and the standard tax code with no student loan.
-          Your payslip can differ.
+          or overtime, and the standard tax code
+          {loanPlan === "" ? " with no student loan" : ""}. Your payslip
+          can differ.
         </p>
 
         <PrintButton />

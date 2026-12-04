@@ -506,8 +506,11 @@ export default function NhsPayCalculatorPage() {
           contribution comes off your pay before Income Tax is worked
           out — but National Insurance is still charged on your full
           gross pay. The estimate uses the {PAYE_RATES_LABEL.toLowerCase()}{" "}
-          with the standard personal allowance and tax code, and no
-          student loan. For a salary outside the NHS, the{" "}
+          with the standard personal allowance and tax code. If you
+          have a student loan, choose your plan in the calculator and
+          the estimate takes the repayment off as well; the tables and
+          worked examples on this page are shown without one. For a
+          salary outside the NHS, the{" "}
           <Link
             href="/40k-after-tax-uk"
             className="font-semibold text-brand-700 dark:text-brand-300 underline decoration-brand-300 underline-offset-2 hover:text-brand-800 dark:hover:text-brand-300"
