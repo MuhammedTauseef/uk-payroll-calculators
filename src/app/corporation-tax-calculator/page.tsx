@@ -500,7 +500,14 @@ export default function CorporationTaxCalculatorPage() {
             dividend tax calculator
           </Link>{" "}
           settles what the director keeps — its optimiser runs both
-          sides of the loop at once. Contractors deciding between a
+          sides of the loop at once. For the fuller director
+          calculation — the salary searched against the profit, with
+          a second director, company pension contributions and the
+          same split priced in both tax years — use the{" "}
+          <Link href="/director-salary-calculator" className={linkClass}>
+            director salary &amp; dividend calculator
+          </Link>
+          . Contractors deciding between a
           limited company and an umbrella will also want the{" "}
           <Link href="/ir35-calculator" className={linkClass}>
             IR35 calculator
