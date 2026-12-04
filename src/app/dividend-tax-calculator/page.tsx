@@ -272,7 +272,15 @@ export default function DividendTaxCalculatorPage() {
           not just the answer. Directors deciding how to pay
           themselves should use the second mode instead: it searches
           salary levels against your company&apos;s profit, Corporation
-          Tax included, and finds the mix that keeps the most. The{" "}
+          Tax included, and finds the mix that keeps the most. The
+          full version of that search — with a second director, the
+          Employment Allowance, company pension contributions, other
+          income, a student loan, Scotland and both tax years — is
+          the{" "}
+          <Link href="/director-salary-calculator" className={linkClass}>
+            director salary &amp; dividend calculator
+          </Link>
+          . The{" "}
           <Link href="/corporation-tax-calculator" className={linkClass}>
             corporation tax calculator
           </Link>{" "}
@@ -513,6 +521,26 @@ export default function DividendTaxCalculatorPage() {
           </Link>{" "}
           cover the employed side of that comparison.
         </p>
+        <div className="max-w-2xl rounded-2xl border border-brand-200 bg-brand-50 p-5 dark:border-slate-700 dark:bg-slate-800/60">
+          <h3 className="text-base font-semibold text-slate-900 dark:text-slate-50">
+            The full director calculation
+          </h3>
+          <p className="mt-1 text-base leading-relaxed text-slate-700 dark:text-slate-300">
+            The optimiser above is the quick version of the search —
+            one director, one tax year, no other income. For the full
+            version, use the{" "}
+            <Link href="/director-salary-calculator" className={linkClass}>
+              director salary &amp; dividend calculator
+            </Link>
+            : it runs the same profit-first search with a second
+            director, the Employment Allowance, company pension
+            contributions, other income, a student loan charged on
+            the total income, Scotland&apos;s salary bands,
+            associated companies, and the same split priced in
+            2025/26 so you can see what the April 2026 dividend rise
+            costs on your own figures.
+          </p>
+        </div>
       </section>
 
       <section className="space-y-3 print:hidden">
