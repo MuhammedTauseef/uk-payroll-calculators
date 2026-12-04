@@ -369,7 +369,11 @@ export default function Ir35CalculatorPage() {
           before that salary is set, so run the same rate through the
           umbrella calculator before comparing offers. Outside IR35,
           the figures are the simplified limited-company route (a
-          £12,570 salary, the rest as dividends); a director running
+          £12,570 salary, the rest as dividends) — the{" "}
+          <Link href="/director-salary-calculator" className={linkClass}>
+            director salary &amp; dividend calculator
+          </Link>{" "}
+          works that route out in full on your own profit; a director running
           that company has to keep its books, file its accounts and
           take the dividends in the right order, and{" "}
           <a
