@@ -244,6 +244,12 @@ export const AppConfig = {
       flag: "🇬🇧",
     },
     {
+      href: "/director-salary-calculator",
+      label: "Director Salary Calculator",
+      icon: "💰",
+      flag: "🇬🇧",
+    },
+    {
       href: "/corporation-tax-calculator",
       label: "Corporation Tax Calculator",
       icon: "🏢",
