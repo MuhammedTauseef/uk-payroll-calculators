@@ -183,6 +183,13 @@ export default function IncomeTaxBandsPage() {
           to £37,482.05 of tax against £33,432.00 in England — a
           difference of £4,050.05 a year, which is why the tool above
           asks where you pay tax before it shows you a single figure.
+          Directors in Scotland live the split directly — Scottish
+          bands on the salary, UK-wide rates on the dividends — which
+          the{" "}
+          <Link href="/director-salary-calculator" className={linkClass}>
+            director salary &amp; dividend calculator
+          </Link>{" "}
+          models as one calculation.
         </p>
         <BandTable rows={SCOTLAND_ROWS} />
       </section>
