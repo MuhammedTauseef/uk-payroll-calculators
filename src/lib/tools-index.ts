@@ -117,6 +117,7 @@ export const CATEGORY_BY_HREF: Record<string, string> = {
   "/second-job-tax-calculator": "Tax & HMRC",
   "/salary-comparison-calculator": "Pay & Salary",
   "/dividend-tax-calculator": "Tax & HMRC",
+  "/director-salary-calculator": "Tax & HMRC",
   "/corporation-tax-calculator": "Tax & HMRC",
   "/day-rate-calculator": "Pay & Salary",
   "/free-invoice-generator-uk": "Business Tools",
@@ -773,6 +774,7 @@ export const RELATED_BY_HREF: Record<string, string[]> = {
     "/student-loan-repayment-calculator",
   ],
   "/dividend-tax-calculator": [
+    "/director-salary-calculator",
     "/corporation-tax-calculator",
     "/salary-sacrifice-calculator",
     "/ir35-calculator",
@@ -780,7 +782,15 @@ export const RELATED_BY_HREF: Record<string, string[]> = {
     "/hmrc-tax-code-checker",
     "/student-loan-repayment-calculator",
   ],
+  "/director-salary-calculator": [
+    "/dividend-tax-calculator",
+    "/corporation-tax-calculator",
+    "/salary-sacrifice-calculator",
+    "/student-loan-repayment-calculator",
+    "/employer-national-insurance-calculator",
+  ],
   "/corporation-tax-calculator": [
+    "/director-salary-calculator",
     "/dividend-tax-calculator",
     "/ir35-calculator",
     "/employer-cost-calculator",
@@ -839,6 +849,7 @@ const KEYWORDS_BY_HREF: Record<string, string> = {
   "/second-job-tax-calculator": "second job tax calculator two jobs tax calculator two job salary calculator second job tax br code d0 national insurance per job two incomes take home",
   "/salary-comparison-calculator": "salary comparison calculator compare two salaries salary comparison compare salaries after tax job offer comparison take home difference keep percentage marginal tax rate 60% tax trap total reward employer pension part time hourly",
   "/dividend-tax-calculator": "dividend tax calculator uk dividend tax calculator tax on dividends dividend allowance 500 salary vs dividends director salary dividend optimiser best salary dividend mix limited company take home self assessment set aside",
+  "/director-salary-calculator": "director salary calculator director salary and dividend calculator optimal director salary limited company salary dividend calculator best salary dividend mix how much salary should i pay myself as a director director take home pay corporation tax employment allowance state pension qualifying year",
   "/corporation-tax-calculator": "corporation tax calculator uk corporation tax calculator limited company tax calculator ltd company tax marginal relief small profits rate 19% 25% associated companies taxable profit builder ct600 deadline pay corporation tax",
   "/ir35-calculator": "ir35 off payroll contractor status",
   "/cis-deduction-calculator": "cis deduction construction industry scheme cis tax subcontractor contractor 20% 30% gross payment status",
@@ -1108,6 +1119,12 @@ export const CARD_COPY_BY_HREF: Record<string, ToolCardCopy> = {
     description: "Work out the tax on your dividends for 2026/27 the way HMRC stacks it — Personal Allowance first, the £500 dividend allowance inside the bands, then 10.75%, 35.75% and 39.35% slice by slice, with the full breakdown shown.",
     audience: "Includes the salary-and-dividend optimiser: give it the company profit and it finds the split that leaves the most in your pocket, Corporation Tax included.",
     linkText: "Open the dividend tax calculator →",
+  },
+  "/director-salary-calculator": {
+    title: "Director Salary & Dividend Calculator",
+    description: "Work out the best salary to take from your limited company: enter the profit and it searches every salary — employer NI, Corporation Tax with Marginal Relief, dividends and your personal tax — to find the split that keeps the most, for 2026/27 and 2025/26.",
+    audience: "Covers two directors, the Employment Allowance, company pension contributions, student loans, other income and Scotland.",
+    linkText: "Open the director salary calculator →",
   },
   "/corporation-tax-calculator": {
     title: "Corporation Tax Calculator",
