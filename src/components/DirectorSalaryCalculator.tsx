@@ -547,6 +547,7 @@ export default function DirectorSalaryCalculator() {
             <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
               {result.comparison.map((row) => {
                 const isBest =
+                  row.affordable &&
                   Math.abs(row.salaryPerDirector - result.best.salaryPerDirector) <
                     0.005 && Math.abs(row.keep - result.best.keep) < 0.005;
                 const isChosen =
@@ -589,9 +590,12 @@ export default function DirectorSalaryCalculator() {
                     <td className={tdClass}>
                       {fmtMoney(row.extractionLoanPerDirector * row.directors)}
                     </td>
-                    <td className={tdClass}>{fmtMoney(row.keep)}</td>
                     <td className={tdClass}>
-                      {row.keep >= result.best.keep - 0.005
+                      {row.affordable ? fmtMoney(row.keep) : "—"}
+                    </td>
+                    <td className={tdClass}>
+                      {!row.affordable ||
+                      row.keep >= result.best.keep - 0.005
                         ? "—"
                         : `−${fmtMoney(result.best.keep - row.keep)}`}
                     </td>
