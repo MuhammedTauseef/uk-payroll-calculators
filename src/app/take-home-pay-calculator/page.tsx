@@ -131,7 +131,14 @@ export default function TakeHomePayCalculatorPage() {
           tax code, pension contribution and student loan plan included.
           On £40,000 you take home {gbp.format(at40k.netAnnual)} a year
           before pension and loan deductions; enter your own figures
-          below for your own number.
+          below for your own number. Directors of limited companies
+          should not read this page as the whole answer — your
+          take-home is set by the salary you choose against the
+          company&apos;s profit, which the{" "}
+          <Link href="/director-salary-calculator" className={linkClass}>
+            director salary &amp; dividend calculator
+          </Link>{" "}
+          searches for you.
         </p>
       </section>
 
