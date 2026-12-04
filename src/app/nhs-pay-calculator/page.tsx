@@ -499,6 +499,98 @@ export default function NhsPayCalculatorPage() {
 
       <section className="space-y-3">
         <h2 className="text-xl font-semibold text-slate-900 dark:text-slate-50">
+          Unsocial hours, overtime — and why your payslip differs
+        </h2>
+        <p className="max-w-2xl text-base leading-relaxed text-slate-700 dark:text-slate-300">
+          The calculator above works on basic pay, but most NHS
+          payslips carry more than that. Hours worked on Saturdays,
+          at night and on Sundays or public holidays are paid at
+          enhanced rates under Section 2 of the NHS Terms and
+          Conditions of Service Handbook — the lower your band, the
+          bigger the enhancement:
+        </p>
+        <div className={tableWrapClass}>
+          <table className="w-full text-left text-sm table-stack">
+            <thead>
+              <tr className="border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800">
+                <th className={thClass}>Pay band</th>
+                <th className={thClass}>
+                  Saturdays and nights (8pm–6am)
+                </th>
+                <th className={thClass}>Sundays and public holidays</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+              <tr>
+                <td className={tdClass}>Band 2</td>
+                <td className={tdClass}>Basic pay plus 41%</td>
+                <td className={tdClass}>Basic pay plus 83%</td>
+              </tr>
+              <tr>
+                <td className={tdClass}>Band 3</td>
+                <td className={tdClass}>Basic pay plus 35%</td>
+                <td className={tdClass}>Basic pay plus 69%</td>
+              </tr>
+              <tr>
+                <td className={tdClass}>Bands 4 to 9</td>
+                <td className={tdClass}>Basic pay plus 30%</td>
+                <td className={tdClass}>Basic pay plus 60%</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p className="max-w-2xl text-base leading-relaxed text-slate-700 dark:text-slate-300">
+          Overtime is separate again (Section 3 of the Handbook):
+          staff in Bands 1 to 7 are paid time and a half for hours
+          beyond the 37.5-hour full-time week, and double time for
+          overtime worked on a general public holiday. Part-time
+          staff are paid at plain time for extra hours until their
+          week reaches 37.5 hours — only hours beyond that attract
+          the overtime rate. Bands 8 and 9 are not entitled to
+          overtime payments and take time off in lieu instead.
+        </p>
+        <p className="max-w-2xl text-base leading-relaxed text-slate-700 dark:text-slate-300">
+          That is also why a real payslip can land below the estimate
+          here, or move from month to month. A pay rise, a step up or
+          a run of bank shifts can push your pensionable pay over a
+          tier boundary, and because the higher rate applies to all
+          of your pay, the pension line jumps by more than the rise
+          alone suggests — Band 4 crosses a boundary inside the band,
+          as its{" "}
+          <Link
+            href="/nhs-band-4-pay"
+            className="font-semibold text-brand-700 dark:text-brand-300 underline decoration-brand-300 underline-offset-2 hover:text-brand-800 dark:hover:text-brand-300"
+          >
+            Band 4 pay guide
+          </Link>{" "}
+          shows. New starters are sometimes put on an emergency tax
+          code (such as 1257L W1/M1) for their first payslips, which
+          overstates the tax until HMRC corrects it; a student loan
+          repayment — selectable in the calculator above — is another
+          deduction first payslips surprise people with; and a month
+          with fewer nights or weekends simply carries fewer
+          enhancements than the month before.
+        </p>
+        <p className="max-w-2xl text-base leading-relaxed text-slate-700 dark:text-slate-300">
+          One question the pension line always raises: can you opt
+          out? Yes — membership is your choice, and your employer or
+          NHSBSA can give you the opt-out form. What you give up is
+          the employer contribution of 23.7% of pensionable pay paid
+          on top of your own, the pension built up for that period,
+          and cover such as death-in-service benefits while you are
+          out; you can apply to rejoin later. The calculator shows
+          the short-term effect of any contribution rate — set the
+          pension field to 0 to see the payslip without it — but the
+          trade-off above is the other half of that sum.
+        </p>
+        <p className="text-sm text-slate-500 dark:text-slate-400">
+          Enhancement and overtime rules: NHS Terms and Conditions of
+          Service Handbook, Sections 2 and 3 (NHS Employers).
+        </p>
+      </section>
+
+      <section className="space-y-3">
+        <h2 className="text-xl font-semibold text-slate-900 dark:text-slate-50">
           How the take-home estimate works
         </h2>
         <p className="max-w-2xl text-base leading-relaxed text-slate-700 dark:text-slate-300">
