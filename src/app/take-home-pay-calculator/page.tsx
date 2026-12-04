@@ -189,7 +189,18 @@ export default function TakeHomePayCalculatorPage() {
           <Link href="/blog/take-home-pay" className={linkClass}>
             take-home pay guide
           </Link>
-          , which walks through the bands salary by salary.
+          , which walks through the bands salary by salary. One
+          floor sits underneath every line of the table: at 40
+          hours a week the National Living Wage from April 2026
+          comes to £26,436.80 a year before tax, and the legal
+          floor for younger workers is lower. If you are paid by
+          the hour, the{" "}
+          <Link href="/minimum-wage-calculator" className={linkClass}>
+            minimum wage calculator
+          </Link>{" "}
+          checks your rate against the minimum for your age —
+          including the deductions and unpaid hours that can
+          quietly pull it below the line.
         </p>
       </section>
 

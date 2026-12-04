@@ -345,6 +345,7 @@ export const RELATED_BY_HREF: Record<string, string[]> = {
     "/pro-rata-holiday-calculator",
     "/overtime-calculator",
     "/ssp-calculator",
+    "/term-time-pay-calculator",
   ],
   "/40k-after-tax-uk": [
     "/take-home-pay-calculator",
@@ -363,6 +364,7 @@ export const RELATED_BY_HREF: Record<string, string[]> = {
     "/reverse-salary-calculator",
     "/pay-rise-calculator",
     "/income-tax-bands",
+    "/minimum-wage-calculator",
   ],
   "/pay-rise-calculator": [
     "/40k-after-tax-uk",
@@ -469,6 +471,7 @@ export const RELATED_BY_HREF: Record<string, string[]> = {
     "/holiday-pay-calculator",
     "/nhs-annual-leave-calculator",
     "/ssp-calculator",
+    "/term-time-pay-calculator",
   ],
   "/pro-rata-holiday-calculator": [
     "/annual-leave-calculator",

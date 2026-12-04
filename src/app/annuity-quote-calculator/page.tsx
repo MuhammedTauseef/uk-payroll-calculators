@@ -395,7 +395,7 @@ export default function AnnuityQuoteCalculatorPage() {
           </Link>{" "}
           for a simpler single-table estimate, and read our{" "}
           <Link href="/blog/pension-annuity-comparison-uk" className={linkClass}>
-            pension annuity comparison UK guide
+            guide to comparing annuity providers and rates
           </Link>{" "}
           for the side-by-side detail.
         </p>

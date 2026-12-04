@@ -40,6 +40,11 @@ const FAQS: { question: string; answer: string }[] = [
     answer:
       "HMRC can order the arrears to be paid in full and add a penalty of up to 200% of the underpayment. Employers are also publicly named. On top of the arrears themselves, the employer owes National Insurance and pension contributions on the top-up — the employer view in the checker above shows the full cost of putting it right, which is why fixing a mistake early is always cheaper.",
   },
+  {
+    question: "Do tips count towards the minimum wage?",
+    answer:
+      "No. Tips, gratuities and service charges never count towards the National Minimum Wage or National Living Wage, however they reach you — cash, card, through the payroll or shared out through a tronc. The rate your employer pays must reach the minimum for your age before any tips are added; if your pay only gets there once tips are included, you are being underpaid and the shortfall is arrears. You do still pay Income Tax on tips, and may have to pay National Insurance on them.",
+  },
 ];
 
 const faqJsonLd = {
@@ -174,7 +179,12 @@ export default function MinimumWageCalculatorPage() {
           For a worker aged 21 or over, 40 hours at £12.71 is £508.40
           a week, £2,203.07 a month and £26,436.80 a year before tax.
           At 37.5 hours the same rate gives £476.63 a week and
-          £24,784.50 a year. Those are the gross figures — the{" "}
+          £24,784.50 a year. At the same 40 hours, the floor for a
+          worker aged 18 to 20 is £434.00 a week — £1,880.67 a
+          month, £22,568.00 a year — and for an under-18 or an
+          eligible apprentice it is £320.00 a week, £1,386.67 a
+          month and £16,640.00 a year. Those are the gross
+          figures — the{" "}
           <Link href="/payslip-calculator" className={linkClass}>
             payslip calculator
           </Link>{" "}
@@ -295,8 +305,11 @@ export default function MinimumWageCalculatorPage() {
           “National Minimum Wage and Living Wage: accommodation”
           (offset of £11.10 a day from April 2026); “Calculating the
           minimum wage” (hours that count, salaried workers&apos;
-          excess hours); “Salary sacrifice for employers”. Last
-          verified: 29 November 2026.
+          excess hours); “Salary sacrifice for employers”; “Tips
+          at work” (tips never count towards the minimum wage).
+          Last verified: 29 November 2026; the rates, the
+          accommodation offset and the tips rule were re-verified
+          against GOV.UK on 4 December 2026.
         </p>
       </section>
 

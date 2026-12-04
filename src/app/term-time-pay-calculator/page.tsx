@@ -369,7 +369,13 @@ export default function TermTimePayCalculatorPage() {
           payslip. It is an option, not a requirement, and many
           school payrolls keep the established method used here:
           holiday weeks added to the salary and the whole amount
-          averaged over the year.
+          averaged over the year. For jobs that run all year
+          round, the{" "}
+          <Link href="/annual-leave-calculator" className={linkClass}>
+            annual leave calculator
+          </Link>{" "}
+          works out the same entitlement for full-time, part-time
+          and irregular-hours workers.
         </p>
       </section>
 

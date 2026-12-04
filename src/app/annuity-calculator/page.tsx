@@ -835,7 +835,7 @@ export default function AnnuityCalculatorPage() {
           runs the same pot year by year with tax and the State
           Pension included, and the{" "}
           <Link href="/blog/pension-annuity-comparison-uk" className={linkClass}>
-            pension annuity comparison
+            annuity comparison guide
           </Link>{" "}
           sets the annuity options side by side. GOV.UK&apos;s{" "}
           <a
