@@ -352,7 +352,13 @@ export default function UmbrellaCompanyCalculatorPage() {
           <Link href="/ir35-calculator" className={linkClass}>
             IR35 calculator
           </Link>{" "}
-          shows that side. Inside IR35, umbrella and agency PAYE are
+          shows that side. Outside IR35, the limited company route
+          itself needs pricing — the{" "}
+          <Link href="/director-salary-calculator" className={linkClass}>
+            director salary &amp; dividend calculator
+          </Link>{" "}
+          finds the salary and dividend split that keeps the most
+          from a given company profit. Inside IR35, umbrella and agency PAYE are
           the two ordinary routes, and the difference between them is
           the margin and how holiday pay is handled.
         </p>
