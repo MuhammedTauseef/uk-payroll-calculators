@@ -24,7 +24,7 @@ export default function EditorialPolicyPage() {
           how the writing is kept honest.
         </p>
         <p className="max-w-2xl text-sm text-slate-500 dark:text-slate-400">
-          Last updated: 20 November 2026.
+          Last updated: 5 December 2026.
         </p>
       </section>
 
@@ -45,6 +45,21 @@ export default function EditorialPolicyPage() {
 
       <section className="space-y-3">
         <h2 className="text-xl font-semibold text-slate-900 dark:text-slate-50">
+          How a page is chosen
+        </h2>
+        <p className="max-w-2xl text-base leading-relaxed text-slate-700 dark:text-slate-300">
+          A calculator is built where a statutory or payroll figure has
+          to be worked out and the official rate for it exists — if there
+          is no official figure to build on, there is no calculator.
+          Articles answer the questions that sit behind those figures:
+          the ones the official guidance itself raises, and the ones
+          readers send in through the contact page. A page is never
+          written to fill a gap in a publishing schedule.
+        </p>
+      </section>
+
+      <section className="space-y-3">
+        <h2 className="text-xl font-semibold text-slate-900 dark:text-slate-50">
           Verification
         </h2>
         <p className="max-w-2xl text-base leading-relaxed text-slate-700 dark:text-slate-300">
@@ -58,6 +73,21 @@ export default function EditorialPolicyPage() {
             methodology page
           </Link>
           .
+        </p>
+      </section>
+
+      <section className="space-y-3">
+        <h2 className="text-xl font-semibold text-slate-900 dark:text-slate-50">
+          Who checks the numbers
+        </h2>
+        <p className="max-w-2xl text-base leading-relaxed text-slate-700 dark:text-slate-300">
+          The calculations are checked by Muhammad Tauseef, the
+          site&apos;s founder, against the official rates before a
+          calculator goes live, and the review card at the foot of each
+          calculator records that check. Articles are read back against
+          their sources before they are published. No page is published
+          from automated output alone: every figure on the site has been
+          checked by a named person against the official source.
         </p>
       </section>
 
@@ -102,7 +132,10 @@ export default function EditorialPolicyPage() {
           are titled for first, and show their working — a calculator
           that cannot explain its own result does not go live. Content
           is written for this site; it is never copied from another
-          publication.
+          publication. Pages are written to be read by the person who
+          needs the answer, not to rank for a phrase: the question is
+          answered first, the working is shown, and the limits of the
+          answer are stated plainly.
         </p>
       </section>
 

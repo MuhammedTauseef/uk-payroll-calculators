@@ -35,6 +35,12 @@ const lowEarnerExample = calculatePaternity({
   annualSalary: 10400,
   weeks: 2,
 });
+// Third worked example: the Lower Earnings Limit boundary —
+// the lowest weekly earnings that still qualify for SPP.
+const boundaryExample = calculatePaternity({
+  annualSalary: 6708,
+  weeks: 2,
+});
 
 const FAQS: { question: string; answer: string }[] = [
   {
@@ -61,6 +67,11 @@ const FAQS: { question: string; answer: string }[] = [
     question: "Can employers claim SPP back from HMRC?",
     answer:
       "Yes, unlike Statutory Sick Pay. Employers recover Statutory Paternity Pay through their payroll: 92% of what they pay, or 109% if their total Class 1 National Insurance bill for the previous tax year was £45,000 or less.",
+  },
+  {
+    question: "Is Statutory Paternity Pay taxed?",
+    answer:
+      "Yes. SPP is paid through your normal payroll like wages, and Income Tax and National Insurance are deducted from it. The £194.32 a week (or 90% of your earnings) is the gross figure — what reaches your bank account is less, after the usual deductions.",
   },
 ];
 
@@ -170,6 +181,32 @@ export default function PaternityPayCalculatorPage() {
           </Link>
           , where the mother or adopter gives up some of their leave for
           the partner to take instead.
+        </p>
+      </section>
+
+      <section className="space-y-3">
+        <h2 className="text-xl font-semibold text-slate-900 dark:text-slate-50">
+          Worked example: earning exactly the Lower Earnings Limit
+        </h2>
+        <p className="max-w-2xl text-base leading-relaxed text-slate-700 dark:text-slate-300">
+          Take a father earning {gbp.format(6708)} a year. Step 1: his
+          average weekly earnings are {gbp.format(6708)} ÷ 52 ={" "}
+          {gbp.format(boundaryExample.averageWeeklyEarnings)} a week —
+          exactly the 2026/27 Lower Earnings Limit of{" "}
+          {gbp.format(MATERNITY.lowerEarningsLimitWeekly)}, and exactly
+          the minimum needed to qualify. Step 2: 90% of that is{" "}
+          {gbp.format(boundaryExample.weeklyAmount)} — less than the flat
+          rate of {gbp.format(SPP.weeklyRate)}, so the 90% figure is
+          what he gets. Step 3: for the full two weeks that is{" "}
+          {gbp.format(boundaryExample.totalPay)}.
+        </p>
+        <p className="max-w-2xl text-base leading-relaxed text-slate-700 dark:text-slate-300">
+          The limit is a cliff edge, not a taper: earn a pound a week
+          less and there is no SPP at all, even with 26 weeks of
+          continuous employment. If your earnings sit near the limit,
+          check the average over the eight weeks up to and including the
+          15th week before the baby is due — that is the period the
+          earnings test is measured over.
         </p>
       </section>
 

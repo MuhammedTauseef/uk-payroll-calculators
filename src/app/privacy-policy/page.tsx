@@ -22,7 +22,20 @@ export default function PrivacyPolicyPage() {
           that is covered in its own section below.
         </p>
         <p className="max-w-2xl text-sm text-slate-500 dark:text-slate-400">
-          Last updated: 20 November 2026.
+          Last updated: 5 December 2026.
+        </p>
+      </section>
+
+      <section className="space-y-3">
+        <h2 className="text-xl font-semibold text-slate-900 dark:text-slate-50">
+          What we collect — in short
+        </h2>
+        <p className="max-w-2xl text-base leading-relaxed text-slate-700 dark:text-slate-300">
+          Calculator figures: never collected. Email address: only if
+          you join the update list. Analytics: Google Analytics counts
+          visits in aggregate and sets cookies such as _ga. Server logs:
+          our host, Vercel, keeps standard request logs. Nothing else is
+          collected, and nothing is sold or shared with advertisers.
         </p>
       </section>
 
@@ -69,6 +82,18 @@ export default function PrivacyPolicyPage() {
             unsubscribe page
           </a>
           , where one form removes your address straight away.
+        </p>
+      </section>
+
+      <section className="space-y-3">
+        <h2 className="text-xl font-semibold text-slate-900 dark:text-slate-50">
+          How long we keep your email
+        </h2>
+        <p className="max-w-2xl text-base leading-relaxed text-slate-700 dark:text-slate-300">
+          Your email address is kept only while you are subscribed.
+          Unsubscribing removes it straight away through the unsubscribe
+          page, and every update email carries that link. We do not keep
+          a copy of the list after an address is removed.
         </p>
       </section>
 
@@ -135,6 +160,42 @@ export default function PrivacyPolicyPage() {
           Pages here link to official guidance on GOV.UK. Once you follow
           a link and leave this site, that website&apos;s own privacy
           policy applies to anything you do there.
+        </p>
+      </section>
+
+      <section className="space-y-3">
+        <h2 className="text-xl font-semibold text-slate-900 dark:text-slate-50">
+          Your rights
+        </h2>
+        <p className="max-w-2xl text-base leading-relaxed text-slate-700 dark:text-slate-300">
+          Under UK data protection law you can ask what we hold about
+          you, ask for it to be corrected, or ask for your email address
+          to be deleted. Write to hello@payrollcalc.co.uk — the address
+          on our contact page — and we will reply within two working days
+          where we can.
+        </p>
+      </section>
+
+      <section className="space-y-3">
+        <h2 className="text-xl font-semibold text-slate-900 dark:text-slate-50">
+          Children
+        </h2>
+        <p className="max-w-2xl text-base leading-relaxed text-slate-700 dark:text-slate-300">
+          This site is written for employers, payroll staff and
+          employees. It is not aimed at children, and we do not
+          knowingly collect information from them.
+        </p>
+      </section>
+
+      <section className="space-y-3">
+        <h2 className="text-xl font-semibold text-slate-900 dark:text-slate-50">
+          Changes to this policy
+        </h2>
+        <p className="max-w-2xl text-base leading-relaxed text-slate-700 dark:text-slate-300">
+          If how we handle data changes, this page will be updated and
+          the date at the top will change with it. The advertising
+          section above will be updated before any advertising is
+          introduced, not after.
         </p>
       </section>
     </div>

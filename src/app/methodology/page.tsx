@@ -48,6 +48,22 @@ export default function MethodologyPage() {
 
       <section className="space-y-3">
         <h2 className="text-xl font-semibold text-slate-900 dark:text-slate-50">
+          Where each figure comes from
+        </h2>
+        <p className="max-w-2xl text-base leading-relaxed text-slate-700 dark:text-slate-300">
+          Statutory rates — SSP, SMP, SPP, redundancy caps and the
+          National Minimum Wage — come from GOV.UK&apos;s published rates
+          and thresholds for employers. Income Tax bands and National
+          Insurance come from HMRC. NHS pay scales come from NHS
+          Employers&apos; Agenda for Change scales. The US tools follow
+          the IRS and the Australian tool follows the ATO. News reports,
+          forums and other calculator sites are never the source of a
+          figure.
+        </p>
+      </section>
+
+      <section className="space-y-3">
+        <h2 className="text-xl font-semibold text-slate-900 dark:text-slate-50">
           2. Checked against worked examples
         </h2>
         <p className="max-w-2xl text-base leading-relaxed text-slate-700 dark:text-slate-300">
@@ -72,6 +88,20 @@ export default function MethodologyPage() {
           purely visual one — has to pass the same cases again before
           it is released, so a design change can never quietly become a
           numbers change.
+        </p>
+      </section>
+
+      <section className="space-y-3">
+        <h2 className="text-xl font-semibold text-slate-900 dark:text-slate-50">
+          One place for every rate
+        </h2>
+        <p className="max-w-2xl text-base leading-relaxed text-slate-700 dark:text-slate-300">
+          Every rate on the site lives in a single file in the code, and
+          no page carries its own copy of a figure. When a rate changes,
+          it is changed once, in that one place, and every calculator
+          that uses it follows. That is also why a rate can never quietly
+          drift between two pages: there is only one copy of it to go
+          stale.
         </p>
       </section>
 
@@ -108,6 +138,20 @@ export default function MethodologyPage() {
             editorial policy
           </Link>{" "}
           sets out.
+        </p>
+      </section>
+
+      <section className="space-y-3">
+        <h2 className="text-xl font-semibold text-slate-900 dark:text-slate-50">
+          What the calculators do not cover
+        </h2>
+        <p className="max-w-2xl text-base leading-relaxed text-slate-700 dark:text-slate-300">
+          The calculators give the standard answer for the standard case.
+          They do not cover variable pay, salary sacrifice, or the
+          Scottish Income Tax rates — where a calculator has such a
+          limit, the page itself says so. Statutory pay has edge cases
+          that a general calculator cannot settle, and for those the
+          official guidance on GOV.UK is the starting point.
         </p>
       </section>
 

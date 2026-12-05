@@ -39,6 +39,17 @@ const ex = calculatePayslipBreakdown({
   postgraduateLoanToo: false,
 });
 
+// Second worked example — a higher earner crossing into the 40%
+// tax band. Same engine as the tool, so the page can never
+// disagree with itself.
+const ex2 = calculatePayslipBreakdown({
+  annualSalary: 60000,
+  taxCode: "1257L",
+  pensionPercent: 0,
+  studentLoanPlan: null,
+  postgraduateLoanToo: false,
+});
+
 const FAQS: { question: string; answer: string }[] = [
   {
     question: "How is the tax on my payslip calculated?",
@@ -64,6 +75,11 @@ const FAQS: { question: string; answer: string }[] = [
     question: "Why is my first payslip lower than expected?",
     answer:
       "Usually one of three things. An emergency tax code (1257L on a Week 1/Month 1 basis, shown as 1257L X or W1/M1) taxes the month in isolation and ignores earlier pay, which over-deducts until HMRC issues a cumulative code. A student loan deduction may have started because your plan type reached payroll before you expected it. Or a pension contribution began at the full rate from month one. All three settle themselves; an emergency code is corrected automatically once HMRC sends your employer the cumulative code.",
+  },
+  {
+    question: "How do I check my payslip is correct?",
+    answer:
+      "Start with the three lines that decide most of the pay: gross pay against your contract, the tax code against the one HMRC has for you (check it in your Personal Tax Account on GOV.UK), and the tax year-to-date — PAYE is cumulative, so the tax paid so far should match your earnings so far. Then run the same salary, code, pension and loan through this calculator; if a line differs by more than a few pence, ask your payroll team first — they hold the full record — and HMRC if it is still not resolved.",
   },
 ];
 
@@ -199,6 +215,60 @@ export default function PayslipCalculatorPage() {
           more than the same contribution made the ordinary way. And
           the student loan ignores the pension entirely: it is charged
           on gross pay over the threshold, pension or no pension.
+        </p>
+      </section>
+
+      <section className="space-y-3">
+        <h2 className="text-xl font-semibold text-slate-900 dark:text-slate-50">
+          Worked example: £60,000 and the 40% band
+        </h2>
+        <p className={bodyClass}>
+          £60,000 a year, tax code 1257L, no pension and no student
+          loan — the payslip of a higher-rate taxpayer:
+        </p>
+        <div className={tableWrapClass}>
+          <table className="w-full text-left text-sm table-stack">
+            <thead>
+              <tr className="border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800">
+                <th className={thClass}>Payslip line</th>
+                <th className={thClass}>Per month</th>
+                <th className={thClass}>How it is worked out</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+              <tr>
+                <td className={tdClass}>Gross pay</td>
+                <td className={tdClass}>{gbp.format(ex2.grossMonthly)}</td>
+                <td className={tdClass}>£60,000 ÷ 12</td>
+              </tr>
+              <tr>
+                <td className={tdClass}>Income Tax</td>
+                <td className={tdClass}>− {gbp.format(ex2.incomeTaxMonthly)}</td>
+                <td className={tdClass}>
+                  £37,700 at 20% + £9,730 at 40%, ÷ 12
+                </td>
+              </tr>
+              <tr>
+                <td className={tdClass}>National Insurance</td>
+                <td className={tdClass}>− {gbp.format(ex2.employeeNiMonthly)}</td>
+                <td className={tdClass}>
+                  £37,700 at 8% + £9,730 at 2%, ÷ 12 — on the full gross
+                </td>
+              </tr>
+              <tr>
+                <td className={tdClass}>Net pay</td>
+                <td className={tdClass}>{gbp.format(ex2.netMonthly)}</td>
+                <td className={tdClass}>{gbp.format(ex2.netAnnual)} over the year</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p className={bodyClass}>
+          The shape changes once pay crosses £50,270: £9,730 of the
+          year&apos;s pay is taxed at 40% instead of 20%, and the same
+          slice pays National Insurance at 2% instead of 8%. The
+          personal allowance is untouched at this salary — it only
+          starts to taper once adjusted net income passes £100,000.
         </p>
       </section>
 
