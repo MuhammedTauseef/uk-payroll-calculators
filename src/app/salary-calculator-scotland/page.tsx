@@ -344,7 +344,16 @@ export default function ScotlandSalaryCalculatorPage() {
           </Link>{" "}
           works backwards from the take-home pay you need — on
           rest-of-UK bands, so add the difference above if the new
-          job comes with a move to Scotland.
+          job comes with a move to Scotland. For a move further
+          afield, the{" "}
+          <Link
+            href="/salary-calculator-switzerland"
+            className={linkClass}
+          >
+            salary calculator for Switzerland
+          </Link>{" "}
+          runs the same gross-to-net comparison on Swiss cantonal
+          tax and social contributions.
         </p>
       </section>
 

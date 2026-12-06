@@ -205,8 +205,11 @@ export default function HourlyRateConverterPage() {
           browser. Pick a direction, enter the hourly rate or the
           salary and the hours per week it covers, and the tool shows
           the weekly, monthly and annual figures side by side. It then
-          compares the hourly rate with the National Minimum Wage for
-          your age band — because a salary only means something once
+          compares the hourly rate with the{" "}
+          <Link href="/minimum-wage-calculator" className={linkClass}>
+            National Minimum Wage for your age band
+          </Link>{" "}
+          — because a salary only means something once
           you know the rate it works out to over the hours actually
           worked.
         </p>

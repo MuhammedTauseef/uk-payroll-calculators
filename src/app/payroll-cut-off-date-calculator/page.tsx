@@ -478,7 +478,18 @@ export default function PayrollCutOffDateCalculatorPage() {
           calendars. Second, when a pay date itself falls on a
           weekend or bank holiday, the settled practice is to pay on
           the previous working day — early, never late — and to
-          tell staff the moved date well in advance. The calculator
+          tell staff the moved date well in advance. The extreme
+          case is a payday fixed on the 31st: February has no 31st
+          at all, and four other months end on the 30th — our guide
+          to{" "}
+          <Link
+            href="/blog/paid-on-31st-what-happens-in-february"
+            className={linkClass}
+          >
+            being paid on the 31st, and what February does to that
+            payday
+          </Link>{" "}
+          works through each short month. The calculator
           moves monthly pay dates back automatically; weekly cycles
           keep their weekday, so check any weekly pay date that
           lands on a bank holiday, such as Good Friday, against your

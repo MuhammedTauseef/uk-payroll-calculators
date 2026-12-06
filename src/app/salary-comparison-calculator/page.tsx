@@ -459,7 +459,16 @@ export default function SalaryComparisonCalculatorPage() {
             salary sacrifice calculator
           </Link>
           , which works through what giving up salary for pension
-          does to the tax bill itself.
+          does to the tax bill itself. If one of the offers is Swiss
+          rather than British, compare it net, not gross: the{" "}
+          <Link
+            href="/salary-calculator-switzerland"
+            className={linkClass}
+          >
+            Swiss salary calculator
+          </Link>{" "}
+          works out take-home pay by canton, which is the figure
+          that belongs in the comparison.
         </p>
         <ComparisonTable
           title="Worked example — £55,000 with a 3% employer pension against £52,000 with 12%"

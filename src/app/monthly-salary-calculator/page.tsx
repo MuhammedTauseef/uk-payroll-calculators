@@ -252,7 +252,17 @@ export default function MonthlySalaryCalculatorPage() {
           </Link>{" "}
           decodes it), your pension at its real percentage and
           method, and student loan deductions from the month your
-          pay crosses the plan threshold.
+          pay crosses the plan threshold. Which month a change lands
+          in is decided earlier still, by the payroll cut-off:
+          anything submitted after it waits for the next run, and
+          the{" "}
+          <Link
+            href="/payroll-cut-off-date-calculator"
+            className={linkClass}
+          >
+            payroll cut-off date calculator
+          </Link>{" "}
+          works that deadline back from your pay date.
         </p>
         <p className={bodyClass}>
           Paid weekly or four-weekly instead? A month is not four
@@ -264,7 +274,17 @@ export default function MonthlySalaryCalculatorPage() {
           <Link href="/hourly-rate-converter" className={linkClass}>
             hourly rate converter
           </Link>{" "}
-          does the same job from an hourly wage.
+          does the same job from an hourly wage. Monthly pay has a
+          calendar trap of its own: a payday fixed on the 31st does
+          not exist in five months of the year —{" "}
+          <Link
+            href="/blog/paid-on-31st-what-happens-in-february"
+            className={linkClass}
+          >
+            what happens to a payday on the 31st
+          </Link>{" "}
+          explains which date the money actually arrives on in
+          those months.
         </p>
       </section>
 

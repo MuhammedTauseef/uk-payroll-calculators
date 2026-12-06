@@ -310,8 +310,12 @@ export default function OvertimeCalculatorPage() {
           and the same {fmtMoney(exUnpaid.totalPay)} is spread over
           42.5 hours — {fmtRate(exUnpaid.effectiveHourlyRate ?? 0)} an
           hour, below the £12.71 floor for workers aged 21 and over by{" "}
-          {fmtMoney(exUnpaid.nmwShortfallPerHour ?? 0)} an hour. The
-          current rates, from April 2026:
+          {fmtMoney(exUnpaid.nmwShortfallPerHour ?? 0)} an hour. The{" "}
+          <Link href="/minimum-wage-calculator" className={linkClass}>
+            minimum wage calculator
+          </Link>{" "}
+          turns each age band's rate into weekly, monthly and annual
+          pay. The current rates, from April 2026:
         </p>
         <div className="overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm">
           <table className="w-full text-left text-sm table-stack">

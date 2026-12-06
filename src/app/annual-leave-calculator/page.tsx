@@ -339,7 +339,12 @@ export default function AnnualLeaveCalculatorPage() {
           halves up. Employers of irregular-hours and part-year workers
           can instead pay the 12.07% on top of wages as
           &ldquo;rolled-up holiday pay&rdquo;, if the contract allows
-          it.
+          it. The pay side of the same pattern has its own sums: the{" "}
+          <Link href="/term-time-pay-calculator" className={linkClass}>
+            term-time pay calculator
+          </Link>{" "}
+          spreads a salary earned in term weeks into equal monthly
+          payments across the whole year.
         </p>
       </section>
 

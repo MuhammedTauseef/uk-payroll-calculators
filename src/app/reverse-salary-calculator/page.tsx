@@ -522,7 +522,13 @@ export default function ReverseSalaryCalculatorPage() {
           ), which works out at about {fmtMoney(NLW_GROSS)} a year
           for a 37.5-hour week, leaving about{" "}
           {fmtMoney(NLW_NET.netMonthly)} a month after tax and
-          National Insurance. A take-home target much above that
+          National Insurance. The{" "}
+          <Link href="/minimum-wage-calculator" className={linkClass}>
+            UK minimum wage calculator
+          </Link>{" "}
+          breaks that floor down by age band into hourly, weekly,
+          monthly and annual figures. A take-home target much above
+          that
           needs more than a full-time minimum-wage salary — which
           is exactly the gap a pay rise has to close, and the{" "}
           <Link href="/pay-rise-calculator" className={linkClass}>
@@ -579,7 +585,15 @@ export default function ReverseSalaryCalculatorPage() {
             Scottish Income Tax has its own bands and rates and is
             not modelled; a Scottish taxpayer's required salary
             differs. National Insurance and student loan thresholds
-            are UK-wide.
+            are UK-wide. For a target salary outside the UK
+            altogether — a Swiss offer, say — the{" "}
+            <Link
+              href="/salary-calculator-switzerland"
+              className={linkClass}
+            >
+              Switzerland salary calculator
+            </Link>{" "}
+            runs the same gross-to-net sums under cantonal rules.
           </li>
           <li>
             <strong>One job, salary only, a full steady year.</strong>{" "}

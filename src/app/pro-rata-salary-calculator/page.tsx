@@ -157,6 +157,21 @@ export default function ProRataSalaryCalculatorPage() {
           {gbp.format(40000)} × 0.6 = {gbp.format(24000)} a year —{" "}
           {gbp.format(2000)} a month.
         </p>
+        <p className="max-w-2xl text-base leading-relaxed text-slate-700 dark:text-slate-300">
+          One pattern the three steps do not quite fit is a
+          term-time contract: the work happens in around 39 weeks of
+          the year, but the pay is usually spread evenly over all 12
+          months. That is the pattern the{" "}
+          <Link
+            href="/term-time-pay-calculator"
+            className="font-semibold text-brand-700 dark:text-brand-300 underline decoration-brand-300 underline-offset-2 hover:text-brand-800 dark:hover:text-brand-300"
+          >
+            dedicated term-time pay calculator
+          </Link>{" "}
+          is built for — it works out the annual salary from the
+          weeks actually worked and the equal monthly instalments it
+          is paid in.
+        </p>
       </section>
 
       <section className="space-y-3">

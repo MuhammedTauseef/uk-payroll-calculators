@@ -139,7 +139,16 @@ export default function PayslipCalculatorPage() {
           the headline answer is the take-home pay that lands in your
           account each month — with every payslip line that gets you
           there shown underneath, and the same figures totalled over
-          the year.
+          the year. When it lands depends on the pay date your
+          employer uses — and if that date is the 31st, five months
+          of the year move it, as our guide to{" "}
+          <Link
+            href="/blog/paid-on-31st-what-happens-in-february"
+            className={linkClass}
+          >
+            payday on the 31st in February
+          </Link>{" "}
+          explains.
         </p>
       </section>
 
@@ -303,7 +312,17 @@ export default function PayslipCalculatorPage() {
           Every employee and worker has the right to an itemised
           payslip on or before payday, showing gross pay, each
           deduction and net pay — and the figures on it are the ones
-          HMRC reconciles against the payroll submissions. Keeping the
+          HMRC reconciles against the payroll submissions. Producing
+          a correct payslip starts with closing the run's inputs in
+          time — the{" "}
+          <Link
+            href="/payroll-cut-off-date-calculator"
+            className={linkClass}
+          >
+            cut-off date calculator for payroll
+          </Link>{" "}
+          works back from payday to the last day timesheets,
+          overtime and changes can be accepted. Keeping the
           wage costs behind those payslips recorded properly matters
           as much as the payslips themselves:{" "}
           <a

@@ -290,7 +290,15 @@ export default function PayslipGeneratorPage() {
           lines. If a real payslip also carries pension contributions, a
           student loan repayment, an attachment of earnings or a salary
           sacrifice, those lines belong on it too — add them up separately,
-          because they are not part of this estimate.
+          because they are not part of this estimate. Behind every
+          payslip sits the timetable of the run that produced it: the{" "}
+          <Link
+            href="/payroll-cut-off-date-calculator"
+            className="font-semibold text-brand-700 dark:text-brand-300 underline decoration-brand-300 underline-offset-2 hover:text-brand-800 dark:hover:text-brand-300"
+          >
+            payroll cut-off calculator
+          </Link>{" "}
+          sets the deadline for hours and changes to reach that run.
         </p>
       </section>
 

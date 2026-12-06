@@ -407,7 +407,13 @@ export default function HolidayPayCalculatorPage() {
           payslip line, bringing the month&apos;s pay to{" "}
           {gbp.format(rolledUp.rolledUpTotal ?? 0)}. If her payslip
           shows only a flat hourly rate with no holiday line, the
-          £120.70 has not been separately paid.
+          £120.70 has not been separately paid. Carla's wider pay
+          pattern — a salary earned in term weeks but spread across
+          the whole year — is worked out by the{" "}
+          <Link href="/term-time-pay-calculator" className={linkClass}>
+            term-time salary calculator
+          </Link>
+          .
         </p>
         <p className={bodyClass}>
           Leaving a job. Dev leaves three quarters of the way through
