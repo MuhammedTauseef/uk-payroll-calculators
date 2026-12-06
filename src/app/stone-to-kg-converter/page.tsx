@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { pageMetadata } from "@/utils/metadata";
 import Link from "next/link";
 import StoneToKgConverter from "@/components/StoneToKgConverter";
-import { fmt, stoneToKg } from "@/lib/converters";
+import { decimalStoneToKg, fmt, stoneToKg } from "@/lib/converters";
 import { AppConfig } from "@/utils/AppConfig";
 import SubscribeBox from "@/components/SubscribeBox";
 import ReviewCard from "@/components/ReviewCard";
@@ -43,6 +43,14 @@ const FULL_POUND_ROWS = Array.from({ length: 14 }, (_, lb) => ({
 }));
 const EX_12 = stoneToKg(12, 0);
 const EX_10_7 = stoneToKg(10, 7);
+const EX_11_5 = decimalStoneToKg(11.5);
+// The decimal-stone weights people type in exactly as their scale
+// or app shows them — half stones included.
+const POPULAR_ROWS = [10, 11, 11.5, 12, 12.5, 13, 14].map((st) => ({
+  stone: st,
+  pounds: st * 14,
+  kg: decimalStoneToKg(st),
+}));
 
 const FAQS: { question: string; answer: string }[] = [
   {
@@ -157,6 +165,47 @@ export default function StoneToKgConverterPage() {
           which is why the combination table below prints every
           half stone from 7 to 20 stone as well.
         </p>
+        <p className={bodyClass}>
+          <strong>11.5 stone.</strong> A decimal weight skips the
+          pounds step: 11.5 × 6.35029 = {fmt(EX_11_5, 2)} kg. The .5
+          is half a stone — 7 lb — so 11.5 st is the same weight as
+          11 st 7 lb above, just written the way a smart scale or an
+          app shows it. Reading it as 11 st 5 lb is the common
+          mistake; that weight would be a full 2 lb lighter.
+        </p>
+      </section>
+
+      <section className="space-y-3">
+        <h2 className="text-xl font-semibold text-slate-900 dark:text-slate-50">
+          Popular stone to kg conversions
+        </h2>
+        <p className={bodyClass}>
+          The weights people look up most, in the decimal form
+          scales and apps display — half stones included, each one
+          worked straight from 6.35029 kg per stone:
+        </p>
+        <div className={tableWrapClass}>
+          <table className="w-full text-left text-sm table-stack">
+            <thead>
+              <tr className="border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800">
+                <th className={thClass}>Stone</th>
+                <th className={thClass}>Pounds</th>
+                <th className={thClass}>Kilograms</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+              {POPULAR_ROWS.map((row) => (
+                <tr key={row.stone}>
+                  <td className={`${tdClass} font-medium text-slate-900 dark:text-slate-50`}>
+                    {row.stone} st
+                  </td>
+                  <td className={tdClass}>{row.pounds} lb</td>
+                  <td className={tdClass}>{fmt(row.kg, 2)} kg</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       </section>
 
       <section className="space-y-3">
