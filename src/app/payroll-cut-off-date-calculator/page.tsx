@@ -188,6 +188,58 @@ export default function PayrollCutOffDateCalculatorPage() {
 
       <section className="space-y-3">
         <h2 className="text-xl font-semibold text-slate-900 dark:text-slate-50">
+          Typical UK payroll cut-off windows
+        </h2>
+        <p className="max-w-2xl text-base leading-relaxed text-slate-700 dark:text-slate-300">
+          A payroll cut-off is the last day on which changes —
+          timesheets, overtime, expenses, starters and leavers — can
+          be submitted and still be included in a pay run. It is
+          normally set as a fixed number of working days before the
+          pay date, so the run can be checked and the payment file
+          sent to the bank in time. The windows most UK employers
+          work to, by pay frequency:
+        </p>
+        <div className={tableWrapClass}>
+          <table className="w-full text-left text-sm table-stack">
+            <thead>
+              <tr className="border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800">
+                <th className={thClass}>Frequency</th>
+                <th className={thClass}>Typical cut-off window</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+              <tr>
+                <td className={`${tdClass} font-medium text-slate-900 dark:text-slate-50`}>Weekly</td>
+                <td className={tdClass}>1–3 working days before pay date</td>
+              </tr>
+              <tr>
+                <td className={`${tdClass} font-medium text-slate-900 dark:text-slate-50`}>Fortnightly</td>
+                <td className={tdClass}>2–5 working days before pay date</td>
+              </tr>
+              <tr>
+                <td className={`${tdClass} font-medium text-slate-900 dark:text-slate-50`}>4-weekly</td>
+                <td className={tdClass}>2–5 working days before pay date</td>
+              </tr>
+              <tr>
+                <td className={`${tdClass} font-medium text-slate-900 dark:text-slate-50`}>Monthly</td>
+                <td className={tdClass}>3–7 working days before pay date (up to 7–10 where approvals or complex changes are involved)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p className="max-w-2xl text-base leading-relaxed text-slate-700 dark:text-slate-300">
+          For example: a monthly payroll paid on Friday 26 June
+          2026 with a cut-off of five working days has its cut-off
+          on Friday 19 June 2026 — everything for that run must be
+          in by then. The BACS submission deadline is three working
+          days before the pay date, Tuesday 23 June 2026. Use the
+          calculator above with your own pay date and rule to get
+          your next 12 cut-off dates.
+        </p>
+      </section>
+
+      <section className="space-y-3">
+        <h2 className="text-xl font-semibold text-slate-900 dark:text-slate-50">
           Three dates, three different jobs
         </h2>
         <p className="max-w-2xl text-base leading-relaxed text-slate-700 dark:text-slate-300">
