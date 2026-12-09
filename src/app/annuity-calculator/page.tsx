@@ -1001,6 +1001,22 @@ export default function AnnuityCalculatorPage() {
           </a>{" "}
           is the official starting point.
         </p>
+        <p className={bodyClass}>
+          One annuity this calculator deliberately does not price
+          is the immediate needs annuity — the care fees annuity
+          bought at the point care is needed, with a lump sum from
+          savings or a house sale rather than a pension pot, and
+          priced on the buyer&apos;s health. The{" "}
+          <Link
+            href="/immediate-needs-annuity-calculator"
+            className={linkClass}
+          >
+            immediate needs annuity calculator
+          </Link>{" "}
+          estimates that plan on its own published example prices,
+          including the lump sum needed to cover a monthly care
+          fees shortfall for life.
+        </p>
       </section>
 
       <section className="space-y-4">
