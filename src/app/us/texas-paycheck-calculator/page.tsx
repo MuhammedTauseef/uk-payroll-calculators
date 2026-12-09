@@ -295,7 +295,17 @@ export default function TexasPaycheckCalculatorPage() {
           {fmt(ex100.federalAnnual)} of federal tax across 52 smaller
           checks; monthly pay concentrates it into 12 larger ones. If
           two offers quote different frequencies, compare the per-year
-          column, not the size of one check.
+          column, not the size of one check. The same per-year
+          discipline applies to an offer from abroad: a Swiss gross
+          salary carries four social-insurance lines and three levels
+          of income tax before it becomes take-home pay, and the{" "}
+          <Link
+            href="/salary-calculator-switzerland"
+            className={linkClass}
+          >
+            Switzerland salary calculator
+          </Link>{" "}
+          shows that full waterfall canton by canton.
         </p>
       </section>
 
