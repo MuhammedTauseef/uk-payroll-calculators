@@ -119,6 +119,16 @@ const FAQS: { question: string; answer: string }[] = [
     answer:
       "The standard UK practice is to pay on the previous working day, never the next one — staff are paid early, not late. A monthly payday set for the 31st becomes Friday 29 January when the 31st is a Sunday, and a payday that lands on Christmas Day moves to the last working day before it. The cut-off and the BACS submission date move back with the pay date, which is why December and Easter pay runs always feel a week tighter than the calendar suggests. This calculator moves monthly pay dates back automatically and shows you the real dates; whatever your own pattern, publish the moved dates to staff well ahead — most payroll complaints are about a date nobody was told had changed.",
   },
+  {
+    question: "What if the cut-off date itself falls on a weekend or bank holiday?",
+    answer:
+      "It moves back to the previous working day, exactly as a pay date does — nobody is there to receive submissions on a Saturday or a bank holiday, so the last working day before it is the deadline in practice. That quietly shortens the window staff have: a five-working-day cut-off in the run-up to a payday just after the Easter weekend can close a full calendar week before the money arrives. This calculator moves cut-off dates back off weekends and bank holidays automatically. If you publish a cut-off calendar, publish the moved dates rather than the rule — most arguments about a missed cut-off are really arguments about a date that moved and was never announced.",
+  },
+  {
+    question: "Can the cut-off date be after the pay date?",
+    answer:
+      "Not for the pay run it belongs to. The cut-off has to close before the BACS submission date, and that date is itself three working days before payday — a cut-off after payday would mean adding changes to money that has already left the bank. Anything submitted after the cut-off is simply picked up by the next pay run, which is why a cut-off is best described as the deadline for this payday, not a deadline for the work itself. The one pattern that looks like an exception is the fixed-day cut-off — the 15th, say, for a payroll paid on the 25th — where hours worked after the 15th are estimated and corrected the following month, or paid a month in arrears. Even there, the cut-off itself still sits before the pay date; it is the pay period that stretches past it.",
+  },
 ];
 
 const faqJsonLd = {
@@ -235,6 +245,76 @@ export default function PayrollCutOffDateCalculatorPage() {
           days before the pay date, Tuesday 23 June 2026. Use the
           calculator above with your own pay date and rule to get
           your next 12 cut-off dates.
+        </p>
+      </section>
+
+      <section className="space-y-3">
+        <h2 className="text-xl font-semibold text-slate-900 dark:text-slate-50">
+          How to work backwards from payday
+        </h2>
+        <p className="max-w-2xl text-base leading-relaxed text-slate-700 dark:text-slate-300">
+          A cut-off is never picked directly — it is whatever is
+          left once the deadlines that cannot move have taken their
+          days. Set a payroll timetable up by starting at payday and
+          counting back:
+        </p>
+        <ol className="max-w-2xl list-decimal space-y-2 pl-6 text-base leading-relaxed text-slate-700 dark:text-slate-300">
+          <li>
+            <strong>Fix the pay date first.</strong> That is the day
+            the money has to be sitting in employees&apos; bank
+            accounts, and every other date in the run is counted
+            back from it. If it falls on a weekend or a bank
+            holiday, it moves to the previous working day — count
+            back from the moved date, not the planned one.
+          </li>
+          <li>
+            <strong>Count back three working days for BACS.</strong>{" "}
+            The payment file is submitted on the first of those
+            days, processed on the second and lands as pay on the
+            third, so the submission date is the last hard deadline
+            in the run: for a Friday payday, the file goes on the
+            Tuesday.
+          </li>
+          <li>
+            <strong>Check what sits inside that count.</strong>{" "}
+            Weekends and bank holidays are not working days and not
+            BACS days, so a bank holiday in the final week pulls the
+            submission date — and everything in front of it — a day
+            or more earlier than the plain count suggests.
+          </li>
+          <li>
+            <strong>
+              Leave room to work out and check the pay.
+            </strong>{" "}
+            Between the cut-off and the BACS deadline the run itself
+            has to happen: tax and National Insurance calculated,
+            figures checked, mistakes fixed, and sign-off given
+            where your process needs it. One clear working day is
+            the minimum most small payrolls allow; two is safer
+            where hours vary or a manager has to approve first.
+          </li>
+          <li>
+            <strong>Add a buffer day.</strong> A day held back for
+            the timesheet that arrives late, the starter form with a
+            missing bank account number, the query nobody can answer
+            on the day. Runs planned with no slack turn every small
+            problem into an off-cycle payment.
+          </li>
+          <li>
+            <strong>The day you land on is the cut-off.</strong>{" "}
+            Everything for the run — timesheets, overtime, expenses,
+            starters, leavers, changes — has to be in by the end of
+            that day; anything later waits for the next run. One
+            date does not move in all this: HMRC&apos;s Full Payment
+            Submission is due on or before the pay date itself, and
+            most payrolls send it as part of the run.
+          </li>
+        </ol>
+        <p className="max-w-2xl text-base leading-relaxed text-slate-700 dark:text-slate-300">
+          The calculator above does this counting for you — give it
+          your pay date, your frequency and your cut-off rule, and
+          it works back through the bank holidays to the cut-off and
+          BACS dates for your next twelve runs.
         </p>
       </section>
 
@@ -610,6 +690,27 @@ export default function PayrollCutOffDateCalculatorPage() {
           list. Check your own calendar against your payroll
           provider&apos;s deadlines before publishing it to staff.
         </p>
+      </section>
+
+      <section className="space-y-4">
+        <h2 className="text-xl font-semibold text-slate-900 dark:text-slate-50">
+          Frequently asked questions
+        </h2>
+        <div className="space-y-4">
+          {FAQS.map((f) => (
+            <div
+              key={f.question}
+              className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 shadow-sm"
+            >
+              <h3 className="text-base font-semibold text-slate-900 dark:text-slate-50">
+                {f.question}
+              </h3>
+              <p className="mt-1 max-w-2xl text-base leading-relaxed text-slate-700 dark:text-slate-300">
+                {f.answer}
+              </p>
+            </div>
+          ))}
+        </div>
       </section>
 
       <RelatedCalculators href="/payroll-cut-off-date-calculator" />
