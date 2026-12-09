@@ -129,6 +129,36 @@ const FAQS: { question: string; answer: string }[] = [
     answer:
       "Not for the pay run it belongs to. The cut-off has to close before the BACS submission date, and that date is itself three working days before payday — a cut-off after payday would mean adding changes to money that has already left the bank. Anything submitted after the cut-off is simply picked up by the next pay run, which is why a cut-off is best described as the deadline for this payday, not a deadline for the work itself. The one pattern that looks like an exception is the fixed-day cut-off — the 15th, say, for a payroll paid on the 25th — where hours worked after the 15th are estimated and corrected the following month, or paid a month in arrears. Even there, the cut-off itself still sits before the pay date; it is the pay period that stretches past it.",
   },
+  {
+    question: "If we pay staff early, what date goes on the Full Payment Submission?",
+    answer:
+      "The normal, contractual pay date — not the earlier date the money actually arrives. When a payday falls on a weekend or a bank holiday and staff are paid on the previous working day instead, HMRC's standing easement for early payments is to report the pay date on the FPS as if nothing had moved, so tax, National Insurance and benefit records are not disturbed by a payment that was only brought forward by a day or two. Everything else in the run does move with the payment: the payment cut off date, the BACS submission and the checking all happen on the earlier timetable. Only the date reported to HMRC stays put. The same applies at Christmas, when many monthly payrolls pay a week or more early — the FPS still shows the usual payday, not the December date the money landed.",
+  },
+  {
+    question: "My timesheet was submitted before the cut-off but approved after it — which pay run am I paid in?",
+    answer:
+      "Usually the next one. Most workplaces really have two deadlines, not one: the date by which staff must submit timesheets, overtime and expenses, and the point by which a manager must have approved them. The cut-off payroll works to is almost always the approval deadline, because payroll cannot pay out figures nobody has signed off. A timesheet handed in on time but approved after the cut-off is therefore treated exactly like a late submission — it is paid in the following pay run, as arrears, alongside that run's own pay. If your employer publishes only one date, ask which of the two deadlines it is. Most 'but I submitted it on time' arguments are really about the gap between submission and approval, and the fix is to publish both dates.",
+  },
+  {
+    question: "Is a payroll cut-off legal — can my employer make me wait for money I have already earned?",
+    answer:
+      "Yes, a cut-off is lawful. UK law does not set or define a cut off date at all: it is an internal deadline that each employer sets in its own policies and contracts. What the contract does fix is the pay date itself — pay for a pay period must arrive on the contractual payday — and a cut-off is legitimate precisely because it is arranged so that payday is met. Money that misses the cut-off is not withheld: overtime, expenses and other late items are settled in the next pay run as arrears, taxed in the month they are actually paid. What an employer cannot do is use a cut-off to push the pay date itself backwards, or let the same item roll from run to run — an item that keeps missing is a broken process, not a cut-off working as designed.",
+  },
+  {
+    question: "I started my new job just after the cut-off — when will I get my first pay?",
+    answer:
+      "Later than feels fair, and usually nothing has gone wrong. Monthly pay cut off dates fall a few working days before payday, so a starter who joins just after one has only just missed a whole pay run: their details, bank account and tax information are set up for the following run instead. That first payment then covers the part-period from their start date plus the next full period, which can mean a wait of five to six weeks from the day they started — the longest gap in most people's working lives, and the commonest cause of anxious calls to payroll in a first month. Some employers soften it with an off-cycle payment or an advance against the first period; many do not, and nothing requires them to. If you are starting a job mid-month, ask before you start when the first pay date will be — the answer sits in the cut-off calendar, not in anything being wrong.",
+  },
+  {
+    question: "If I miss the pay cut off, do I get no pay at all this month?",
+    answer:
+      "No. Your salary is not waiting on the cut-off — it comes from your contract, not from anything you submit, and it lands on the normal pay date as usual. The cut-off only governs the variable items: overtime, expenses, bonuses and changes. Miss it and those items wait for the next pay run and are paid then as arrears; your basic pay is untouched. The confusion is understandable — being told you have missed the payroll cut-off sounds like missing the payroll itself — but the cut-off is a deadline for additions to the run, not for the run happening at all. The one exception is a brand-new starter whose details arrived too late to be set up in time, covered in the question above.",
+  },
+  {
+    question: "Is the cut-off just a date — and can my employer change it from month to month?",
+    answer:
+      "It is a date and a time. A cut-off of 'the 20th' leaves a real question open — does a timesheet sent at 11 p.m. on the 20th count? Well-run payrolls close that gap by naming the hour as well: midday, close of business, midnight. Behind the cut-off there is also a chain of earlier deadlines feeding it: staff submit, managers approve, payroll processes. The cut-off staff see is simply the first link in that chain; the approval and processing links sit between it and the BACS submission date. As for changing it: an employer can move a cut-off, but doing it casually, month to month, breaks the thing that makes a cut-off work. Staff plan around a deadline they can predict — the same date, the same time, every run. A cut-off that keeps moving trains people to ignore it, and the late submissions it was meant to prevent come back. If the pattern has to change, change it once, say so well in advance, and then hold the new pattern.",
+  },
 ];
 
 const faqJsonLd = {
@@ -244,7 +274,7 @@ export default function PayrollCutOffDateCalculatorPage() {
           in by then. The BACS submission deadline is three working
           days before the pay date, Tuesday 23 June 2026. Use the
           calculator above with your own pay date and rule to get
-          your next 12 cut-off dates.
+          your next 12 payroll cut off dates.
         </p>
       </section>
 
