@@ -235,6 +235,20 @@ export default function AuTaxRateCalculatorPage() {
           far more slowly than the headline bracket rates — that gap
           is the bracket system doing its job.
         </p>
+        <p className="max-w-2xl text-base leading-relaxed text-slate-700 dark:text-slate-300">
+          Comparing across countries rather than up the table? A
+          Swiss salary is worked out in a different order — four
+          social-insurance lines come off the gross first, then
+          federal, cantonal and municipal income tax — and the{" "}
+          <Link
+            href="/salary-calculator-switzerland"
+            className={linkClass}
+          >
+            Switzerland salary calculator
+          </Link>{" "}
+          runs a gross salary through all 26 cantons the way this
+          page runs one through the Australian brackets.
+        </p>
       </section>
 
       <section className="space-y-3">
