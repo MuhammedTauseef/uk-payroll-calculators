@@ -71,6 +71,29 @@ const CANTON_TABLE = CANTONS.map((c) =>
   calculateSwissSalary({ ...BASE_INPUT, canton: c.code }),
 ).sort((a, b) => b.netAnnual - a.netAnnual);
 
+// The salary levels people most often compare, in the four
+// cantons that between them cover most Swiss job offers —
+// same profile as the canton table, same calculator logic.
+const COMMON_SALARIES = [60000, 80000, 100000, 120000, 150000];
+const COMMON_CANTONS = ["ZH", "BE", "ZG", "GE"] as const;
+const COMMON_TABLE = COMMON_SALARIES.map((gross) => ({
+  gross,
+  nets: COMMON_CANTONS.map((code) =>
+    calculateSwissSalary({ ...BASE_INPUT, grossAnnual: gross, canton: code }),
+  ),
+}));
+
+// Example 4 — the monthly-paid case: CHF 6,500 a month paid
+// 13 times is CHF 84,500 a year, in Geneva.
+const EXAMPLE_GE = calculateSwissSalary({
+  grossAnnual: 84500,
+  canton: "GE",
+  maritalStatus: "single",
+  children: 0,
+  churchMember: false,
+  nbuPercent: SWISS_SOCIAL.nbuDefaultPercent,
+});
+
 const FAQS: { question: string; answer: string }[] = [
   {
     question: "How much tax do I pay on CHF 100,000 in Switzerland?",
@@ -481,6 +504,63 @@ export default function SalaryCalculatorSwitzerlandPage() {
 
       <section className="space-y-5 print:hidden">
         <h2 className="text-xl font-semibold text-slate-900 dark:text-slate-50">
+          Swiss salary calculator results at five common salaries
+        </h2>
+        <p className="max-w-2xl text-base leading-relaxed text-slate-700 dark:text-slate-300">
+          Most comparisons are not about CHF 100,000. These are the
+          salary levels people most often weigh up — the same
+          single, childless, church-free profile as the canton
+          table above, run through four cantons that between them
+          cover most Swiss job offers: Zurich, the largest labour
+          market; Bern; Zug, the low-tax outlier; and Geneva, the
+          international one. Read across for the canton gap at
+          your salary; read down for what a pay rise is really
+          worth after tax.
+        </p>
+        <div className={tableWrapClass}>
+          <table className="w-full text-left text-sm table-stack">
+            <thead>
+              <tr className="border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800">
+                <th className={thClass}>Gross salary</th>
+                {COMMON_TABLE[0].nets.map((r) => (
+                  <th key={r.canton.code} className={thClass}>
+                    Net in {r.canton.name}
+                  </th>
+                ))}
+                <th className={thClass}>Net per month (Zurich)</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+              {COMMON_TABLE.map((row) => (
+                <tr key={row.gross}>
+                  <td
+                    className={`${tdClass} font-medium text-slate-900 dark:text-slate-50`}
+                  >
+                    {fmtCHF(row.gross)}
+                  </td>
+                  {row.nets.map((r) => (
+                    <td key={r.canton.code} className={tdClass}>
+                      {fmtCHF(r.netAnnual)}
+                    </td>
+                  ))}
+                  <td className={tdClass}>
+                    {fmtCHF(row.nets[0].netAnnual / 12)}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p className="max-w-2xl text-base leading-relaxed text-slate-700 dark:text-slate-300">
+          Two patterns hold at every level: Zug keeps the most,
+          and the cash gap between Zug and the other three grows
+          with the salary — the canton question is worth more the
+          more you earn.
+        </p>
+      </section>
+
+      <section className="space-y-5 print:hidden">
+        <h2 className="text-xl font-semibold text-slate-900 dark:text-slate-50">
           What does the breakdown look like on real numbers?
         </h2>
         <p className="max-w-2xl text-base leading-relaxed text-slate-700 dark:text-slate-300">
@@ -503,6 +583,19 @@ export default function SalaryCalculatorSwitzerlandPage() {
           title="Example 3 — CHF 85,000, single, no children, Zug"
           result={EXAMPLE_ZG}
         />
+        <ExampleTable
+          title="Example 4 — CHF 6,500 a month paid 13 times (CHF 84,500 a year), single, no children, Geneva"
+          result={EXAMPLE_GE}
+        />
+        <p className="max-w-2xl text-base leading-relaxed text-slate-700 dark:text-slate-300">
+          Example 4 is the monthly-paid case, and the one
+          Geneva&apos;s international workforce most often starts
+          from: CHF 6,500 a month paid 13 times is a gross salary
+          of CHF 84,500 a year. The 13th payment is not a bonus —
+          the annual gross is simply sliced 13 ways instead of 12,
+          and every deduction, tax included, follows the annual
+          figure.
+        </p>
         <p className="max-w-2xl text-base leading-relaxed text-slate-700 dark:text-slate-300">
           <strong>The monthly view.</strong> Swiss salaries are
           usually agreed annually but paid monthly, so take
