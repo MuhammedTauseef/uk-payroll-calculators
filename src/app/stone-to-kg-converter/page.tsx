@@ -2,7 +2,12 @@ import type { Metadata } from "next";
 import { pageMetadata } from "@/utils/metadata";
 import Link from "next/link";
 import StoneToKgConverter from "@/components/StoneToKgConverter";
-import { decimalStoneToKg, fmt, stoneToKg } from "@/lib/converters";
+import {
+  decimalStoneToKg,
+  fmt,
+  kgToStoneParts,
+  stoneToKg,
+} from "@/lib/converters";
 import { AppConfig } from "@/utils/AppConfig";
 import SubscribeBox from "@/components/SubscribeBox";
 import ReviewCard from "@/components/ReviewCard";
@@ -44,6 +49,15 @@ const FULL_POUND_ROWS = Array.from({ length: 14 }, (_, lb) => ({
 const EX_12 = stoneToKg(12, 0);
 const EX_10_7 = stoneToKg(10, 7);
 const EX_11_5 = decimalStoneToKg(11.5);
+const EX_14_6 = stoneToKg(14, 6);
+// The kilogram figures people most often want turned back into
+// stones and pounds — split by the same reverse function the
+// kg to stone converter runs.
+const REVERSE_ROWS = [50, 60, 70, 76.3, 80, 90, 100].map((kg) => ({
+  kg,
+  parts: kgToStoneParts(kg),
+}));
+const EX_6_2 = kgToStoneParts(6.2);
 // The decimal-stone weights people type in exactly as their scale
 // or app shows them — half stones included.
 const POPULAR_ROWS = [10, 11, 11.5, 12, 12.5, 13, 14].map((st) => ({
@@ -77,6 +91,16 @@ const FAQS: { question: string; answer: string }[] = [
     question: "Is a stone the same in the UK and the US?",
     answer:
       "The stone is barely used in the US at all — American scales work in pounds only. Where it is used, in the UK and Ireland, it is always 14 lb. If a US source gives a weight in pounds, divide by 14 for stones, or multiply the pounds by 0.45359237 for kilograms.",
+  },
+  {
+    question: "How many kilos is 14 stone?",
+    answer:
+      "14 stone is 88.90 kg: 14 × 6.35029 = 88.9041 kg, which rounds to 88.90 kg. With pounds added the figure rises by 0.45 kg per pound — 14 st 6 lb is 91.63 kg, worked step by step in the formula section above.",
+  },
+  {
+    question: "What is 76.3 kg in stone?",
+    answer:
+      "76.3 kg is 12 st 0.2 lb — 12.02 stone in decimal. Divide the kilograms by 6.35029 for the decimal figure (12.02 st), then split what is left over into pounds — here 0.2 lb, a fifth of a pound. It sits a tenth of a kilo above the 12-stone mark of 76.20 kg.",
   },
 ];
 
@@ -172,6 +196,15 @@ export default function StoneToKgConverterPage() {
           11 st 7 lb above, just written the way a smart scale or an
           app shows it. Reading it as 11 st 5 lb is the common
           mistake; that weight would be a full 2 lb lighter.
+        </p>
+        <p className={bodyClass}>
+          <strong>14 st 6 lb.</strong> Both parts filled in, neither
+          of them round: (14 × 14 + 6) = 202 lb; 202 × 0.45359237 ={" "}
+          {fmt(EX_14_6, 2)} kg. This is the everyday
+          change-stones-and-pounds-to-kilos case, and the one worth
+          doing in two steps — total the pounds first, then convert
+          — rather than converting the stones and the pounds
+          separately and adding two rounded answers.
         </p>
       </section>
 
@@ -324,6 +357,60 @@ export default function StoneToKgConverterPage() {
           way — so the number a surgery gives you will be the kg
           column, not the stones you use at home. If a letter&apos;s
           figure needs turning back into stones and pounds, the{" "}
+          <Link href="/kg-to-stone-converter" className={linkClass}>
+            kg to stone converter
+          </Link>{" "}
+          does the split for you.
+        </p>
+      </section>
+
+      <section className="space-y-3">
+        <h2 className="text-xl font-semibold text-slate-900 dark:text-slate-50">
+          Kg to stone — the reverse figures people look up
+        </h2>
+        <p className={bodyClass}>
+          Searches run in both directions. A kilogram figure from a
+          medical letter, a gym programme or a European scale often
+          needs turning back into stones and pounds — the reverse
+          of the formula above: divide the kilograms by 6.35029 for
+          decimal stone, then split the fraction into pounds. The
+          figures people look up most:
+        </p>
+        <div className={tableWrapClass}>
+          <table className="w-full text-left text-sm table-stack">
+            <thead>
+              <tr className="border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800">
+                <th className={thClass}>Kilograms</th>
+                <th className={thClass}>Stones and pounds</th>
+                <th className={thClass}>Decimal stone</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+              {REVERSE_ROWS.map((row) => (
+                <tr key={row.kg}>
+                  <td className={`${tdClass} font-medium text-slate-900 dark:text-slate-50`}>
+                    {row.kg} kg
+                  </td>
+                  <td className={tdClass}>
+                    {row.parts.stones} st {fmt(row.parts.pounds, 1)} lb
+                  </td>
+                  <td className={tdClass}>{fmt(row.parts.totalStone, 2)} st</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p className={bodyClass}>
+          One row deserves a word: 76.3 kg is 12 st 0.2 lb —
+          effectively 12 stone. It is the kilogram twin of the
+          12-stone worked example at the top of this page
+          (76.20 kg), a tenth of a kilo above it, which is why the
+          two figures are so often looked up side by side. Small
+          weights come up too: 6.2 kg — a baby&apos;s weight on a
+          hospital chart — is {EX_6_2.stones} st{" "}
+          {fmt(EX_6_2.pounds, 1)} lb, under a stone, so it is
+          quoted in pounds alone. For any other kilogram figure,
+          the{" "}
           <Link href="/kg-to-stone-converter" className={linkClass}>
             kg to stone converter
           </Link>{" "}
