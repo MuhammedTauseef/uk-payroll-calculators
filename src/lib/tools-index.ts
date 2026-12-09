@@ -142,6 +142,7 @@ export const CATEGORY_BY_HREF: Record<string, string> = {
   "/tapered-annual-allowance-calculator": "Tax & HMRC",
   "/pension-drawdown-calculator": "Money & Finance",
   "/annuity-quote-calculator": "Money & Finance",
+  "/immediate-needs-annuity-calculator": "Money & Finance",
   "/cms-calculator": "Family & Baby",
   "/stone-to-kg-converter": "Converters",
   "/kg-to-stone-converter": "Converters",
@@ -525,6 +526,7 @@ export const RELATED_BY_HREF: Record<string, string[]> = {
   ],
   "/annuity-calculator": [
     "/annuity-quote-calculator",
+    "/immediate-needs-annuity-calculator",
     "/pension-drawdown-calculator",
     "/salary-sacrifice-calculator",
     "/capital-gains-tax-calculator",
@@ -614,7 +616,13 @@ export const RELATED_BY_HREF: Record<string, string[]> = {
   "/annuity-quote-calculator": [
     "/pension-drawdown-calculator",
     "/annuity-calculator",
+    "/immediate-needs-annuity-calculator",
     "/salary-sacrifice-calculator",
+  ],
+  "/immediate-needs-annuity-calculator": [
+    "/annuity-calculator",
+    "/annuity-quote-calculator",
+    "/pension-drawdown-calculator",
   ],
   "/cms-calculator": [
     "/childcare-calculator",
@@ -870,6 +878,7 @@ const KEYWORDS_BY_HREF: Record<string, string> = {
   "/small-employers-relief-calculator": "small employers relief calculator 45000 test 109% reclaim statutory maternity pay smp claim back eps advance funding",
   "/pension-drawdown-calculator": "pension drawdown flexi access income",
   "/annuity-quote-calculator": "annuity quote calculator annuity rates calculator joint annuity calculator joint life annuity calculator annuity quotes best annuity rates uk pension annuity quote",
+  "/immediate-needs-annuity-calculator": "immediate needs annuity calculator care fees annuity immediate care plan care annuity calculator how much does a care annuity cost paying for care home fees long term care annuity",
   "/payroll-cut-off-date-calculator": "payroll cut off date calculator payroll cutoff date cut off date calculator payroll deadline timesheet deadline pay run dates bacs submission date",
   "/cms-calculator": "child maintenance service cms child support",
   "/stone-to-kg-converter": "stone to kg kilograms weight",
@@ -1254,6 +1263,12 @@ export const CARD_COPY_BY_HREF: Record<string, ToolCardCopy> = {
     description: "An instant annuity quote estimate for your own pot — single or joint life, level, 3% or RPI-linked, guarantee periods and a health uplift — priced from the dated Hargreaves Lansdown best-buy rates table, after tax.",
     audience: "No email, no callback: the full rates table is printed on the page.",
     linkText: "Open the annuity quote calculator →",
+  },
+  "/immediate-needs-annuity-calculator": {
+    title: "Immediate Needs Annuity Calculator UK",
+    description: "Estimate what a lump sum pays per month towards care fees for life — and the lump sum needed to cover a monthly shortfall — from published provider example prices at 75 to 90, level or rising 5% a year.",
+    audience: "The example price table is printed in full, with the tax-free-to-a-registered-provider rule explained.",
+    linkText: "Open the immediate needs annuity calculator →",
   },
   "/payroll-cut-off-date-calculator": {
     title: "Payroll Cut-Off Date Calculator UK",
