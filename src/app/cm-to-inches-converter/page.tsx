@@ -163,6 +163,12 @@ export default function CmToInchesConverterPage() {
         <p className={bodyClass}>
           For feet and inches, one more step: divide the inches by 12.
           The whole number is the feet; what remains is the inches.
+          Height is one of the two imperial measurements the UK still
+          uses every day — body weight is the other, and the{" "}
+          <Link href="/stone-to-kg-converter" className={linkClass}>
+            stone to kg converter
+          </Link>{" "}
+          does the same job for stones and pounds.
         </p>
         <h3 className="text-base font-semibold text-slate-900 dark:text-slate-50">
           Worked examples
