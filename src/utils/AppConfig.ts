@@ -94,6 +94,7 @@ export const AppConfig = {
     { href: "/tapered-annual-allowance-calculator", label: "Tapered Annual Allowance Calculator", icon: "📉", flag: "🇬🇧" },
     { href: "/pension-drawdown-calculator", label: "Pension Drawdown", icon: "📉", flag: "🇬🇧" },
     { href: "/annuity-quote-calculator", label: "Annuity Quote Calculator", icon: "📈", flag: "🇬🇧" },
+    { href: "/immediate-needs-annuity-calculator", label: "Immediate Needs Annuity Calculator", icon: "🏥", flag: "🇬🇧" },
     {
       href: "/paternity-pay-calculator",
       label: "Paternity Pay",
