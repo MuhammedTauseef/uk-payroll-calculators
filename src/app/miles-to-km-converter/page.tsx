@@ -147,7 +147,14 @@ export default function MilesToKmConverterPage() {
           <strong>A road journey.</strong> London to Edinburgh by road
           is about 400 miles: 400 × 1.60934 = 643.74 km — the figure a
           European sat-nav or a hire-car trip computer abroad would
-          show for the same drive.
+          show for the same drive. Distance is not the only imperial
+          figure a traveller meets abroad, either: body weight is
+          still quoted in stones in the UK, and the{" "}
+          <Link href="/stone-to-kg-converter" className={linkClass}>
+            stone to kg converter
+          </Link>{" "}
+          turns stones and pounds into the kilograms a European scale
+          or medical form expects.
         </p>
       </section>
 
