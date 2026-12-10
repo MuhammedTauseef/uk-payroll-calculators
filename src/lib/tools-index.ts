@@ -107,6 +107,8 @@ export const CATEGORY_BY_HREF: Record<string, string> = {
   "/monthly-salary-calculator": "Pay & Salary",
   "/payslip-generator": "Pay & Salary",
   "/salary-sacrifice-calculator": "Pay & Salary",
+  "/salary-sacrifice-car-calculator": "Pay & Salary",
+  "/uk-inflation-calculator": "Money & Finance",
   "/student-loan-repayment-calculator": "Pay & Salary",
   "/umbrella-company-calculator": "Business Tools",
   "/capital-gains-tax-calculator": "Tax & HMRC",
@@ -149,6 +151,7 @@ export const CATEGORY_BY_HREF: Record<string, string> = {
   "/miles-to-km-converter": "Converters",
   "/cm-to-inches-converter": "Converters",
   "/litres-to-gallons-converter": "Converters",
+  "/miles-per-gallon-calculator": "Converters",
 };
 
 /**
@@ -161,6 +164,28 @@ export const CATEGORY_BY_HREF: Record<string, string> = {
  * this map only ever holds hrefs.
  */
 export const RELATED_BY_HREF: Record<string, string[]> = {
+  "/salary-sacrifice-car-calculator": [
+    "/salary-sacrifice-calculator",
+    "/p11d-calculator",
+    "/take-home-pay-calculator",
+    "/pay-rise-calculator",
+    "/minimum-wage-calculator",
+    "/miles-per-gallon-calculator",
+  ],
+  "/miles-per-gallon-calculator": [
+    "/litres-to-gallons-converter",
+    "/miles-to-km-converter",
+    "/cm-to-inches-converter",
+    "/stone-to-kg-converter",
+    "/salary-sacrifice-car-calculator",
+  ],
+  "/uk-inflation-calculator": [
+    "/pay-rise-calculator",
+    "/salary-comparison-calculator",
+    "/pension-drawdown-calculator",
+    "/annuity-calculator",
+    "/take-home-pay-calculator",
+  ],
   "/ssp-calculator": [
     "/annual-leave-calculator",
     "/pro-rata-salary-calculator",
@@ -368,6 +393,7 @@ export const RELATED_BY_HREF: Record<string, string[]> = {
     "/minimum-wage-calculator",
   ],
   "/pay-rise-calculator": [
+    "/uk-inflation-calculator",
     "/40k-after-tax-uk",
     "/payslip-calculator",
     "/salary-sacrifice-calculator",
@@ -421,6 +447,7 @@ export const RELATED_BY_HREF: Record<string, string[]> = {
     "/payroll-cut-off-date-calculator",
   ],
   "/salary-sacrifice-calculator": [
+    "/salary-sacrifice-car-calculator",
     "/pension-drawdown-calculator",
     "/payslip-calculator",
     "/40k-after-tax-uk",
@@ -547,6 +574,7 @@ export const RELATED_BY_HREF: Record<string, string[]> = {
     "/child-benefit-calculator",
   ],
   "/p11d-calculator": [
+    "/salary-sacrifice-car-calculator",
     "/employer-cost-calculator",
     "/employer-national-insurance-calculator",
     "/salary-sacrifice-calculator",
@@ -645,6 +673,7 @@ export const RELATED_BY_HREF: Record<string, string[]> = {
     "/litres-to-gallons-converter",
   ],
   "/miles-to-km-converter": [
+    "/miles-per-gallon-calculator",
     "/litres-to-gallons-converter",
     "/cm-to-inches-converter",
     "/kg-to-stone-converter",
@@ -657,6 +686,7 @@ export const RELATED_BY_HREF: Record<string, string[]> = {
     "/litres-to-gallons-converter",
   ],
   "/litres-to-gallons-converter": [
+    "/miles-per-gallon-calculator",
     "/miles-to-km-converter",
     "/cm-to-inches-converter",
     "/stone-to-kg-converter",
@@ -843,6 +873,9 @@ const KEYWORDS_BY_HREF: Record<string, string> = {
   "/monthly-salary-calculator": "monthly salary calculator monthly take home pay salary per month net monthly pay monthly wage after tax salary a month",
   "/payslip-generator": "payslip generator make create payslip pdf",
   "/salary-sacrifice-calculator": "salary sacrifice pension sacrifice exchange",
+  "/salary-sacrifice-car-calculator": "salary sacrifice car scheme ev company car bik benefit in kind lease",
+  "/miles-per-gallon-calculator": "mpg miles per gallon fuel economy cost per mile litres per 100km",
+  "/uk-inflation-calculator": "uk inflation calculator cpi worth today pay rise keep up with inflation",
   "/student-loan-repayment-calculator": "student loan repayment plan 1 plan 2 plan 5 postgraduate",
   "/umbrella-company-calculator": "umbrella company take home contractor",
   "/capital-gains-tax-calculator": "capital gains tax cgt shares property",
@@ -1269,6 +1302,24 @@ export const CARD_COPY_BY_HREF: Record<string, ToolCardCopy> = {
     description: "Estimate what a lump sum pays per month towards care fees for life — and the lump sum needed to cover a monthly shortfall — from published provider example prices at 75 to 90, level or rising 5% a year.",
     audience: "The example price table is printed in full, with the tax-free-to-a-registered-provider rule explained.",
     linkText: "Open the immediate needs annuity calculator →",
+  },
+  "/salary-sacrifice-car-calculator": {
+    title: "Salary Sacrifice Car Calculator UK",
+    description: "What a salary sacrifice car really costs each month: tax and National Insurance saved on the sacrificed salary, minus company car Benefit-in-Kind tax at 2026/27 rates, for electric, hybrid and petrol cars.",
+    audience: "Compared honestly with paying for the same car from net pay or with a car loan.",
+    linkText: "Open the salary sacrifice car calculator →",
+  },
+  "/miles-per-gallon-calculator": {
+    title: "Miles Per Gallon Calculator UK",
+    description: "Work out your car's real mpg on the UK imperial gallon from miles driven and litres used — plus litres per 100 km, cost per mile and your annual fuel bill.",
+    audience: "UK gallon, not the smaller US gallon most online calculators use.",
+    linkText: "Open the miles per gallon calculator →",
+  },
+  "/uk-inflation-calculator": {
+    title: "UK Inflation Calculator",
+    description: "What money from any year since 1988 is worth today, from the official ONS Consumer Prices Index — and the pay rise needed since then just to keep up with inflation.",
+    audience: "The full ONS CPI table is printed on the page, year by year.",
+    linkText: "Open the UK inflation calculator →",
   },
   "/payroll-cut-off-date-calculator": {
     title: "Payroll Cut-Off Date Calculator UK",

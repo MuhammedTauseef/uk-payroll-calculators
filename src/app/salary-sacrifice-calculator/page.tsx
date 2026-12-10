@@ -277,7 +277,16 @@ export default function SalarySacrificeCalculatorPage() {
           less cheap each April, but it stays far below petrol and
           diesel rates. This calculator covers pension sacrifice
           only; a car quote needs the lease cost, the BiK charge and
-          your tax band run together.
+          your tax band run together — the{" "}
+          <Link
+            href="/salary-sacrifice-car-calculator"
+            className={linkClass}
+          >
+            salary sacrifice car calculator
+          </Link>{" "}
+          does exactly that, including the true net monthly cost
+          against paying for the same car from net pay or with a car
+          loan.
         </p>
       </section>
 

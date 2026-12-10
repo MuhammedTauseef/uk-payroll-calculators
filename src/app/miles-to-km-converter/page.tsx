@@ -315,7 +315,11 @@ export default function MilesToKmConverterPage() {
           <Link href="/litres-to-gallons-converter" className={linkClass}>
             litres to gallons converter
           </Link>
-          .
+          . Put distance and fuel together and the{" "}
+          <Link href="/miles-per-gallon-calculator" className={linkClass}>
+            miles per gallon calculator
+          </Link>{" "}
+          works out your real mpg and cost per mile.
         </p>
       </section>
 

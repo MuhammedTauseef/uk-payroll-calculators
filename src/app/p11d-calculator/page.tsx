@@ -269,7 +269,12 @@ export default function P11dCalculatorPage() {
             salary sacrifice
           </Link>{" "}
           for an electric car is so popular — but check the sacrifice
-          does not pull pay below the minimum wage.
+          does not pull pay below the minimum wage. The{" "}
+          <Link href="/salary-sacrifice-car-calculator" className={linkClass}>
+            salary sacrifice car calculator
+          </Link>{" "}
+          runs the sacrifice saving and this BIK tax together to give
+          the true net monthly cost.
         </p>
       </section>
 

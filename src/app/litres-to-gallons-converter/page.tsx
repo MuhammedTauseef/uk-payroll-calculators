@@ -158,6 +158,11 @@ export default function LitresToGallonsConverterPage() {
           <Link href="/miles-to-km-converter" className={linkClass}>
             miles to km converter
           </Link>
+          , and the whole calculation — mpg, cost per mile and annual
+          fuel bill from your own miles and litres — is on the{" "}
+          <Link href="/miles-per-gallon-calculator" className={linkClass}>
+            miles per gallon calculator
+          </Link>
           .
         </p>
       </section>

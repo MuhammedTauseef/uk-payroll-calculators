@@ -527,6 +527,54 @@ export default function PensionDrawdownCalculatorPage() {
         </p>
       </section>
 
+      <section className="space-y-3">
+        <h2 className="text-xl font-semibold text-slate-900 dark:text-slate-50">
+          Pension investment calculator: what could your contributions grow to?
+        </h2>
+        <p className="max-w-2xl text-base leading-relaxed text-slate-700 dark:text-slate-300">
+          Drawdown starts with a pot; this is how the pot gets built.
+          Paying £300 a month into a pension — the gross amount landing
+          in the pot, including tax relief and any employer
+          contribution — from age 35 to 67 at an assumed 5% a year
+          growth after charges builds about £283,000, of which
+          £115,200 is money paid in and the rest is investment growth.
+          Start the same £300 a month at 45 instead and the pot at 67
+          is about £144,000 from £79,200 paid in: ten years&apos; delay
+          roughly halves the outcome, and catching up from 45 takes
+          about £591 a month. Starting at 25, the same £300 a month
+          reaches about £513,000. In today&apos;s money, allowing for
+          2.5% inflation, those pots are worth roughly £129,000,
+          £84,000 and £182,000 — the <Link href="/uk-inflation-calculator" className={linkClass}>UK inflation calculator</Link>{" "}
+          shows what inflation does to any figure over your own period.
+          Growth is assumed, never guaranteed, and charges come out of
+          it: 0.75% a year in charges instead of 0.35% quietly removes
+          tens of thousands over a working life, so the charge is worth
+          checking as carefully as the contribution.
+        </p>
+        <p className="max-w-2xl text-base leading-relaxed text-slate-700 dark:text-slate-300">
+          Tax relief is the part most calculators hide. Under relief at
+          source your provider claims basic-rate relief for you: pay in
+          £80 and £100 lands in the pot. Higher-rate taxpayers claim
+          the extra relief themselves through Self Assessment, so £100
+          in the pot effectively costs £60, and £55 at the additional
+          rate — but only on income actually taxed at that rate, and
+          only if claimed. Contributions get relief up to 100% of
+          earnings, inside the £60,000 annual allowance for 2026/27
+          across all your pensions. Auto-enrolment minimums are 8% of
+          qualifying earnings — the £6,240 to £50,270 slice of salary,
+          not the whole salary — so on £30,000 the minimum total is
+          £1,901 a year, not £2,400. Paying through{" "}
+          <Link href="/salary-sacrifice-calculator" className={linkClass}>salary sacrifice</Link>{" "}
+          saves National Insurance on top of tax relief. Once the pot
+          exists, the choice on this page — drawdown, an{" "}
+          <Link href="/annuity-calculator" className={linkClass}>annuity</Link>,
+          or an <Link href="/immediate-needs-annuity-calculator" className={linkClass}>immediate needs annuity</Link>{" "}
+          for care costs — decides what it pays. Rules checked against
+          GOV.UK and MoneyHelper on 10 December 2026; this is an
+          illustration, not financial advice.
+        </p>
+      </section>
+
       <section className="space-y-4">
         <h2 className="text-xl font-semibold text-slate-900 dark:text-slate-50">
           Frequently asked questions

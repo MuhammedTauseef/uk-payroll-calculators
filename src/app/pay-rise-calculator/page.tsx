@@ -355,7 +355,13 @@ export default function PayRiseCalculatorPage() {
           fewer hours or a shorter commute can still be the better
           package, which is why the sections below work through what
           the rise is actually worth after tax rather than stopping
-          at the percentage.
+          at the percentage. To check a longer period — what your
+          salary from any year since 1988 would need to be today
+          just to stand still — use the{" "}
+          <Link href="/uk-inflation-calculator" className={linkClass}>
+            UK inflation calculator
+          </Link>
+          , which runs on the official ONS CPI figures.
         </p>
       </section>
 

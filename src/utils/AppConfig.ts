@@ -145,6 +145,7 @@ export const AppConfig = {
       flag: "🇬🇧",
     },
     { href: "/pay-rise-calculator", label: "Pay Rise Calculator", icon: "📊", flag: "🇬🇧" },
+    { href: "/uk-inflation-calculator", label: "UK Inflation Calculator", icon: "📈", flag: "🇬🇧" },
     { href: "/bonus-tax-calculator", label: "Bonus Tax Calculator", icon: "🎁", flag: "🇬🇧" },
     { href: "/payslip-calculator", label: "Payslip Calculator", icon: "🧮", flag: "🇬🇧" },
     { href: "/reverse-salary-calculator", label: "Required Salary Calculator", icon: "🎯", flag: "🇬🇧" },
@@ -155,6 +156,12 @@ export const AppConfig = {
       href: "/salary-sacrifice-calculator",
       label: "Salary Sacrifice",
       icon: "🐷",
+      flag: "🇬🇧",
+    },
+    {
+      href: "/salary-sacrifice-car-calculator",
+      label: "Salary Sacrifice Car Calculator",
+      icon: "🚗",
       flag: "🇬🇧",
     },
     {
@@ -283,6 +290,12 @@ export const AppConfig = {
     {
       href: "/litres-to-gallons-converter",
       label: "Litres to Gallons Converter",
+      icon: "⛽",
+      flag: "🇬🇧",
+    },
+    {
+      href: "/miles-per-gallon-calculator",
+      label: "Miles Per Gallon Calculator",
       icon: "⛽",
       flag: "🇬🇧",
     },
