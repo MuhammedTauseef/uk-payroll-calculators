@@ -557,6 +557,17 @@ export default function AnnualLeaveCalculatorPage() {
           give more, and Scotland, Wales and Northern Ireland set the
           same 5.6-week floor under the same Regulations.
         </p>
+        <p className="max-w-2xl text-base leading-relaxed text-slate-700 dark:text-slate-300">
+          Entitlement is only half the question — the other half is
+          when leave pay reaches the bank account. Leave taken
+          after the{" "}
+          <Link href="/payroll-cut-off-date-calculator" className={linkClass}>
+            monthly payroll cut-off
+          </Link>{" "}
+          is normally paid in the following run, which is why a
+          payslip can look a month behind the leave record without
+          anything being wrong.
+        </p>
       </section>
 
       <section className="space-y-4">

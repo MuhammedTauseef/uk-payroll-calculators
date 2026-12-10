@@ -416,6 +416,16 @@ export default function StoneToKgConverterPage() {
           </Link>{" "}
           does the split for you.
         </p>
+        <p className={bodyClass}>
+          Weight is not the only imperial figure that survives in
+          the UK. Road distance is still measured in miles while
+          the rest of Europe uses kilometres — the{" "}
+          <Link href="/miles-to-km-converter" className={linkClass}>
+            miles to kilometres converter
+          </Link>{" "}
+          turns one into the other, with a 1–100 mile table and
+          the mph to km/h speed limits alongside.
+        </p>
       </section>
 
       <section className="space-y-4">

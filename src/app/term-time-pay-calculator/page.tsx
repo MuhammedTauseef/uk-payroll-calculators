@@ -69,6 +69,18 @@ const exLevel3 = calculateTermTime({
   contractedHoursPerWeek: 32.5,
 });
 
+// Term-time pay at common full-time salaries — 39 working weeks,
+// full-time hours, through the same engine as the calculator.
+const SALARY_ROWS = [20000, 24000, 28000, 32000, 36000].map((fte) => ({
+  fte,
+  result: calculateTermTime({
+    fteAnnualSalary: fte,
+    workingWeeksPerYear: 39,
+    fullTimeHoursPerWeek: 37.5,
+    contractedHoursPerWeek: 37.5,
+  }),
+}));
+
 const FAQS: { question: string; answer: string }[] = [
   {
     question: "How do you calculate term time pay?",
@@ -460,6 +472,64 @@ export default function TermTimePayCalculatorPage() {
           and the hours with your contracted hours, and the
           calculator above runs the same three steps on your real
           figures.
+        </p>
+      </section>
+
+      <section className="space-y-3">
+        <h2 className="text-xl font-semibold text-slate-900 dark:text-slate-50">
+          Term-time pay by full-time salary: what lands each month
+        </h2>
+        <p className={bodyClass}>
+          Job adverts quote the full-time-equivalent salary, but the
+          figure that reaches the bank account is the term-time
+          salary divided by twelve. At 39 working weeks and
+          full-time hours, the common salary points work out like
+          this:
+        </p>
+        <div className={tableWrapClass}>
+          <table className="w-full text-left text-sm table-stack">
+            <thead>
+              <tr className="border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800">
+                <th className={thClass}>Full-time salary (FTE)</th>
+                <th className={thClass}>Term-time pay per year</th>
+                <th className={thClass}>Paid each month</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+              {SALARY_ROWS.map(({ fte, result }) => (
+                <tr key={fte}>
+                  <td
+                    className={`${tdClass} font-medium text-slate-900 dark:text-slate-50`}
+                  >
+                    {gbp.format(fte)}
+                  </td>
+                  <td className={tdClass}>{gbp.format(result.annualPay)}</td>
+                  <td className={tdClass}>{gbp.format(result.monthlyPay)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p className={bodyClass}>
+          Two checks catch most errors. First, the monthly figure is
+          the annual term-time pay ÷ 12 — if a payslip shows a
+          different gross amount, the weeks or hours in the payroll
+          record are wrong, and the{" "}
+          <Link href="/monthly-salary-calculator" className={linkClass}>
+            monthly salary calculator
+          </Link>{" "}
+          shows what that gross figure becomes after tax and
+          National Insurance. Second, holiday taken outside the
+          school closures — or accrued holiday paid out when
+          someone leaves mid-year — is priced from the same paid
+          weeks, and the{" "}
+          <Link href="/holiday-pay-calculator" className={linkClass}>
+            holiday pay calculator
+          </Link>{" "}
+          works out what a week of that leave is worth. Fewer
+          contracted hours scale every figure in the table down by
+          the hours fraction: run your own contract through the
+          calculator at the top of this page.
         </p>
       </section>
 

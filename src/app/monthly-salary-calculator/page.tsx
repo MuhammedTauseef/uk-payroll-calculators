@@ -324,6 +324,23 @@ export default function MonthlySalaryCalculatorPage() {
           </Link>{" "}
           cover those.
         </p>
+        <p className={bodyClass}>
+          Two patterns sit outside the steady-salary assumption.
+          Hourly-paid and part-time work has a legal floor under
+          it: the{" "}
+          <Link href="/minimum-wage-calculator" className={linkClass}>
+            minimum wage calculator
+          </Link>{" "}
+          checks pay against the April 2026 rates for the
+          worker&apos;s age. And term-time-only staff are paid a
+          twelfth of their annual term-time salary every month,
+          including the school holidays — the{" "}
+          <Link href="/term-time-pay-calculator" className={linkClass}>
+            term-time pay calculator
+          </Link>{" "}
+          builds that annual figure from the working weeks plus
+          the holiday uplift.
+        </p>
       </section>
 
       <section className="space-y-4">

@@ -541,6 +541,18 @@ export default function HolidayPayCalculatorPage() {
           the recorded hours are the whole case, because every method on
           this page is built from them.
         </p>
+        <p className={bodyClass}>
+          Timing matters as well as method. A correction agreed
+          after the{" "}
+          <Link href="/payroll-cut-off-date-calculator" className={linkClass}>
+            payroll cut-off for that month
+          </Link>{" "}
+          has passed will usually wait until the next pay run, so
+          raise a holiday pay query as soon as the payslip lands —
+          and if an employer promises the fix &ldquo;next
+          month&rdquo;, get the date in writing, because the
+          tribunal clock above keeps running either way.
+        </p>
       </section>
 
       <section className="space-y-3">

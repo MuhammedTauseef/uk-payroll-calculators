@@ -313,6 +313,29 @@ export default function ProRataSalaryCalculatorPage() {
             RATES_RULES_LABEL.slice(1)}
           .
         </p>
+        <p className="max-w-2xl text-base leading-relaxed text-slate-700 dark:text-slate-300">
+          Two checks sit either side of the pro-rata figure. Below
+          it, the hourly rate still has to clear the legal floor —
+          the{" "}
+          <Link
+            href="/minimum-wage-calculator"
+            className="font-semibold text-brand-700 dark:text-brand-300 underline decoration-brand-300 underline-offset-2 hover:text-brand-800 dark:hover:text-brand-300"
+          >
+            minimum wage calculator
+          </Link> 
+          tests part-time pay against the rate for the
+          worker&apos;s age. And when a change of hours is agreed
+          mid-month, whether it lands in that month&apos;s pay
+          depends on the{" "}
+          <Link
+            href="/payroll-cut-off-date-calculator"
+            className="font-semibold text-brand-700 dark:text-brand-300 underline decoration-brand-300 underline-offset-2 hover:text-brand-800 dark:hover:text-brand-300"
+          >
+            payroll cut-off date for the pay run
+          </Link>
+          ; agree the change before the cut-off or expect it a
+          month later.
+        </p>
       </section>
 
       <section className="space-y-4">

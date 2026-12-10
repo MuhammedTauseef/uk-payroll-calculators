@@ -47,6 +47,24 @@ const FAQS: { question: string; answer: string }[] = [
   },
 ];
 
+// Weekly and monthly pay at the April 2026 rates, by hours
+// worked — plain multiplication of the GOV.UK rates in the
+// table above (monthly = weekly x 52 / 12).
+const HOURS_ROWS = [16, 20, 24, 30, 37.5, 40].map((hours) => ({
+  hours,
+  livingWeekly: hours * 12.71,
+  livingMonthly: (hours * 12.71 * 52) / 12,
+  youngWeekly: hours * 10.85,
+  apprenticeWeekly: hours * 8.0,
+}));
+const gbp2 = (n: number) =>
+  n.toLocaleString("en-GB", {
+    style: "currency",
+    currency: "GBP",
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  });
+
 const faqJsonLd = {
   "@context": "https://schema.org",
   "@type": "FAQPage",
@@ -259,6 +277,64 @@ export default function MinimumWageCalculatorPage() {
           setting rather than the current one, because a rate that is
           legal in March can be an underpayment in April without
           anyone&apos;s pay changing.
+        </p>
+      </section>
+
+      <section className="space-y-3">
+        <h2 className={h2Class}>
+          Minimum wage by hours worked: weekly and monthly pay
+        </h2>
+        <p className={bodyClass}>
+          Part-time hours are where minimum wage mistakes hide,
+          because the weekly figure is small enough that a shortfall
+          of a few pounds goes unnoticed. At the April 2026 rates,
+          the legal floor for the common working patterns is:
+        </p>
+        <div className={tableWrapClass}>
+          <table className="w-full text-left text-sm table-stack">
+            <thead>
+              <tr className="border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800">
+                <th className={thClass}>Hours a week</th>
+                <th className={thClass}>21 and over — weekly</th>
+                <th className={thClass}>21 and over — monthly</th>
+                <th className={thClass}>18 to 20 — weekly</th>
+                <th className={thClass}>Under 18 / apprentice — weekly</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+              {HOURS_ROWS.map((r) => (
+                <tr key={r.hours}>
+                  <td
+                    className={`${tdClass} font-medium text-slate-900 dark:text-slate-50`}
+                  >
+                    {r.hours} hours
+                  </td>
+                  <td className={tdClass}>{gbp2(r.livingWeekly)}</td>
+                  <td className={tdClass}>{gbp2(r.livingMonthly)}</td>
+                  <td className={tdClass}>{gbp2(r.youngWeekly)}</td>
+                  <td className={tdClass}>{gbp2(r.apprenticeWeekly)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p className={bodyClass}>
+          These are gross figures before tax and National Insurance,
+          and they assume every hour is paid at the flat rate. Hours
+          beyond the contract change the picture twice over: they
+          must still clear the minimum wage floor, and many
+          contracts pay them at a premium — the{" "}
+          <Link href="/overtime-calculator" className={linkClass}>
+            overtime calculator
+          </Link>{" "}
+          prices time-and-a-half and double time on the same hourly
+          rate. And because the monthly column is an average
+          (weekly × 52 ÷ 12), the amount on any one payslip varies
+          with the pay days in the month; the{" "}
+          <Link href="/monthly-salary-calculator" className={linkClass}>
+            monthly salary calculator
+          </Link>{" "}
+          shows the take-home figure for a steady monthly salary.
         </p>
       </section>
 

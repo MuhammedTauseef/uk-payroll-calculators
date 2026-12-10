@@ -337,6 +337,19 @@ export default function PayslipCalculatorPage() {
           the business, so the payroll totals in the books match what
           staff were actually paid.
         </p>
+        <p className={bodyClass}>
+          One payslip confuses people every year: the term-time
+          one. Term-time-only staff are paid in twelve equal
+          instalments, so the August payslip shows the same gross
+          pay as a working month — it is a twelfth of the annual
+          term-time salary, not payment for August. The{" "}
+          <Link href="/term-time-pay-calculator" className={linkClass}>
+            term-time pay calculator
+          </Link>{" "}
+          shows how that annual figure is built from the working
+          weeks plus the holiday uplift, which is the number to
+          check the payslip against.
+        </p>
         <p className="max-w-2xl text-sm leading-relaxed text-slate-500 dark:text-slate-400">
           We may earn a commission from some providers if you sign up
           after visiting them — it never changes the price you pay,

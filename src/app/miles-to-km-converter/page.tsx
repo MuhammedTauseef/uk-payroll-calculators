@@ -39,6 +39,13 @@ const SPEED_ROWS = [20, 30, 40, 50, 60, 70, 100].map((mph) => ({
   kmh: milesToKm(mph),
 }));
 
+// The reverse direction — kilometres back to miles for the
+// distances people actually meet (races, European road signs).
+const KM_ROWS = [1, 2, 5, 10, 21.1, 42.195, 50, 100].map((km) => ({
+  km,
+  miles: km / 1.60934,
+}));
+
 const FAQS: { question: string; answer: string }[] = [
   {
     question: "How many km is a marathon?",
@@ -244,6 +251,71 @@ export default function MilesToKmConverterPage() {
           convert almost exactly: 5 miles ≈ 8 km, 8 miles ≈ 13 km,
           13 miles ≈ 21 km. Good enough for any road sign; use the
           converter above for anything that needs to be exact.
+        </p>
+      </section>
+
+      <section className="space-y-3">
+        <h2 className="text-xl font-semibold text-slate-900 dark:text-slate-50">
+          Kilometres to miles: the common distances
+        </h2>
+        <p className={bodyClass}>
+          Coming back the other way — a European road sign, a race
+          entry, a hire car&apos;s trip computer — divide by
+          1.60934. The distances that come up most often:
+        </p>
+        <div className={tableWrapClass}>
+          <table className="w-full text-left text-sm table-stack">
+            <thead>
+              <tr className="border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800">
+                <th className={thClass}>Kilometres</th>
+                <th className={thClass}>Miles</th>
+                <th className={thClass}>Where you see it</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+              {KM_ROWS.map((r) => (
+                <tr key={r.km}>
+                  <td
+                    className={`${tdClass} font-medium text-slate-900 dark:text-slate-50`}
+                  >
+                    {r.km} km
+                  </td>
+                  <td className={tdClass}>{fmt(r.miles, 2)} miles</td>
+                  <td className={tdClass}>
+                    {r.km === 1
+                      ? "Just over half a mile"
+                      : r.km === 2
+                        ? "A short walk — about 25 minutes"
+                        : r.km === 5
+                          ? "parkrun distance"
+                          : r.km === 10
+                            ? "The 10K race distance"
+                            : r.km === 21.1
+                              ? "Half marathon"
+                              : r.km === 42.195
+                                ? "The official marathon distance"
+                                : r.km === 50
+                                  ? "A typical European signpost figure"
+                                  : "About 1 hour 40 minutes at motorway speed"}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p className={bodyClass}>
+          Distance is only one of the conversions a UK traveller
+          makes. Height in centimetres becomes feet and inches with
+          the{" "}
+          <Link href="/cm-to-inches-converter" className={linkClass}>
+            cm to inches converter
+          </Link>
+          , and fuel bought by the litre abroad becomes the gallons
+          a UK car&apos;s consumption figure uses with the{" "}
+          <Link href="/litres-to-gallons-converter" className={linkClass}>
+            litres to gallons converter
+          </Link>
+          .
         </p>
       </section>
 

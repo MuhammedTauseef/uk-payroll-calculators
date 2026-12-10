@@ -168,7 +168,14 @@ export default function CmToInchesConverterPage() {
           <Link href="/stone-to-kg-converter" className={linkClass}>
             stone to kg converter
           </Link>{" "}
-          does the same job for stones and pounds.
+          does the same job for stones and pounds. Distance is the
+          third: road signs stay in miles while Europe works in
+          kilometres, and the{" "}
+          <Link href="/miles-to-km-converter" className={linkClass}>
+            miles to km converter
+          </Link>{" "}
+          covers both directions, with the race distances and
+          speed limits worked out.
         </p>
         <h3 className="text-base font-semibold text-slate-900 dark:text-slate-50">
           Worked examples

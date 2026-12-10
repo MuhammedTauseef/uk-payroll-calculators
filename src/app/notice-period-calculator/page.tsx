@@ -401,6 +401,20 @@ export default function NoticePeriodCalculatorPage() {
           need to start a new job sooner, ask, and get any agreement in
           writing.
         </p>
+        <p className="max-w-2xl text-base leading-relaxed text-slate-700 dark:text-slate-300">
+          One practical point decides when the final money actually
+          arrives: payroll runs close before payday. If your last
+          day falls after the{" "}
+          <Link
+            href="/payroll-cut-off-date-calculator"
+            className="font-semibold text-brand-700 dark:text-brand-300 underline decoration-brand-300 underline-offset-2 hover:text-brand-800 dark:hover:text-brand-300"
+          >
+            payroll cut-off date
+          </Link>
+          , accrued holiday pay and any payment in lieu of notice
+          may not appear until the following pay run — worth
+          confirming with payroll before you leave, not after.
+        </p>
       </section>
 
       <RelatedCalculators href="/notice-period-calculator" />
