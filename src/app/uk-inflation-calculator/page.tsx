@@ -90,6 +90,21 @@ const FAQS: { question: string; answer: string }[] = [
     answer:
       "Because CPI is an average basket. If more of your spending goes on food, energy, rent or insurance — categories that rose faster than average in recent years — your personal inflation rate is higher than the headline. The ONS basket also assumes you switch to cheaper alternatives when prices rise, which not everyone can do. The calculator gives the official average; treat it as the benchmark for pay and savings decisions, not a measure of your exact household.",
   },
+  {
+    question: "Is the UK inflation calculator accurate?",
+    answer:
+      "It is accurate to the ONS CPI series it uses, from 1988 to October 2026, with November 2026 CPI due on 16 December 2026. It measures average prices, so your own inflation can differ, and years before 1988 need the Bank of England calculator instead.",
+  },
+  {
+    question: "Who benefits from inflation?",
+    answer:
+      "Borrowers with fixed-rate debts benefit most, because they repay in pounds worth less than they borrowed. Cash savers and workers whose pay rises lag behind prices lose purchasing power.",
+  },
+  {
+    question: "What will £1 million be worth in 30 years?",
+    answer:
+      "Illustratively, about £552,000 in today's money if inflation averages 2% a year, and about £346,000 if it averages 3.6%, the October 2026 CPI rate. Future inflation is unknown, so treat both as scenarios, not forecasts.",
+  },
 ];
 
 const faqJsonLd = {
@@ -363,6 +378,18 @@ export default function UkInflationCalculatorPage() {
           recomputed from the rounded index can differ from the
           published rate by about 0.1 percentage points in a single
           year.
+        </p>
+      </section>
+
+<section className="space-y-3">
+        <h2 className="text-xl font-semibold text-slate-900 dark:text-slate-50">
+          Money before 1988, purchasing power and who benefits from inflation
+        </h2>
+        <p className={bodyClass}>
+          This calculator uses ONS CPI data from 1988, so it answers questions like what £100 in 1990 is worth today — £259.21 in 2026 on the table above — but it cannot price £50 in 1980, six shillings, or £10,000 in 1850. Those need the Bank of England inflation calculator, which stitches together older price series; mixing the two without saying so would give a false sense of precision. The same care applies to a historical salary: put the salary and its year into the calculator, then compare the result with pay today to see whether that job paid more or less in purchasing power, not just in pounds.
+        </p>
+        <p className={bodyClass}>
+          Inflation quietly transfers purchasing power. Borrowers with fixed-rate debts benefit, because they repay in pounds worth less than the pounds they borrowed; savers holding cash and workers whose pay rises lag prices lose. Looking forward is only ever illustrative: £1 million in 30 years would be worth about £552,000 in today&apos;s money if inflation averaged the Bank of England 2% target, and about £346,000 if it averaged 3.6%, the October 2026 CPI rate. That gap is why pension and savings decisions are judged against inflation, and why our <Link href="/pay-rise-calculator" className={linkClass}>pay rise calculator</Link> compares your rise with prices rather than with zero.
         </p>
       </section>
 

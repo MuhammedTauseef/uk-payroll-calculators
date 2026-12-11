@@ -94,6 +94,26 @@ const FAQS: { question: string; answer: string }[] = [
     answer:
       "Divide the price of a gallon by your mpg. At £1.40 a litre a UK gallon costs £6.36, so a car doing 40 mpg costs about 15.9p a mile in fuel, and 8,000 miles a year costs about £1,272. At 30 mpg the same driving costs about 21.2p a mile and £1,697 a year — the difference between a thirsty car and an economical one is hundreds of pounds a year at average mileage, which is why the calculator shows cost per mile next to the mpg figure.",
   },
+  {
+    question: "What is average mpg in the UK?",
+    answer:
+      "There is no single official real-world average, because official test figures run higher than road use. As an illustrative guide, a family petrol car returning 35 to 45 mpg in real driving is typical, so 40 mpg is good and 50 mpg is very good.",
+  },
+  {
+    question: "Is 50 mpg good?",
+    answer:
+      "Yes, 50 mpg is very good for a petrol car in real UK driving and equals 11.00 miles per litre. At an illustrative 140p a litre it costs about 12.7p a mile in fuel.",
+  },
+  {
+    question: "How can I get more mpg?",
+    answer:
+      "Drive smoothly, keep tyres at the correct pressure, remove roof boxes and excess weight, service the car on schedule and avoid short cold journeys where possible. Speed matters most on motorways: easing off is usually the single biggest saving.",
+  },
+  {
+    question: "What does REG mean on an mpg calculator?",
+    answer:
+      "REG means registration plate. Some calculators ask for your number plate to look up the car model and estimate its official mpg; that is an estimate from test data, not your real mpg, which only the fill-up method measures.",
+  },
 ];
 
 const faqJsonLd = {
@@ -427,6 +447,18 @@ export default function MilesPerGallonCalculatorPage() {
           the petrol car. Where you charge matters as much as the
           car, so any single &quot;equivalent mpg&quot; for an
           electric car hides the number that decides it.
+        </p>
+      </section>
+
+<section className="space-y-3">
+        <h2 className="text-xl font-semibold text-slate-900 dark:text-slate-50">
+          MPG conversions people ask for — litres, miles per litre and litres per 100km
+        </h2>
+        <p className={bodyClass}>
+          Using the UK gallon of 4.54609 litres: 10 litres is 2.20 gallons and 50 litres is 11.00 gallons. To convert litres per 100km to mpg, divide 282.48 by the litres figure, so 7 litres per 100km is 40.4 mpg. To convert mpg to miles per litre, divide by 4.54609: 40 mpg is 8.80 miles per litre and 50 mpg is 11.00 miles per litre. At 40 mpg, 100 miles uses 2.50 gallons or 11.36 litres, which costs £15.91 at an illustrative 140p a litre (December 2026); at 70 mpg the same 100 miles uses just 6.49 litres.
+        </p>
+        <p className={bodyClass}>
+          Higher mpg is always better, but the savings shrink as mpg rises: improving from 30 to 40 mpg saves 3.79 litres every 100 miles, while improving from 50 to 60 mpg saves only 1.52 litres. That is why 40 mpg is a good real-world figure for a family petrol car and 50 mpg is very good, while chasing beyond 60 mpg matters less than the miles you drive. There is no single official real-world average mpg for UK cars — official test figures run higher than road use — so treat any average as illustrative and measure your own with the fill-up method above. Our <Link href="/litres-to-gallons-converter" className={linkClass}>litres to gallons converter</Link> handles the unit sums on their own.
         </p>
       </section>
 

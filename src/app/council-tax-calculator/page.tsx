@@ -125,6 +125,21 @@ const FAQS: { question: string; answer: string }[] = [
     answer:
       "Challenging is free: in England and Wales you contact the Valuation Office, in Scotland your local Scottish Assessors. First check your band and your neighbours' bands for similar homes — if similar properties nearby are a band lower, that is your strongest evidence. The review can move your band down, leave it unchanged, or move it up, and neighbours' homes may be reviewed too, so only challenge with evidence behind you. Keep paying the current bill while you wait; if the band drops, the refund is backdated to when you became liable or the date the band was wrong.",
   },
+  {
+    question: "Is council tax per person or per property?",
+    answer:
+      "Per property. The bill assumes two counted adults: on an average Band D bill of £2,392 a year that is £1,196 each if split equally, a third counted adult adds nothing, and one counted adult living alone pays £1,794 after the 25% single-person discount.",
+  },
+  {
+    question: "What happens if you do not pay council tax?",
+    answer:
+      "You get a reminder giving 7 days to catch up, then a final notice for the rest of the year, then a court summons and liability order with costs added. The council can then use bailiffs or deductions from earnings or benefits, so contact them early if you are struggling.",
+  },
+  {
+    question: "How much council tax do you pay if you earn over £40,000?",
+    answer:
+      "The same as anyone in the same band and council — income does not set the band or the bill. Help is means-tested separately through Council Tax Reduction under your council scheme, often claimed alongside Universal Credit.",
+  },
 ];
 
 const faqJsonLd = {
@@ -601,6 +616,21 @@ export default function CouncilTaxCalculatorPage() {
           paying on the assumption you will win. Go in with
           comparable evidence, not hope, and the odds are on your
           side; go in blind and you may raise your own bill.
+        </p>
+      </section>
+
+<section className="space-y-3">
+        <h2 className="text-xl font-semibold text-slate-900 dark:text-slate-50">
+          Is council tax per person or per property — and what happens if you do not pay?
+        </h2>
+        <p className={bodyClass}>
+          Council tax is charged per property, not per person. The bill is set by the home&apos;s band and your council&apos;s Band D charge, and it assumes two counted adults live there. On the 2026/27 England average Band D bill of £2,392 a year, two adults splitting it equally pay £1,196 each; a third counted adult does not raise the bill, while one counted adult living alone pays £1,794 after the 25% single-person discount. Band A is the cheapest band and Band H the highest in England and Scotland (Wales adds Band I); which is higher, band C or band D, is always D, because each band is a fixed fraction of Band D.
+        </p>
+        <p className={bodyClass}>
+          Your income does not set the bill either. Earning over £40,000 does not move you up a band, and earning less does not move you down one — help for low incomes comes separately through Council Tax Reduction, which is means-tested under your own council&apos;s scheme and is commonly claimed alongside Universal Credit. A new-build home is banded by the Valuation Office Agency on what it would have been worth in 1991, and you can check any property&apos;s band by postcode on GOV.UK before you move in.
+        </p>
+        <p className={bodyClass}>
+          If you do not pay, the process is fixed and costs are added as it goes (Citizens Advice, checked 11 December 2026). A reminder usually arrives about two weeks after a missed instalment and gives you 7 days to catch up; miss again and a final notice demands the rest of the year&apos;s bill within 7 days. After that the council can get a court summons and a liability order, adding court costs to the debt, and then enforce it through bailiffs, deductions from earnings or benefits, or a charging order on your home. Prison is a last resort for deliberate non-payment only. If you are struggling, contact the council before the final notice — a payment plan agreed early is far cheaper than the same bill plus court costs, and our <Link href="/monthly-salary-calculator" className={linkClass}>monthly salary calculator</Link> helps you see what instalment your pay can actually carry.
         </p>
       </section>
 

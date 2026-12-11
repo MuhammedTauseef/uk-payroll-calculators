@@ -95,6 +95,26 @@ const FAQS: { question: string; answer: string }[] = [
     question: "How much deposit should I put down on PCP?",
     answer: `Deposits are usually around 10% of the car price, and on new cars manufacturers sometimes add a deposit contribution of £500 to £2,000 or more if you take their finance. A bigger deposit cuts the monthly payment and the total interest, but it is cash tied up in a depreciating car, and if the car is written off early you may not get it back. The sensitivity table on this page shows the trade-off on the worked example: no deposit means ${gbp.format(DEPOSIT_ROWS[0].monthly)} a month, the ${gbp.format(EXAMPLE_INPUT.deposit)} deposit means ${gbp.format(DEPOSIT_ROWS[1].monthly)}, and ${gbp.format(DEPOSIT_ROWS[2].deposit)} means ${gbp.format(DEPOSIT_ROWS[2].monthly)}. Keep an emergency fund first; a deposit you cannot afford to lose is too big.`,
   },
+  {
+    question: "Can you sell a car on PCP?",
+    answer:
+      "Only once the finance is settled, because the finance company owns the car until the balloon payment is made. Get a settlement figure, then settle it yourself or let a dealer settle it as part of the sale and keep any equity.",
+  },
+  {
+    question: "What credit score do you need for PCP?",
+    answer:
+      "There is no single required score. Lenders run their own credit and affordability checks, and your credit mainly changes the APR offered — the representative APR only has to be given to 51% of accepted applicants.",
+  },
+  {
+    question: "Is £250 a month good for PCP?",
+    answer:
+      "Only in context: £250 a month over 48 months with a £3,000 deposit is £15,000 paid before the balloon, so judge the APR, deposit, mileage limit and total cost to own, not the monthly figure alone. Illustrative figures, December 2026.",
+  },
+  {
+    question: "Is it better to lease or PCP?",
+    answer:
+      "Leasing is usually a lower monthly payment but you never own the car and must hand it back. PCP costs a little more for the option to buy at the end, so PCP suits drivers who may keep the car; leasing suits drivers who always change.",
+  },
 ];
 
 const faqJsonLd = {
@@ -606,6 +626,21 @@ export default function PersonalContractPurchaseCalculatorPage() {
             P11D calculator
           </Link>{" "}
           covers the benefit-in-kind tax side of that comparison.
+        </p>
+      </section>
+
+<section className="space-y-3">
+        <h2 className="text-xl font-semibold text-slate-900 dark:text-slate-50">
+          Can you sell or trade in a PCP car early — and what credit score do you need?
+        </h2>
+        <p className={bodyClass}>
+          Not until the finance is settled, because on PCP the finance company owns the car until the balloon payment is made — you are the keeper, not the owner. Selling or trading in early is still possible: ask the lender for a settlement figure (it includes the balloon), and either settle it yourself or let a dealer settle it as part of the deal. Worked example, illustrative December 2026: if the settlement figure is £18,000 and the car is worth £19,500, you have £1,500 of equity to keep or put towards the next car; if the car is worth £16,500, there is a £1,500 shortfall to find in cash. Selling the car privately without settling first is not a legal shortcut.
+        </p>
+        <p className={bodyClass}>
+          There is no single credit score that unlocks PCP. Lenders run their own credit and affordability checks, and the score mainly moves the APR you are offered: strong credit can reach subsidised rates, while weaker credit is priced higher, which is why the representative APR only has to be given to 51% of accepted applicants. PCP also affects your credit file like any credit agreement — on-time payments help, missed payments harm — and the full balloon-inclusive balance can count when other lenders assess affordability, for example for a mortgage.
+        </p>
+        <p className={bodyClass}>
+          PCP on a used car, even a 7-year-old one, is offered by many lenders, but age and mileage limits vary and the guaranteed future value is lower, so monthly payments are not automatically cheap. Compare the total cost to own and the APR against hire purchase and a personal loan above, not the monthly figure alone — and if you expect to change cars every few years, compare leasing too: a lease (personal contract hire) is usually a lower monthly payment with no option to buy at the end, while PCP keeps that option open. Our <Link href="/salary-sacrifice-car-calculator" className={linkClass}>salary sacrifice car calculator</Link> covers the other route many employees now compare against PCP.
         </p>
       </section>
 

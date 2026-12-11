@@ -88,6 +88,21 @@ const FAQS: { question: string; answer: string }[] = [
     answer:
       "You can, but the tax usually kills it. For cars over 75g/km CO2, the optional remuneration rules tax you on the higher of the salary given up and the benefit-in-kind value, and petrol benefit-in-kind rates run from about 21% to the 37% maximum of list price. A £30,000 petrol car at 130g/km (32% in 2026/27) on a £40,000 salary costs about £448 a month net for a £400 sacrifice — more than paying from net pay. Plug-in hybrids at 75g/km or less keep the advantage for now, but their rates jump to a flat 18% from April 2028.",
   },
+  {
+    question: "Do you own the car after salary sacrifice?",
+    answer:
+      "No. The car is leased through your employer scheme and normally handed back at the end of the term, although some schemes offer a purchase option at market value. You never build equity in the car during the lease.",
+  },
+  {
+    question: "Is salary sacrifice car cheaper than leasing?",
+    answer:
+      "Usually yes for the same car, because the lease cost comes from gross salary and saves income tax and National Insurance, especially on an electric car with low Benefit in Kind tax. A personal lease can still win if the scheme pricing is poor, so compare net monthly cost.",
+  },
+  {
+    question: "What is the downside of a salary sacrifice car?",
+    answer:
+      "Your contractual salary falls, which can affect pension contributions, mortgage affordability, statutory pay and life cover based on salary, and leaving your job early can trigger exit charges. You also do not own the car, and Benefit in Kind tax on electric cars rises over the coming years.",
+  },
 ];
 
 const faqJsonLd = {
@@ -415,6 +430,18 @@ export default function SalarySacrificeCarCalculatorPage() {
           is no longer available to you. Check your tax code is
           updated, because a code still carrying the car benefit
           will over-tax you until it is corrected.
+        </p>
+      </section>
+
+<section className="space-y-3">
+        <h2 className="text-xl font-semibold text-slate-900 dark:text-slate-50">
+          The 60% tax trap — when salary sacrifice saves the most
+        </h2>
+        <p className={bodyClass}>
+          Between £100,000 and £125,140 of income, your personal allowance is withdrawn at £1 for every £2 earned, which creates an effective 60% income tax rate on that slice. Salary sacrifice that brings your income back to £100,000 is therefore the most tax-efficient sacrifice most employees can make. Worked example: on a £110,000 salary, sacrificing £10,000 a year for a car restores £5,000 of personal allowance, saving £4,000 of higher-rate tax on the sacrifice itself plus £2,000 of tax on the restored allowance — £6,000 of income tax, plus £200 of National Insurance at the 2% main rate above the upper earnings limit. That is £6,200 saved on a £10,000 sacrifice before Benefit in Kind tax on the car is counted.
+        </p>
+        <p className={bodyClass}>
+          The same maths applies to pension salary sacrifice: £200 a month into a pension while you are in the trap saves £120 of income tax and £4 of National Insurance, so £200 lands in the pension for about £76 of take-home pay given up. Above £125,140 the allowance is already gone and the marginal saving falls back to 45% tax plus 2% National Insurance; below £100,000 it is the usual 40% or 20% plus National Insurance shown in the calculator above. Check your adjusted net income, not just your headline salary, before deciding how much to sacrifice — our <Link href="/take-home-pay-calculator" className={linkClass}>take-home pay calculator</Link> shows where your pay sits.
         </p>
       </section>
 
