@@ -45,6 +45,21 @@ const FAQS: { question: string; answer: string }[] = [
     answer:
       "No. Tips, gratuities and service charges never count towards the National Minimum Wage or National Living Wage, however they reach you — cash, card, through the payroll or shared out through a tronc. The rate your employer pays must reach the minimum for your age before any tips are added; if your pay only gets there once tips are included, you are being underpaid and the shortfall is arrears. You do still pay Income Tax on tips, and may have to pay National Insurance on them.",
   },
+  {
+    question: "Can I legally be paid less than the minimum wage?",
+    answer:
+      "Only in narrow cases. The lower rates already cover them: 18 to 20-year-olds (£10.85 from April 2026), under-18s and eligible apprentices (£8.00). Beyond that, the main lawful reductions are the accommodation offset where your employer provides housing, and genuine salary-sacrifice arrangements you have chosen. Deductions for uniform, tools or training that pull pay below your age rate are unlawful even if your contract allows them, and being paid a salary does not exempt you — the salary is divided by the hours actually worked.",
+  },
+  {
+    question: "What is a Living Wage — and how is it different from the minimum wage?",
+    answer:
+      "Two different things share the name. The National Living Wage (£12.71 from April 2026, age 21 and over) is the government's legal minimum. The real Living Wage (£13.45 UK, £14.80 London for 2025–26) is a voluntary rate set by the Living Wage Foundation from the cost of living, paid by accredited employers who choose to go beyond the legal floor. Your employer must pay the first; nobody is legally required to pay the second.",
+  },
+  {
+    question: "What is the minimum wage salary for 37.5 hours a week?",
+    answer:
+      "At the April 2026 National Living Wage of £12.71, 37.5 hours a week is £476.63 a week, £2,065.38 a month and £24,784.50 a year before tax. At the 18-to-20 rate of £10.85 it is £406.88 a week and £21,157.50 a year. From April 2027, when the rate rises to £13.21, the same 37.5 hours becomes £495.38 a week and £25,759.50 a year.",
+  },
 ];
 
 // Weekly and monthly pay at the April 2026 rates, by hours
@@ -386,6 +401,16 @@ export default function MinimumWageCalculatorPage() {
           Last verified: 29 November 2026; the rates, the
           accommodation offset and the tips rule were re-verified
           against GOV.UK on 4 December 2026.
+        </p>
+      </section>
+
+      <section className="space-y-3">
+        <h2 className={h2Class}>Is £13.50 an hour minimum wage?</h2>
+        <p className={bodyClass}>
+          £13.50 an hour is above the legal minimum, but not by as much as it sounds. From April 2026 the National Living Wage for workers aged 21 and over is £12.71, so £13.50 clears it by 79p an hour. At 37.5 hours a week, £13.50 is £506.25 a week, £2,193.75 a month and £26,325 a year before tax — against £476.63 a week and £24,784.50 a year at the £12.71 minimum itself. From April 2027 the minimum rises to £13.21, which cuts the gap to 29p an hour, so a job advertised at £13.50 today is barely above the floor within a year.
+        </p>
+        <p className={bodyClass}>
+          It is also just above the voluntary real Living Wage: £13.45 an hour across the UK and £14.80 in London for 2025–26 (Living Wage Foundation, announced 22 October 2025). The real Living Wage is not law — accredited employers choose to pay it — while the National Living Wage is the legal floor every employer must meet. So £13.50 beats the legal minimum everywhere, beats the real Living Wage outside London by 5p, and falls £1.30 short of it in London. Rates checked 11 December 2026; the <Link href="/take-home-pay-calculator" className={linkClass}>take-home pay calculator</Link> turns any of these hourly rates into monthly pay after tax and National Insurance.
         </p>
       </section>
 

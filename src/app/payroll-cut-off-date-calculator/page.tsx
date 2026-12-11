@@ -159,6 +159,26 @@ const FAQS: { question: string; answer: string }[] = [
     answer:
       "It is a date and a time. A cut-off of 'the 20th' leaves a real question open — does a timesheet sent at 11 p.m. on the 20th count? Well-run payrolls close that gap by naming the hour as well: midday, close of business, midnight. Behind the cut-off there is also a chain of earlier deadlines feeding it: staff submit, managers approve, payroll processes. The cut-off staff see is simply the first link in that chain; the approval and processing links sit between it and the BACS submission date. As for changing it: an employer can move a cut-off, but doing it casually, month to month, breaks the thing that makes a cut-off work. Staff plan around a deadline they can predict — the same date, the same time, every run. A cut-off that keeps moving trains people to ignore it, and the late submissions it was meant to prevent come back. If the pattern has to change, change it once, say so well in advance, and then hold the new pattern.",
   },
+  {
+    question: "Does the payroll cut-off date include that day?",
+    answer:
+      "Yes — the cut-off date is the last day submissions count, so anything submitted on that day is in the run. What catches people out is the time: a cut-off of the 20th with no hour named leaves an 11 p.m. timesheet in limbo, which is why well-run payrolls publish a time as well as a date, such as midday or close of business.",
+  },
+  {
+    question: "Can a payroll period go from Sunday to Saturday?",
+    answer:
+      "Yes. A weekly pay period can run on any seven-day pattern the employer chooses — Sunday to Saturday, Monday to Sunday, or any other — as long as it is consistent and the cut-off sits far enough before payday for checking and the three-working-day BACS cycle. The pattern matters for overtime weeks and holiday accrual, so it should be stated in the contract or payroll calendar.",
+  },
+  {
+    question: "What happens if I submit payroll a day late?",
+    answer:
+      "It depends which deadline slipped. A timesheet a day after the internal cut-off is simply paid in the next run as arrears. But the Full Payment Submission to HMRC is due on or before payday itself: sending it a day after payday is a late FPS, which can attract a penalty, even though the PAYE money is not due until the 22nd of the following month.",
+  },
+  {
+    question: "How does a semi-monthly payroll cut-off work?",
+    answer:
+      "Semi-monthly pay means two paydays a month, commonly the 15th and the last day. Each run gets its own cut-off a set number of working days before its payday, and hours worked after a cut-off are picked up in the next half-month run. It is common in the US and rare in the UK, where monthly and weekly dominate — if your employer uses it, check whether the second run is estimated and corrected, as that changes what a missed cut-off costs you.",
+  },
 ];
 
 const faqJsonLd = {
@@ -720,6 +740,19 @@ export default function PayrollCutOffDateCalculatorPage() {
           list. Check your own calendar against your payroll
           provider&apos;s deadlines before publishing it to staff.
         </p>
+      </section>
+
+      <section className="space-y-3">
+        <h2 className="text-xl font-semibold text-slate-900 dark:text-slate-50">
+          Payroll deadlines in the UK: the cut-off is not the HMRC deadline
+        </h2>
+        <p className="max-w-2xl text-base leading-relaxed text-slate-700 dark:text-slate-300">
+          The cut-off is your own internal deadline — HMRC does not set it. The deadlines HMRC does set sit after it, and confusing the two is how payrolls end up late even when staff submitted on time. The Full Payment Submission (FPS) must reach HMRC on or before each payday, not at the end of the month. An Employer Payment Summary (EPS), where one is needed to claim a reduction such as the Employment Allowance or statutory pay recovery, is due by the 19th of the following tax month. The PAYE and National Insurance money itself must reach HMRC by the 22nd of the following tax month if paid electronically, or by the 19th if paid by post. P60s go to employees by 31 May after the tax year ends.
+        </p>
+        <p className="max-w-2xl text-base leading-relaxed text-slate-700 dark:text-slate-300">
+          Worked example: you pay staff on the 28th of each month with a cut-off five working days earlier. The FPS is still due on or before the 28th — the cut-off does not move it — and the tax and National Insurance deducted on the 28th are paid to HMRC by the 22nd of the next month (electronic). So one pay run has three separate dates: your cut-off for inputs, payday for staff and the FPS, and the 22nd for the money to HMRC. Deadlines checked against GOV.UK payroll guidance, 11 December 2026. The <Link href="/payslip-calculator" className={linkClass}>payslip calculator</Link> shows what lands on the payslip that payday produces.
+        </p>
+
       </section>
 
       <section className="space-y-4">

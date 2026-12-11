@@ -72,6 +72,21 @@ const FAQS: { question: string; answer: string }[] = [
     answer:
       "Yes — a kilometre is about 62% of a mile. One mile is 1.60934 km, and one kilometre is 0.62137 miles. The table on this page runs to 100 miles (160.93 km); for speeds, the same factor applies — 70 mph is 112.65 km/h.",
   },
+  {
+    question: "How many miles is 10 km?",
+    answer:
+      "10 km is 6.21 miles (10 ÷ 1.60934 = 6.2137). The 5K parkrun distance is half of that, 3.11 miles, and 20 km is 12.43 miles — just short of a half marathon, which is 21.1 km or 13.11 miles.",
+  },
+  {
+    question: "How do I convert km to miles without a calculator?",
+    answer:
+      "Multiply by 5, then divide by 8 — that is × 0.625, within half a percent of the exact 0.62137. So 40 km ≈ 40 × 5 ÷ 8 = 25 miles, against the exact 24.85. Fibonacci numbers work too: 8 km ≈ 5 miles, 13 km ≈ 8 miles, 21 km ≈ 13 miles.",
+  },
+  {
+    question: "What is a nautical mile in km?",
+    answer:
+      "A nautical mile is exactly 1.852 km — longer than a statute (land) mile at 1.60934 km. So 10 nautical miles is 18.52 km, or about 11.51 statute miles. Speed at sea is measured in knots, one nautical mile per hour, so 20 knots is 37.04 km/h.",
+  },
 ];
 
 const faqJsonLd = {
@@ -321,6 +336,162 @@ export default function MilesToKmConverterPage() {
           </Link>{" "}
           works out your real mpg and cost per mile.
         </p>
+      </section>
+
+      <section className="space-y-3">
+        <h2 className="text-xl font-semibold text-slate-900 dark:text-slate-50">
+          How many miles is that in km? The distances people actually ask about
+        </h2>
+        <p className={bodyClass}>
+          Google will convert a single distance for you, but race entries, European signposts and training plans throw up the same figures again and again. These are the kilometre distances people ask about most, converted at 1 mile = 1.60934 km:
+        </p>
+        <div className={tableWrapClass}>
+          <table className="w-full text-left text-sm table-stack">
+            <thead>
+              <tr className="border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800">
+                <th className={thClass}>Kilometres</th>
+                <th className={thClass}>Miles</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+              <tr>
+                <td className={`${tdClass} font-medium text-slate-900 dark:text-slate-50`}>1 km</td>
+                <td className={tdClass}>0.62 miles</td>
+              </tr>
+              <tr>
+                <td className={`${tdClass} font-medium text-slate-900 dark:text-slate-50`}>2 km</td>
+                <td className={tdClass}>1.24 miles</td>
+              </tr>
+              <tr>
+                <td className={`${tdClass} font-medium text-slate-900 dark:text-slate-50`}>3 km</td>
+                <td className={tdClass}>1.86 miles</td>
+              </tr>
+              <tr>
+                <td className={`${tdClass} font-medium text-slate-900 dark:text-slate-50`}>5 km</td>
+                <td className={tdClass}>3.11 miles</td>
+              </tr>
+              <tr>
+                <td className={`${tdClass} font-medium text-slate-900 dark:text-slate-50`}>7 km</td>
+                <td className={tdClass}>4.35 miles</td>
+              </tr>
+              <tr>
+                <td className={`${tdClass} font-medium text-slate-900 dark:text-slate-50`}>10 km</td>
+                <td className={tdClass}>6.21 miles</td>
+              </tr>
+              <tr>
+                <td className={`${tdClass} font-medium text-slate-900 dark:text-slate-50`}>12 km</td>
+                <td className={tdClass}>7.46 miles</td>
+              </tr>
+              <tr>
+                <td className={`${tdClass} font-medium text-slate-900 dark:text-slate-50`}>13 km</td>
+                <td className={tdClass}>8.08 miles</td>
+              </tr>
+              <tr>
+                <td className={`${tdClass} font-medium text-slate-900 dark:text-slate-50`}>14 km</td>
+                <td className={tdClass}>8.70 miles</td>
+              </tr>
+              <tr>
+                <td className={`${tdClass} font-medium text-slate-900 dark:text-slate-50`}>15 km</td>
+                <td className={tdClass}>9.32 miles</td>
+              </tr>
+              <tr>
+                <td className={`${tdClass} font-medium text-slate-900 dark:text-slate-50`}>20 km</td>
+                <td className={tdClass}>12.43 miles</td>
+              </tr>
+              <tr>
+                <td className={`${tdClass} font-medium text-slate-900 dark:text-slate-50`}>25 km</td>
+                <td className={tdClass}>15.53 miles</td>
+              </tr>
+              <tr>
+                <td className={`${tdClass} font-medium text-slate-900 dark:text-slate-50`}>30 km</td>
+                <td className={tdClass}>18.64 miles</td>
+              </tr>
+              <tr>
+                <td className={`${tdClass} font-medium text-slate-900 dark:text-slate-50`}>40 km</td>
+                <td className={tdClass}>24.85 miles</td>
+              </tr>
+              <tr>
+                <td className={`${tdClass} font-medium text-slate-900 dark:text-slate-50`}>50 km</td>
+                <td className={tdClass}>31.07 miles</td>
+              </tr>
+              <tr>
+                <td className={`${tdClass} font-medium text-slate-900 dark:text-slate-50`}>60 km</td>
+                <td className={tdClass}>37.28 miles</td>
+              </tr>
+              <tr>
+                <td className={`${tdClass} font-medium text-slate-900 dark:text-slate-50`}>70 km</td>
+                <td className={tdClass}>43.50 miles</td>
+              </tr>
+              <tr>
+                <td className={`${tdClass} font-medium text-slate-900 dark:text-slate-50`}>80 km</td>
+                <td className={tdClass}>49.71 miles</td>
+              </tr>
+              <tr>
+                <td className={`${tdClass} font-medium text-slate-900 dark:text-slate-50`}>90 km</td>
+                <td className={tdClass}>55.92 miles</td>
+              </tr>
+              <tr>
+                <td className={`${tdClass} font-medium text-slate-900 dark:text-slate-50`}>100 km</td>
+                <td className={tdClass}>62.14 miles</td>
+              </tr>
+              <tr>
+                <td className={`${tdClass} font-medium text-slate-900 dark:text-slate-50`}>200 km</td>
+                <td className={tdClass}>124.27 miles</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p className={bodyClass}>
+          Runners meet the same conversion as pace. A pace per mile divided by 1.60934 gives the pace per kilometre — the figure Strava, Garmin and most race splits use — so a steady 8:00 per mile is 4:58 per km, and a 5:00-per-mile tempo run is 3:06 per km:
+        </p>
+        <div className={tableWrapClass}>
+          <table className="w-full text-left text-sm table-stack">
+            <thead>
+              <tr className="border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800">
+                <th className={thClass}>Pace per mile</th>
+                <th className={thClass}>Pace per kilometre</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+              <tr>
+                <td className={`${tdClass} font-medium text-slate-900 dark:text-slate-50`}>4:00 per mile</td>
+                <td className={tdClass}>2:29 per km</td>
+              </tr>
+              <tr>
+                <td className={`${tdClass} font-medium text-slate-900 dark:text-slate-50`}>4:30 per mile</td>
+                <td className={tdClass}>2:48 per km</td>
+              </tr>
+              <tr>
+                <td className={`${tdClass} font-medium text-slate-900 dark:text-slate-50`}>5:00 per mile</td>
+                <td className={tdClass}>3:06 per km</td>
+              </tr>
+              <tr>
+                <td className={`${tdClass} font-medium text-slate-900 dark:text-slate-50`}>5:30 per mile</td>
+                <td className={tdClass}>3:25 per km</td>
+              </tr>
+              <tr>
+                <td className={`${tdClass} font-medium text-slate-900 dark:text-slate-50`}>6:00 per mile</td>
+                <td className={tdClass}>3:43 per km</td>
+              </tr>
+              <tr>
+                <td className={`${tdClass} font-medium text-slate-900 dark:text-slate-50`}>6:30 per mile</td>
+                <td className={tdClass}>4:02 per km</td>
+              </tr>
+              <tr>
+                <td className={`${tdClass} font-medium text-slate-900 dark:text-slate-50`}>7:00 per mile</td>
+                <td className={tdClass}>4:21 per km</td>
+              </tr>
+              <tr>
+                <td className={`${tdClass} font-medium text-slate-900 dark:text-slate-50`}>8:00 per mile</td>
+                <td className={tdClass}>4:58 per km</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p className={bodyClass}>
+          Treadmills abroad often display km/h where a UK gym shows mph: 10 km/h is 6.21 mph, and a 12 km/h treadmill speed is 7.46 mph. The converter at the top of this page handles any figure in either direction, and the <Link href="/miles-per-gallon-calculator" className={linkClass}>miles per gallon calculator</Link> covers the fuel side of the same journey.
+        </p>
+
       </section>
 
       <section className="space-y-4">

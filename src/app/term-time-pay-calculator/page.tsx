@@ -122,6 +122,26 @@ const FAQS: { question: string; answer: string }[] = [
     answer:
       "There is no single national answer, because schools and councils grade Level 3 posts on different NJC spinal points. As an example only: on an example full-time salary of £28,000, working 39 weeks at 32.5 hours a week against a 37.5-hour full-time pattern, the term-time pay is £20,340.62 a year — £1,695.05 a month. Read the full-time salary and the spinal point off your own contract or job advert and run those figures through the calculator above.",
   },
+  {
+    question: "Can you still use 12.07% to calculate holiday pay?",
+    answer:
+      "Yes, for part-year and irregular-hours workers. For leave years beginning on or after 1 April 2024, holiday accrues at 12.07% of the hours worked in each pay period, capped at 5.6 weeks, and employers may instead pay rolled-up holiday pay of at least 12.07% on each payslip, shown as a separate item. The 12.07% comes from 5.6 weeks of leave over the 46.4 working weeks of a full year. It does not apply to ordinary full-time or part-time staff who work all year.",
+  },
+  {
+    question: "Are teachers paid term time only?",
+    answer:
+      "Usually not in the same way as support staff. Most teachers in England and Wales are paid an annual salary in twelve monthly instalments under the School Teachers' Pay and Conditions Document, and their directed time is set in days and hours across the school year rather than as a term-time-only weeks calculation. Teaching assistants, midday supervisors and other support staff are the roles most often on term-time-only contracts of 38 to 40 weeks.",
+  },
+  {
+    question: "Is it worth working term time only?",
+    answer:
+      "It depends what you compare it with. On a £24,000 full-time salary, a 39-week contract pays £20,117.09 a year — about 84% of the full-time figure — for roughly 75% of the year's weeks, because paid holiday weeks are added before the salary is spread over twelve months. The trade is the school holidays off and no leave to book in term time, against a lower annual total and no flexibility to take holiday when you choose.",
+  },
+  {
+    question: "What happens if a bank holiday falls on my non-working day?",
+    answer:
+      "For term-time staff it usually changes nothing, because leave is built into the paid-weeks calculation rather than booked day by day, and most bank holidays fall in school closures anyway. Where a contract gives a specific bank-holiday entitlement on top, a bank holiday on a non-working day normally earns a pro-rata day in lieu — the contract or local agreement (for example the NJC Green Book) is what governs, so check that wording first.",
+  },
 ];
 
 const faqJsonLd = {
@@ -531,6 +551,19 @@ export default function TermTimePayCalculatorPage() {
           the hours fraction: run your own contract through the
           calculator at the top of this page.
         </p>
+      </section>
+
+      <section className="space-y-3">
+        <h2 className="text-xl font-semibold text-slate-900 dark:text-slate-50">
+          How to calculate FTE for term-time staff — and what pro rata means
+        </h2>
+        <p className={bodyClass}>
+          Your FTE (full-time equivalent) is your contracted hours divided by the full-time hours for the same job. A teaching assistant contracted for 32.5 hours where full-time is 37.5 has an FTE of 32.5 ÷ 37.5 = 0.867. Term-time pay then applies two reductions in sequence: the hours fraction (the FTE) and the weeks fraction (paid weeks ÷ 52.143). On a £28,000 full-time salary, 39 working weeks and that 0.867 FTE, the result is £20,340.62 a year — the worked example further up this page. If a job advert quotes an FTE salary, it is quoting the full-time figure before either reduction, which is why the actual pay looks so much lower.
+        </p>
+        <p className={bodyClass}>
+          Pro rata means exactly this scaling: pay in proportion to the fraction of the full-time job you work. For term-time staff the fraction has two parts — weeks and hours — and a payslip that only shows one of them is where most queries start. The <Link href="/pro-rata-salary-calculator" className={linkClass}>pro-rata salary calculator</Link> handles the hours side for year-round part-time work; this page adds the term-weeks side on top.
+        </p>
+
       </section>
 
       <section className="space-y-4">

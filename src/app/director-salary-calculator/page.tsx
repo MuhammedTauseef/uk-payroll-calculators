@@ -222,6 +222,21 @@ const FAQS: { question: string; answer: string }[] = [
     answer:
       "Your Personal Allowance is withdrawn at £1 for every £2 of income over £100,000, and it is gone completely at £125,140. Dividends count in full towards the total, so a director can be pushed into the zone by the dividends alone: income between £100,000 and £125,140 carries an effective 60% Income Tax rate on the salary slice once the lost allowance is counted, and dividends in the zone drag taxed income up behind them. The levers that genuinely change the picture are a company pension contribution (which reduces the profit extracted and is deductible for the company) and leaving profit in the company for a later year — the calculator shows the warning whenever a split crosses the line.",
   },
+  {
+    question: "What salary should I pay myself as a director?",
+    answer:
+      "For most sole directors with no other income, £12,570 a year — the full Personal Allowance — with the rest as dividends. It pays no Income Tax and no employee National Insurance, banks a State Pension qualifying year, and on £50,000 of profit in 2026/27 keeps £38,861.95, a few hundred pounds more than the £6,708 or £5,000 alternatives. Other income, a second employee unlocking the Employment Allowance, or a mortgage application can each change the winner, which is why the calculator above searches every salary instead of asserting one.",
+  },
+  {
+    question: "How much is a director's salary in the UK?",
+    answer:
+      "There is no set director salary: a director of their own limited company chooses it, and most sole directors choose £12,570 for the tax reasons on this page, topping up with dividends. That is a tax-planning figure, not a market wage — an employed managing director hired by someone else's company is paid a commercial salary, often well into six figures, and none of the optimum-salary logic applies to them.",
+  },
+  {
+    question: "Does a director's salary count as a company loan or benefit?",
+    answer:
+      "No. Salary is pay through PAYE, taxed and reported like any employee's. Money taken from the company outside salary and dividends is a director's loan, which has its own rules: an overdrawn loan not repaid within nine months of the company year end triggers a 33.75% tax charge on the company (section 455), and a loan over £10,000 is a taxable benefit. Keeping salary, dividends and loans separate is what keeps each taxed at its own, lower rate.",
+  },
 ];
 
 const faqJsonLd = {
@@ -841,6 +856,19 @@ export default function DirectorSalaryCalculatorPage() {
           split depends on their full position, and an accountant
           should confirm it before the payroll is set.
         </p>
+      </section>
+
+      <section className="space-y-3">
+        <h2 className="text-xl font-semibold text-slate-900 dark:text-slate-50">
+          The optimum director salary for 2026/27, 2025/26 and 2024/25
+        </h2>
+        <p className="max-w-2xl text-base leading-relaxed text-slate-700 dark:text-slate-300">
+          The optimum salary barely moves between tax years, because the numbers it hangs on have been frozen: the Personal Allowance and the employee National Insurance Primary Threshold both sit at £12,570, and the employer Secondary Threshold at £5,000 with a 15% rate above it. That is why the answer for 2024/25, 2025/26 and 2026/27 is the same for most sole directors with no other income — a salary of £12,570, with the rest taken as dividends. The salary pays no Income Tax and no employee National Insurance, banks a State Pension qualifying year (the Lower Earnings Limit is £6,708 in 2026/27 and £6,500 in 2025/26), and the £1,135.50 of employer National Insurance it triggers is deductible against Corporation Tax, as is the salary itself.
+        </p>
+        <p className="max-w-2xl text-base leading-relaxed text-slate-700 dark:text-slate-300">
+          Worked example: on £50,000 of company profit in 2026/27, the £12,570 salary plus dividends keeps £38,861.95 — £358 more than a £6,708 salary and £463 more than a £5,000 one. The margin is hundreds of pounds, not thousands, and it flips when the Employment Allowance is available (a second employee paid £5,000 or more unlocks it), when other income uses the Personal Allowance first, or when a mortgage application needs a higher salary on paper. Figures checked against GOV.UK rates for 2025/26 and 2026/27, 11 December 2026. The <Link href="/dividend-tax-calculator" className={linkClass}>dividend tax calculator</Link> prices the dividend side on its own, and the <Link href="/corporation-tax-calculator" className={linkClass}>corporation tax calculator</Link> shows what the company pays before anything reaches you.
+        </p>
+
       </section>
 
       <section className="space-y-4 print:hidden">
