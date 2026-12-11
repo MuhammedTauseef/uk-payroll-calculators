@@ -4,7 +4,8 @@
 //   * title ≤ 60 characters (it doubles as the meta title)
 //   * description ≤ 160 characters (it doubles as the meta description)
 //   * slug: lowercase letters, numbers and hyphens only
-//   * publishing requires all 5 FAQ pairs completed
+//   * FAQs: any count up to MAX_FAQS pairs (owner rule 11 Dec 2026 —
+//     the count follows the real questions, it is not capped at 5)
 
 export type BlogFaqPair = { q: string; a: string };
 
@@ -91,10 +92,13 @@ export function validateBlogPostInput(
   };
 }
 
-/** The editor renders exactly 5 FAQ pairs; keep the completed ones. */
+/** Sensible ceiling only — the editor may hold 0..MAX_FAQS pairs. */
+export const MAX_FAQS = 15;
+
+/** The editor renders up to MAX_FAQS FAQ pairs; keep the completed ones. */
 export function readBlogFaqs(formData: FormData): BlogFaqPair[] {
   const faqs: BlogFaqPair[] = [];
-  for (let i = 1; i <= 5; i += 1) {
+  for (let i = 1; i <= MAX_FAQS; i += 1) {
     const q = String(formData.get(`faqQ${i}`) ?? "").trim();
     const a = String(formData.get(`faqA${i}`) ?? "").trim();
     if (q && a) faqs.push({ q, a });
@@ -102,5 +106,6 @@ export function readBlogFaqs(formData: FormData): BlogFaqPair[] {
   return faqs;
 }
 
+/** Kept for compatibility; publishing no longer requires a fixed FAQ count. */
 export const PUBLISH_FAQS_MESSAGE =
-  "A published post needs all 5 FAQs filled in. Complete the FAQ questions and answers, or save as a draft.";
+  "FAQs are optional — add as many question and answer pairs as the article needs.";

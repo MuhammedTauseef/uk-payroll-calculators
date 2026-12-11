@@ -5,11 +5,7 @@ import { redirect } from "next/navigation";
 import { requireAdminContext } from "@/lib/admin/guard";
 import type { AdminActionState } from "@/lib/admin/state";
 import { getServiceClient } from "@/lib/supabase/service";
-import {
-  PUBLISH_FAQS_MESSAGE,
-  readBlogFaqs,
-  validateBlogPostInput,
-} from "@/lib/blog/validation";
+import { readBlogFaqs, validateBlogPostInput } from "@/lib/blog/validation";
 
 const UUID_PATTERN =
   /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -56,10 +52,9 @@ export async function saveBlogPostAction(
   });
   if (!parsed.ok) return { status: "error", message: parsed.message };
 
+  // FAQ count follows the real questions (0..MAX_FAQS) — no fixed
+  // count is required to publish (owner rule 11 Dec 2026).
   const faqs = readBlogFaqs(formData);
-  if (parsed.value.status === "published" && faqs.length !== 5) {
-    return { status: "error", message: PUBLISH_FAQS_MESSAGE };
-  }
 
   let existingPublishedAt: string | null = null;
   if (postId) {

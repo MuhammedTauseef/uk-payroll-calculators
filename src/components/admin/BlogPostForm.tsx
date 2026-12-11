@@ -7,11 +7,13 @@ import { saveBlogPostAction } from "@/lib/admin/actions";
 import type { AdminBlogPostRow } from "@/lib/admin/data";
 import { adminActionIdle, type AdminActionState } from "@/lib/admin/state";
 import { createClient } from "@/lib/supabase/client";
+import { MAX_FAQS } from "@/lib/blog/validation";
 
 // The WordPress-style blog editor, mirroring the reference sites'
 // form: title/slug/description, a cover upload that runs on the
-// admin's own signed-in session, the light-markup body, 5 FAQ pairs
-// (all required to publish) and a Draft/Published status select.
+// admin's own signed-in session, the light-markup body, FAQ pairs
+// (any count up to MAX_FAQS — add/remove in the editor) and a
+// Draft/Published status select.
 
 const COVER_BUCKET = "blog-images";
 
@@ -73,8 +75,6 @@ function slugify(title: string): string {
     .replace(/^-+|-+$/g, "");
 }
 
-const FAQ_SLOTS = [1, 2, 3, 4, 5] as const;
-
 export function BlogPostForm({ post }: { post: AdminBlogPostRow | null }) {
   const [state, action, pending] = useActionState(
     saveBlogPostAction.bind(null, post?.id ?? null),
@@ -88,6 +88,25 @@ export function BlogPostForm({ post }: { post: AdminBlogPostRow | null }) {
   const [coverUrl, setCoverUrl] = useState(post?.cover_image_url ?? "");
   const [uploading, setUploading] = useState(false);
   const [uploadError, setUploadError] = useState<string | null>(null);
+  // Existing posts load however many FAQs they already have; a new
+  // post starts with 5 empty pairs as before. Add/remove freely —
+  // empty or half-filled pairs are dropped on save.
+  const [faqs, setFaqs] = useState<{ q: string; a: string }[]>(() =>
+    post?.faqs && post.faqs.length > 0
+      ? post.faqs.map((faq) => ({ q: faq.q, a: faq.a }))
+      : Array.from({ length: 5 }, () => ({ q: "", a: "" })),
+  );
+
+  const updateFaq = (index: number, field: "q" | "a", value: string) =>
+    setFaqs((current) =>
+      current.map((faq, i) => (i === index ? { ...faq, [field]: value } : faq)),
+    );
+  const addFaq = () =>
+    setFaqs((current) =>
+      current.length >= MAX_FAQS ? current : [...current, { q: "", a: "" }],
+    );
+  const removeFaq = (index: number) =>
+    setFaqs((current) => current.filter((_, i) => i !== index));
 
   const onTitleChange = (value: string) => {
     setTitle(value);
@@ -270,38 +289,64 @@ export function BlogPostForm({ post }: { post: AdminBlogPostRow | null }) {
 
       <fieldset className="space-y-5">
         <legend className="text-sm font-medium text-slate-900 dark:text-slate-50">
-          FAQs (all 5 are required to publish)
+          FAQs (as many as the article needs, up to {MAX_FAQS} — empty pairs are not saved)
         </legend>
-        {FAQ_SLOTS.map((slot) => (
-          <div key={slot} className="grid gap-3 sm:grid-cols-2">
-            <div>
-              <label className={labelClass} htmlFor={`faq-q-${slot}`}>
-                Question {slot}
-              </label>
-              <input
-                id={`faq-q-${slot}`}
-                name={`faqQ${slot}`}
-                type="text"
-                defaultValue={post?.faqs[slot - 1]?.q ?? ""}
+        {faqs.map((faq, index) => {
+          const slot = index + 1;
+          return (
+            <div key={slot} className="space-y-2">
+              <div className="grid gap-3 sm:grid-cols-2">
+                <div>
+                  <label className={labelClass} htmlFor={`faq-q-${slot}`}>
+                    Question {slot}
+                  </label>
+                  <input
+                    id={`faq-q-${slot}`}
+                    name={`faqQ${slot}`}
+                    type="text"
+                    value={faq.q}
+                    onChange={(event) => updateFaq(index, "q", event.target.value)}
+                    disabled={pending}
+                    className={inputClass}
+                  />
+                </div>
+                <div>
+                  <label className={labelClass} htmlFor={`faq-a-${slot}`}>
+                    Answer {slot}
+                  </label>
+                  <textarea
+                    id={`faq-a-${slot}`}
+                    name={`faqA${slot}`}
+                    rows={3}
+                    value={faq.a}
+                    onChange={(event) => updateFaq(index, "a", event.target.value)}
+                    disabled={pending}
+                    className={inputClass}
+                  />
+                </div>
+              </div>
+              <button
+                type="button"
+                className={outlineButtonClass}
+                onClick={() => removeFaq(index)}
                 disabled={pending}
-                className={inputClass}
-              />
+              >
+                Remove FAQ {slot}
+              </button>
             </div>
-            <div>
-              <label className={labelClass} htmlFor={`faq-a-${slot}`}>
-                Answer {slot}
-              </label>
-              <textarea
-                id={`faq-a-${slot}`}
-                name={`faqA${slot}`}
-                rows={3}
-                defaultValue={post?.faqs[slot - 1]?.a ?? ""}
-                disabled={pending}
-                className={inputClass}
-              />
-            </div>
-          </div>
-        ))}
+          );
+        })}
+        <button
+          type="button"
+          className={outlineButtonClass}
+          onClick={addFaq}
+          disabled={pending || faqs.length >= MAX_FAQS}
+        >
+          Add FAQ
+        </button>
+        {faqs.length >= MAX_FAQS && (
+          <span className={hintClass}>Maximum of {MAX_FAQS} FAQs reached.</span>
+        )}
       </fieldset>
 
       <div className="flex flex-wrap items-end gap-4">
