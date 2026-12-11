@@ -250,7 +250,12 @@ export default function SalarySacrificeCalculatorPage() {
           <Link href="/blog/pension-annuity-comparison-uk" className={linkClass}>
             pension annuity comparison
           </Link>{" "}
-          runs the current rates side by side.
+          runs the current rates side by side — or run your own pot
+          through the{" "}
+          <Link href="/annuity-calculator" className={linkClass}>
+            annuity calculator
+          </Link>{" "}
+          to see the income it could buy at your age.
         </p>
       </section>
 

@@ -422,6 +422,13 @@ export default function EmployerCostCalculatorPage() {
           in kind, employer insurance, equipment, software, training —
           varies by employer, which is what the other-costs field is for:
           add your own figure and it joins the total exactly as entered.
+          One timing point sits alongside the cost: a pay change only
+          lands in the month you intend if it reaches payroll before
+          the cut-off, which the{" "}
+          <Link href="/payroll-cut-off-date-calculator" className={linkClass}>
+            payroll cut-off date calculator
+          </Link>{" "}
+          works out for monthly, weekly and fortnightly cycles.
         </p>
       </section>
 

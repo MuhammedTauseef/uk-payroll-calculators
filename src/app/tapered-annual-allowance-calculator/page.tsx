@@ -604,7 +604,11 @@ export default function TaperedAnnualAllowanceCalculatorPage() {
           <Link href="/annuity-calculator" className={linkClass}>
             annuity calculator
           </Link>{" "}
-          show what the pot can pay you when you stop.
+          show what the pot can pay you when you stop — and{" "}
+          <Link href="/blog/pension-annuity-comparison-uk" className={linkClass}>
+            comparing current annuity rates
+          </Link>{" "}
+          shows which providers are paying most for that pot today.
         </p>
       </section>
 

@@ -484,6 +484,11 @@ export default function AdjustedNetIncomeCalculatorPage() {
             annuity calculator
           </Link>{" "}
           show what the pot those contributions build can pay you later.
+          For the guaranteed-income side of that choice, our{" "}
+          <Link href="/blog/pension-annuity-comparison-uk" className={linkClass}>
+            pension annuity comparison for 2026/27
+          </Link>{" "}
+          puts the current best-buy rates side by side.
         </p>
       </section>
 

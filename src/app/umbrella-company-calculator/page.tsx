@@ -250,7 +250,13 @@ export default function UmbrellaCompanyCalculatorPage() {
           take-home quotes is the margin and how holiday pay is
           handled. A quote that beats another by hundreds of pounds a
           month on the same rate has not found a cheaper margin — it
-          has left something out.
+          has left something out. To see what a day rate is worth
+          before those deductions — as a weekly, monthly and annual
+          salary equivalent — use the{" "}
+          <Link href="/day-rate-calculator" className={linkClass}>
+            day rate calculator
+          </Link>
+          .
         </p>
       </section>
 

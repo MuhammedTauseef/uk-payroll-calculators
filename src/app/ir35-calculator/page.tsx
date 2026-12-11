@@ -179,7 +179,13 @@ export default function Ir35CalculatorPage() {
           borderline. Then enter the day rate, days per week and
           weeks per year, and the calculator compares the take-home
           pay inside IR35 (taxed as deemed employment) with the
-          simplified limited-company route outside it.
+          simplified limited-company route outside it. If you want
+          the headline conversion first —{" "}
+          <Link href="/day-rate-calculator" className={linkClass}>
+            what a day rate is worth as a salary
+          </Link>{" "}
+          before any tax route is applied — that is a separate
+          one-minute calculation.
         </p>
       </section>
 

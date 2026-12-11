@@ -211,7 +211,12 @@ export default function HourlyRateConverterPage() {
           </Link>{" "}
           — because a salary only means something once
           you know the rate it works out to over the hours actually
-          worked.
+          worked. Paid by the day instead of the hour — the usual
+          contractor arrangement — the{" "}
+          <Link href="/day-rate-calculator" className={linkClass}>
+            day rate calculator
+          </Link>{" "}
+          does the same conversion from a daily rate.
         </p>
       </section>
 

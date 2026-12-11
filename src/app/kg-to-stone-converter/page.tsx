@@ -204,7 +204,13 @@ export default function KgToStoneConverterPage() {
             stone to kg converter
           </Link>{" "}
           turns stones and pounds back into kilograms, with the full
-          1–60 stone table.
+          1–60 stone table. The same imperial-versus-metric split
+          applies to distance: our{" "}
+          <Link href="/miles-to-km-converter" className={linkClass}>
+            miles to km converter
+          </Link>{" "}
+          covers road signs, running distances and speed limits in
+          both directions.
         </p>
         <p className="text-sm text-slate-500 dark:text-slate-400">
           Conversion factors are the exact international definitions:

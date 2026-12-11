@@ -371,7 +371,12 @@ export default function OvertimeCalculatorPage() {
             pro-rata salary calculator
           </Link>{" "}
           works out the part-time salary, monthly pay and FTE fraction
-          from the full-time figure.
+          from the full-time figure, and the{" "}
+          <Link href="/hourly-rate-converter" className={linkClass}>
+            hourly rate converter
+          </Link>{" "}
+          turns any salary into its hourly, weekly and monthly
+          equivalents side by side.
         </p>
       </section>
 

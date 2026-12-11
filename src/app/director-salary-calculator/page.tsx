@@ -623,7 +623,12 @@ export default function DirectorSalaryCalculatorPage() {
           <Link href="/salary-sacrifice-calculator" className={linkClass}>
             salary sacrifice calculator
           </Link>{" "}
-          covers giving up salary into a pension instead.
+          covers giving up salary into a pension instead. And when
+          that pension eventually turns into income, our{" "}
+          <Link href="/blog/pension-annuity-comparison-uk" className={linkClass}>
+            guide to what an annuity pays for each £100,000 of pot
+          </Link>{" "}
+          shows the rates providers are quoting now.
         </p>
       </section>
 
