@@ -265,6 +265,55 @@ export default function UkInflationCalculatorPage() {
 
       <section className="space-y-3">
         <h2 className="text-xl font-semibold text-slate-900 dark:text-slate-50">
+          Are your savings actually beating inflation?
+        </h2>
+        <p className={bodyClass}>
+          A savings balance can grow every year and still buy less.
+          The test is the real return: divide one plus the interest
+          rate you actually keep, after any tax on the interest, by
+          one plus inflation, then subtract one. At the latest CPI
+          rate of 3.6% in the 12 months to October 2026, an account
+          paying 4% tax-free has a real return of about 0.39% a
+          year — £10,000 becomes £10,400, but that buys only about
+          £10,039 worth of goods in today&apos;s money. An account
+          paying 2% turns £10,000 into £10,200, which buys about
+          £9,846 in today&apos;s money: the statement shows a gain
+          while spending power falls by about 1.5%. That is why the
+          headline savings rate alone tells you little — compare
+          the after-tax rate with CPI over the same period, and use
+          the calculator above with your starting balance and year
+          to see what standing still required.
+        </p>
+      </section>
+
+      <section className="space-y-3">
+        <h2 className="text-xl font-semibold text-slate-900 dark:text-slate-50">
+          Rent, the State Pension and student loans do not all follow CPI
+        </h2>
+        <p className={bodyClass}>
+          Three of the biggest household figures move on their own
+          rules. Private rents rose 3.8% in the 12 months to
+          October 2026, to an average of £1,411 a month across the
+          UK (ONS Price Index of Private Rents, published 18
+          November 2026) — slightly faster than CPI at 3.6%, and
+          rent is a far bigger share of a renter&apos;s budget than
+          of the average basket. The State Pension rises each April
+          under the triple lock — the highest of September CPI,
+          average earnings growth, or 2.5% — so for April 2027 the
+          3.9% earnings figure beats September 2026 CPI of 3.5%,
+          while most other benefits rise by that 3.5% CPI figure
+          (government uprating statement, 28 October 2026).
+          Student loan interest is different again: it is linked
+          to RPI, not CPI, using the March figure — 4.1% for the
+          year from 1 September 2026, with Plan 2 and postgraduate
+          rates capped at 6% instead of RPI plus 3%. When a bill, a
+          pension or a loan balance moves by a different percentage
+          from headline inflation, this is usually why.
+        </p>
+      </section>
+
+      <section className="space-y-3">
+        <h2 className="text-xl font-semibold text-slate-900 dark:text-slate-50">
           The ONS CPI data behind this calculator, printed in full
         </h2>
         <p className={bodyClass}>
@@ -340,6 +389,12 @@ export default function UkInflationCalculatorPage() {
           through <Link href="/salary-sacrifice-calculator" className={linkClass}>salary sacrifice</Link>,
           and care-funding income from the{" "}
           <Link href="/immediate-needs-annuity-calculator" className={linkClass}>immediate needs annuity calculator</Link>.
+          Household bills that rise faster than CPI are the other half
+          of the squeeze: average Band D council tax in England rose
+          4.9% for 2026/27, and the{" "}
+          <Link href="/council-tax-calculator" className={linkClass}>council tax calculator</Link>{" "}
+          shows your own bill by band as a share of monthly take-home
+          pay.
         </p>
       </section>
 

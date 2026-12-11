@@ -355,7 +355,78 @@ export default function MilesPerGallonCalculatorPage() {
             take-home pay
           </Link>{" "}
           adjustment when the rate paid differs from the HMRC
-          approved rate.
+          approved rate. Fuel is only one line of the true monthly cost
+          of a car: if the car itself is on finance, add the payment
+          from the{" "}
+          <Link
+            href="/personal-contract-purchase-calculator"
+            className={linkClass}
+          >
+            personal contract purchase calculator
+          </Link>{" "}
+          — monthly payment, balloon and excess-mileage charges
+          included — before deciding what the car really costs you
+          each month.
+        </p>
+      </section>
+
+      <section className="space-y-3">
+        <h2 className="text-xl font-semibold text-slate-900 dark:text-slate-50">
+          What if you only know what you spent, or what a journey
+          will cost?
+        </h2>
+        <p className={bodyClass}>
+          A receipt total is enough, as long as you also know the
+          price per litre: litres = pounds spent ÷ price per litre.
+          Spending £56.00 at £1.40 a litre bought exactly 40 litres,
+          so 350 miles on that fill is the same{" "}
+          {EXAMPLE.mpgUk.toFixed(1)} mpg as the example at the top of
+          this page. The sum runs the other way for a journey you
+          have not driven yet: litres needed = miles ÷ mpg ×
+          4.54609, and the cost is those litres times the price per
+          litre. A 240-mile round trip in a car doing 40 mpg needs
+          240 ÷ 40 = 6 UK gallons, which is 27.3 litres — £38.19 at
+          £1.40 a litre, or the 15.9p a mile from the table above
+          multiplied by 240. Use your measured mpg, not the brochure
+          figure, and double the distance for a return trip before
+          you start, not after.
+        </p>
+      </section>
+
+      <section className="space-y-3">
+        <h2 className="text-xl font-semibold text-slate-900 dark:text-slate-50">
+          Hybrid, plug-in hybrid and electric cars — what mpg means
+          there
+        </h2>
+        <p className={bodyClass}>
+          A self-charging hybrid is still a petrol car for this
+          calculation: it never plugs in, so brim-to-brim litres and
+          miles give its mpg exactly as above, and 50–65 mpg in
+          mixed driving is a realistic range, with town driving
+          often its strongest ground because braking energy is
+          recovered instead of wasted. A plug-in hybrid is
+          different. Its official figure is a weighted blend that
+          assumes a large share of driving on a charged battery,
+          which is how three-figure mpg claims arise; drive it
+          rarely charged, or mostly on long motorway runs after the
+          battery is empty, and it behaves like a heavy petrol
+          hybrid, far below the claim. Measuring one brim-to-brim
+          counts only the petrol — the electricity from the wall is
+          a separate cost that has to be added before comparing it
+          with a petrol car.
+        </p>
+        <p className={bodyClass}>
+          A fully electric car has no mpg at all; its equivalent
+          figure is miles per kWh, typically around 3–4.5 in UK
+          driving. Compare it on cost per mile, the one unit both
+          sides share: at an illustrative 25p per kWh, a car doing
+          3.5 miles per kWh costs about 7.1p a mile, against 15.9p
+          for a 40 mpg petrol car at £1.40 a litre. At an
+          illustrative 75p per kWh on a public rapid charger the
+          same electric car costs about 21.4p a mile — more than
+          the petrol car. Where you charge matters as much as the
+          car, so any single &quot;equivalent mpg&quot; for an
+          electric car hides the number that decides it.
         </p>
       </section>
 

@@ -305,7 +305,14 @@ export default function SalarySacrificeCarCalculatorPage() {
           compare total payable over the term, never APR alone. And if
           you already own an old car outright, compare against its real
           running cost, not against a new-car payment: keeping it is
-          frequently the cheapest option of all.
+          frequently the cheapest option of all. If PCP is the route
+          you are pricing, the{" "}
+          <Link href="/personal-contract-purchase-calculator" className={linkClass}>
+            personal contract purchase calculator
+          </Link>{" "}
+          models the deposit, monthly payments and balloon together —
+          total to own, total if you hand the car back, excess-mileage
+          charges and the hire-purchase comparison on the same figures.
         </p>
       </section>
 
@@ -331,6 +338,83 @@ export default function SalarySacrificeCarCalculatorPage() {
           is not — charging, excess mileage, damage — decides whether
           two quotes are comparable at all, so get the bundle in
           writing.
+        </p>
+      </section>
+
+      <section className="space-y-3">
+        <h2 className="text-xl font-semibold text-slate-900 dark:text-slate-50">
+          Who can get a salary sacrifice car — and who else can drive it?
+        </h2>
+        <p className={bodyClass}>
+          Only employees whose employer runs a scheme. You cannot set
+          one up yourself, and the self-employed have no employer to
+          sacrifice salary to, so the first question is whether your
+          employer offers it at all — if not, asking HR is the only
+          route in. Employers set their own eligibility on top of the
+          tax rules: a permanent contract, probation completed or a
+          minimum length of service are common conditions, the choice
+          of cars may be restricted, and terms usually run 24 to 48
+          months with an agreed annual mileage. Choose that mileage
+          honestly, because changing it mid-lease can cost money and
+          exceeding it is charged per mile at the end. You must also
+          meet the insurer&apos;s eligibility — age limits, licence
+          points and past claims can all rule a driver out or raise
+          the excess — and cash pay after the sacrifice and any other
+          salary sacrifice deductions must stay above the minimum
+          wage floor described above.
+        </p>
+        <p className={bodyClass}>
+          A spouse or partner can normally be added as a named driver,
+          often at no extra cost on a fleet policy, but nobody who is
+          not named may drive the car, and additional drivers are
+          usually covered for social and commuting use rather than
+          their own business travel. Adding a driver does not change
+          the tax: benefit-in-kind tax is charged once, on you as the
+          employee. Two insurance details catch people out. The
+          policy excess after a claim, plus fines and excess-mileage
+          charges, are not in the monthly sacrifice and are usually
+          recovered from net pay. And because the cover is a fleet
+          policy rather than a personal one, you may not build up a
+          personal no-claims bonus during the lease, and an existing
+          bonus can lapse if you go two years without your own policy
+          — ask the provider for a claim-history letter when you
+          leave, which many insurers accept as proof of claim-free
+          driving.
+        </p>
+      </section>
+
+      <section className="space-y-3">
+        <h2 className="text-xl font-semibold text-slate-900 dark:text-slate-50">
+          What happens at the end of a salary sacrifice car lease?
+        </h2>
+        <p className={bodyClass}>
+          In most schemes you hand the car back. It is collected and
+          inspected against the industry fair wear and tear standard:
+          light marks from normal use are accepted, but damage beyond
+          that — kerbed wheels, dents, deep scratches, stained
+          upholstery — is charged, as are excess miles over your
+          contract total, missing keys, charging cables or service
+          records, and servicing that was not done to schedule. There
+          is normally no refund if you drive fewer miles than agreed,
+          so an over-generous mileage allowance is money given away.
+          Charges are typically invoiced to your employer and
+          recovered from you, often through payroll, so check how
+          yours handles them before collection day rather than after.
+        </p>
+        <p className={bodyClass}>
+          Your options are usually to return the car and order a
+          replacement under a new agreement, return it and leave the
+          scheme, or sometimes extend for a few months by agreement.
+          Buying the car at the end is not a standard right — some
+          providers will quote a purchase price on request and others
+          will not sell it at all, so never sign assuming you can
+          keep it. When the agreement ends your gross salary returns
+          to its full contractual level, although take-home pay rises
+          by less than the sacrifice because the restored pay is
+          taxed, and benefit-in-kind tax stops from the day the car
+          is no longer available to you. Check your tax code is
+          updated, because a code still carrying the car benefit
+          will over-tax you until it is corrected.
         </p>
       </section>
 

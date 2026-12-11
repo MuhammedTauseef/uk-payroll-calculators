@@ -165,6 +165,12 @@ export const AppConfig = {
       flag: "🇬🇧",
     },
     {
+      href: "/personal-contract-purchase-calculator",
+      label: "Personal Contract Purchase Calculator",
+      icon: "🚗",
+      flag: "🇬🇧",
+    },
+    {
       href: "/student-loan-repayment-calculator",
       label: "Student Loan Repayments",
       icon: "🎓",
@@ -185,6 +191,12 @@ export const AppConfig = {
     {
       href: "/stamp-duty-calculator",
       label: "Stamp Duty Calculator",
+      icon: "🏠",
+      flag: "🇬🇧",
+    },
+    {
+      href: "/council-tax-calculator",
+      label: "Council Tax Calculator",
       icon: "🏠",
       flag: "🇬🇧",
     },

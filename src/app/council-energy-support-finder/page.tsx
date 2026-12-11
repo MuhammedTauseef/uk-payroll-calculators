@@ -450,6 +450,17 @@ export default function CouncilEnergySupportFinderPage() {
           way this finder uses your postcode and your council&apos;s
           published scheme.
         </p>
+        <p className={bodyClass}>
+          The other big council bill in the household budget is council
+          tax itself. The{" "}
+          <Link href="/council-tax-calculator" className={linkClass}>
+            council tax calculator
+          </Link>{" "}
+          works out your 2026/27 bill by band and nation, including the
+          25% single-person discount, disabled band reduction and
+          Council Tax Reduction — worth checking before assuming the
+          full bill is what you have to pay.
+        </p>
         <p className="text-sm text-slate-500 dark:text-slate-400">
           Sources: GOV.UK,{" "}
           <a

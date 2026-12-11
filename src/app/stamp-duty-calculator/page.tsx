@@ -374,6 +374,18 @@ export default function StampDutyCalculatorPage() {
           </Link>{" "}
           shows the monthly figure after tax and National Insurance.
         </p>
+        <p className="max-w-2xl text-base leading-relaxed text-slate-700 dark:text-slate-300">
+          Stamp duty is the one-off cost of buying; council tax is the
+          bill that follows you into the new home every year, set by
+          the property&apos;s band and your council&apos;s Band D charge.
+          Before you commit, run the new address through the{" "}
+          <Link href="/council-tax-calculator" className={linkClass}>
+            council tax calculator
+          </Link>{" "}
+          to see the annual and monthly cost by band, with the
+          single-person discount and second-home premium where they
+          apply.
+        </p>
       </section>
 
       <section className="space-y-4">

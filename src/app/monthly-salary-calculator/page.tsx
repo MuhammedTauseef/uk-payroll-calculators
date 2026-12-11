@@ -341,6 +341,20 @@ export default function MonthlySalaryCalculatorPage() {
           builds that annual figure from the working weeks plus
           the holiday uplift.
         </p>
+        <p className={bodyClass}>
+          Knowing the monthly figure is what makes big monthly
+          commitments judgeable. A car on PCP, for example, is often
+          sold on the monthly payment alone, with a balloon payment
+          waiting at the end: the{" "}
+          <Link
+            href="/personal-contract-purchase-calculator"
+            className={linkClass}
+          >
+            personal contract purchase calculator
+          </Link>{" "}
+          shows that payment as a share of take-home pay, plus the
+          total cost of owning the car versus handing it back.
+        </p>
       </section>
 
       <section className="space-y-4">
