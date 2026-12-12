@@ -91,6 +91,36 @@ const FAQS: { question: string; answer: string }[] = [
       "Yes. Funded hours cover core sessions where you are entitled, and Tax-Free Childcare can pay for extra hours, meals and wraparound care. Run the calculator on the bill left after funded hours are deducted, not the nursery's headline fee, or you will overstate your top-up.",
   },
   {
+    question: "How does the tax-free childcare calculator work?",
+    answer:
+      "Enter each child's bill and how often you pay it, plus both parents' expected incomes, and the calculator applies the 20% top-up child by child, caps it at £500 per child per 3 months (£1,000 for a disabled child), and flags the minimum-earnings and £100,000 eligibility rules. It shows what you pay in, what the government adds, and how each quarterly cap is used across the year.",
+  },
+  {
+    question: "How much is £1,000 of tax-free childcare?",
+    answer:
+      "On a £1,000 bill you pay in £800 and the government adds £200, provided you have at least £200 of quarterly cap left. If £1,000 is your monthly bill, the £500 cap per 3 months bites instead: the top-up is £500 a quarter, so you pay in £2,500 a quarter (£833.33 a month on average), not £800 a month.",
+  },
+  {
+    question: "What is the maximum tax-free childcare per month?",
+    answer:
+      "There is no monthly cap — the maximum is £500 per child every 3 months, which averages £166.67 a month (£1,000 every 3 months, averaging £333.33 a month, for a disabled child). You can receive the full £500 in a single month if you pay in £2,000 that month and none of the quarter's cap has been used.",
+  },
+  {
+    question: "How much do I pay into tax-free childcare if the bill is £800?",
+    answer:
+      "You pay in £640 and the government adds £160, making up the £800 bill. That holds whether the £800 is a one-off bill or a monthly bill, because £800 a month (£2,400 a quarter) stays under the £2,500 quarterly bill that reaches the cap.",
+  },
+  {
+    question: "How much tax-free childcare can I get per child?",
+    answer:
+      "Up to £2,000 a year per child — £500 every 3 months — or up to £4,000 a year (£1,000 every 3 months) for a disabled child. Each child has their own account and their own cap, so two children can each receive the full amount, but unused cap for one child cannot be transferred to another.",
+  },
+  {
+    question: "How much do I need to pay into tax-free childcare to get £500?",
+    answer:
+      "Pay in £2,000 within one 3-month entitlement period and the government adds the full £500, giving £2,500 to pay your provider. That assumes none of the quarter's cap has been used yet; for a disabled child's full £1,000 quarterly top-up, the pay-in is £4,000.",
+  },
+  {
     question: "Is this an official government calculator?",
     answer:
       "No. This is an independent calculator using GOV.UK rules checked on 12 December 2026. You apply for, reconfirm and manage Tax-Free Childcare only through GOV.UK, and HMRC decides eligibility on your actual declaration.",
@@ -211,6 +241,29 @@ export default function ChildcareCalculatorPage() {
           above show the deposit for your own figures — the quarterly
           deposit line is the amount to pay in each 3-month block to
           cover the bill and collect every pound of top-up it earns.
+        </p>
+        <div className={tableWrapClass}>
+          <table className="w-full text-left text-sm table-stack">
+            <thead>
+              <tr className="border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800">
+                <th className={thClass}>Childcare bill</th>
+                <th className={thClass}>You pay in (80%)</th>
+                <th className={thClass}>Government adds (20%)</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+              <tr><td className={tdClass}>£100</td><td className={tdClass}>£80</td><td className={tdClass}>£20</td></tr>
+              <tr><td className={tdClass}>£500</td><td className={tdClass}>£400</td><td className={tdClass}>£100</td></tr>
+              <tr><td className={tdClass}>£800</td><td className={tdClass}>£640</td><td className={tdClass}>£160</td></tr>
+              <tr><td className={tdClass}>£1,000</td><td className={tdClass}>£800</td><td className={tdClass}>£200</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p className="max-w-2xl text-base leading-relaxed text-slate-700 dark:text-slate-300">
+          The table assumes enough of the quarter&apos;s £500 cap
+          remains. A £1,000 bill every month goes over that cap, so
+          the top-up stops at £500 a quarter and you pay in £2,500 a
+          quarter instead of £800 a month.
         </p>
       </section>
 

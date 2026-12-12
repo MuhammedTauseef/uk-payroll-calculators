@@ -63,6 +63,26 @@ const FAQS: { question: string; answer: string }[] = [
   {
     "question": "How much of a pay rise do I keep at £30,000?",
     "answer": "72p of every extra £1 in England, Wales and Northern Ireland (20% tax + 8% National Insurance), so a £1,000 rise adds £720 a year or £60 a month. In Scotland you keep 71p, because the next pound falls in the 21% intermediate band."
+  },
+  {
+    "question": "Is £30,000 a good salary in the UK?",
+    "answer": "It depends mainly on where you live and what housing costs you: £30,000 is £2,093.30 a month take-home before pension and student loan deductions (£2,014.10 with the minimum workplace pension), so judge it against your rent or mortgage, hours and commute rather than the headline alone. A £30,000 offer with a pension above the minimum, or salary sacrifice, is worth materially more than the same salary at the bare minimum."
+  },
+  {
+    "question": "Is £30,000 middle class in the UK?",
+    "answer": "There is no official UK income threshold for \"middle class\", so a £30,000 salary cannot be classified from the salary alone. What can be measured is the take-home pay — £25,119.60 a year (£2,093.30 a month) before pension and student loan deductions in England, Wales and Northern Ireland — and household income, housing costs and savings matter more to how comfortable that feels than any label."
+  },
+  {
+    "question": "How much house can I buy on a £30,000 salary?",
+    "answer": "As a rough guide, lenders commonly lend around 4 to 4.5 times income, so on £30,000 that suggests roughly £120,000 to £135,000 of mortgage borrowing, plus whatever deposit you have — a typical lender range, not a guarantee. The actual amount depends on your deposit, credit history, debts and committed spending, and the monthly repayment has to fit within take-home pay of £2,093.30 a month before pension and student loan deductions."
+  },
+  {
+    "question": "What is the minimum salary to live comfortably in the UK?",
+    "answer": "There is no single official figure, because comfort depends mostly on rent or mortgage costs, area, household size and debts — the same salary stretches very differently in different places. Use take-home pay as the test: £30,000 gives £2,093.30 a month before pension and student loan deductions (£2,014.10 with the minimum pension), so if housing, essentials and some saving fit inside that with a buffer, it is workable; if rent alone takes most of it, a higher salary is needed."
+  },
+  {
+    "question": "Is £500 a week good pay in the UK?",
+    "answer": "£500 a week is £26,000 a year gross (£500 × 52), so it is below a £30,000 salary, which is £576.92 a week gross. On standard 2026/27 rates in England, Wales and Northern Ireland, £26,000 leaves about £22,239.60 a year after tax and National Insurance — £427.68 a week or £1,853.30 a month before pension and student loan deductions — compared with £483.07 a week net on £30,000."
   }
 ];
 
@@ -428,6 +448,12 @@ export default function Page() {
             </tbody></table></div>
         <p className={bodyClass}>Negotiating from £30,000 to £32,000 is therefore worth £120.00 a month before pension effects; if pension contributions are a percentage of pay, part of the rise also goes into the pension, which is not lost money but is not spendable either. A bonus behaves the same way in the month it is paid, with one payroll quirk: a large one-off payment can temporarily push monthly pay into a higher National Insurance or student loan slice, and while Income Tax corrects cumulatively, National Insurance and student loan deductions are per-period and are not automatically refunded if annual pay stays basic-rate. The <Link href="/bonus-tax-calculator" className={linkClass}>bonus tax calculator</Link>, <Link href="/pay-rise-calculator" className={linkClass}>pay rise calculator</Link> and <Link href="/salary-comparison-calculator" className={linkClass}>salary comparison calculator</Link> put exact figures on those cases. For the £40,000 comparison specifically, see <Link href="/40k-after-tax-uk" className={linkClass}>£40k after tax UK</Link>.</p>
         <p className={bodyClass}>Is £30,000 a good salary? Tax maths cannot answer that alone — it depends on hours, location, housing costs and pension generosity — but the take-home figure frames it: £2,093.30 a month before pension and loan deductions, £2,014.10 with a minimum pension. An employer offering £30,000 with a pension well above the minimum, or salary sacrifice, is offering a materially better package than £30,000 with the bare minimum, even though the headline salary and the tax bill are identical. Compare offers on take-home pay plus employer pension contributions, not on gross salary alone.</p>
+      </section>
+
+      <section className="space-y-3">
+        <h2 className="text-xl font-semibold text-slate-900 dark:text-slate-50">Is £30,000 enough to live on, and how much mortgage might it support?</h2>
+        <p className={bodyClass}>Whether £30,000 counts as a good salary, a comfortable salary or a middle-class salary has no official answer — there is no UK income threshold for any of those labels, and housing costs decide most of it. The measurable figure is take-home pay: <strong>£2,093.30 a month</strong> before pension and student loan deductions, or £2,014.10 with the minimum workplace pension. If rent or mortgage, bills, food, transport and some saving fit inside that with a buffer left over, £30,000 is workable where you live; if housing alone takes most of it, the same salary will feel tight regardless of the label attached to it.</p>
+        <p className={bodyClass}>For buying, lenders commonly lend around 4 to 4.5 times income as a typical range, so a £30,000 salary suggests roughly <strong>£120,000 to £135,000 of mortgage borrowing</strong>, plus whatever deposit you have saved. That multiple is only a starting guide, not a guarantee: lenders also test affordability against your debts, committed spending and credit history, and the repayment itself has to fit the monthly take-home figures above. A larger deposit, a second household income or lower committed spending can all move the amount a lender will offer.</p>
       </section>
 
       <section className="space-y-3">

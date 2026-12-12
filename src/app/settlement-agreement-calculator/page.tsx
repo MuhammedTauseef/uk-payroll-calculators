@@ -137,6 +137,42 @@ const FAQS: { question: string; answer: string }[] = [
       "Yes, and often you should. Agreed reference wording, announcement text, confidentiality scope, post-termination restrictions, garden leave, benefits and leaving date are all terms of the bargain. A restriction that blocks your next job can outweigh a higher payment.",
   },
   {
+    question: "What is the formula for calculating a settlement agreement?",
+    answer:
+      "There is no fixed legal formula. In practice the offer is built as your statutory floor — redundancy if applicable, notice pay, accrued holiday and arrears — plus a negotiated ex-gratia amount for waiving claims, then split for tax: the first £30,000 of qualifying termination payments is normally tax-free, while notice pay/PENP and holiday pay are taxed as earnings.",
+  },
+  {
+    question:
+      "How much compensation is there for unfair dismissal in a settlement agreement?",
+    answer:
+      "It is negotiated, not fixed, but tribunal awards are the usual benchmark: a basic award calculated broadly like statutory redundancy, plus a compensatory award for financial loss capped at the lower of 52 weeks' pay or the statutory cap. A settlement may sit below or above that benchmark depending on evidence, loss, and each side's wish to avoid a tribunal — take independent advice on your own facts.",
+  },
+  {
+    question: "How does discrimination affect a settlement agreement amount?",
+    answer:
+      "It can increase it materially. Unlike ordinary unfair dismissal, tribunal compensation for discrimination is uncapped and can include injury to feelings as well as financial loss, so evidenced discrimination usually carries more negotiating weight — though value depends heavily on the facts and evidence, which is why independent advice matters before you agree a figure.",
+  },
+  {
+    question: "Is a settlement agreement better than redundancy?",
+    answer:
+      "They are not usually alternatives. In a genuine redundancy, a settlement should normally include at least your statutory redundancy pay, notice pay and accrued holiday, with any ex-gratia amount on top as the price of waiving claims and agreeing exit terms; an offer below that floor is not better than redundancy at all.",
+  },
+  {
+    question: "Should I accept the first settlement offer?",
+    answer:
+      "Not automatically. The first offer is often an opening position, and you are not obliged to accept it; Acas guidance generally allows at least 10 calendar days to consider formal written terms and take independent advice. Counter from your statutory floor, your loss and the claims you would waive — but remember tribunal time limits keep running while you negotiate.",
+  },
+  {
+    question: "Is a settlement agreement full and final?",
+    answer:
+      "For the claims it validly covers, yes: once signed after independent advice, you generally cannot bring those specified claims against your employer again. It does not automatically settle every possible claim — what is covered depends on the drafting, and matters such as enforcing the agreement itself or accrued pension rights are commonly carved out, so your adviser should check the list of claims before you sign.",
+  },
+  {
+    question: "What does a settlement agreement calculator do?",
+    answer:
+      "It splits one headline offer into redundancy, notice pay/PENP, holiday pay and ex-gratia compensation, compares the offer with your statutory floor, applies the £30,000 tax-free threshold to the qualifying part, and estimates tax, National Insurance and net pay. It cannot value your legal claims — that needs independent advice on your documents.",
+  },
+  {
     question: "Is this calculator legal or tax advice?",
     answer:
       "No. It is an estimate from the figures you enter and the GOV.UK, HMRC and Acas rules checked on 12 December 2026. A settlement agreement only binds you after independent advice on your actual documents — take that advice before signing.",
@@ -738,6 +774,35 @@ export default function SettlementAgreementCalculatorPage() {
           without the independent-advice condition. None of that is
           a recommendation to refuse or accept; it is the checklist
           that stops a deadline making the decision for you.
+        </p>
+      </section>
+
+      <section className="space-y-3">
+        <h2 className="text-xl font-semibold text-slate-900 dark:text-slate-50">
+          Full and final — and the first offer
+        </h2>
+        <p className={bodyClass}>
+          &ldquo;Full and final settlement&rdquo; means that, once
+          you sign after independent advice, the specified claims
+          listed in the agreement are settled and generally cannot
+          be brought against your employer afterwards. It is not a
+          blanket bar on everything forever: the agreement must
+          relate to particular complaints, and drafting commonly
+          preserves matters such as enforcing the agreement itself
+          and accrued pension rights. That is why the list of
+          claims, not just the headline figure, needs your
+          adviser&apos;s eyes before you sign.
+        </p>
+        <p className={bodyClass}>
+          The same caution applies to the first offer. It is often
+          an opening position rather than a final one, and there is
+          no obligation to accept it — but an increase is never
+          guaranteed either. The strongest counter is arithmetic
+          plus evidence: your statutory floor, the loss you can
+          show, and the claims you would waive, set against the
+          certainty your employer is buying. Use the consideration
+          time Acas guidance allows, and keep tribunal time limits
+          in view while you negotiate.
         </p>
       </section>
 

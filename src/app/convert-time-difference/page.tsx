@@ -74,6 +74,36 @@ const FAQS: { question: string; answer: string }[] = [
     answer:
       "The shared 9-to-5 window is 2:00 pm–5:00 pm London time, which is 9:00 am–12:00 noon in New York. The middle, 3:00 pm London / 10:00 am New York, suits most people. During the four-hour-gap weeks the same London times land an hour later in New York, so recheck recurring calls in March and October.",
   },
+  {
+    question: "How do I convert a time from one time zone to another?",
+    answer:
+      "Go via UTC: subtract the first place's UTC offset for that date, then add the second place's offset. For example, 2:00 pm in London in winter is GMT (UTC+0), so it is 14:00 UTC, and New York at UTC−5 is 9:00 am. Always use the date as well as the time, because daylight saving changes the offsets.",
+  },
+  {
+    question: "How do I calculate the difference between two times?",
+    answer:
+      "Subtract the start time from the finish time, borrowing 60 minutes when the finish minutes are smaller than the start minutes — 09:20 to 17:05 is 7 hours 45 minutes. If the finish is on the next day, add 24 hours before subtracting. Divide the total minutes by 60 if you need the answer in decimal hours.",
+  },
+  {
+    question: "Is UTC the same as GMT, and is it the same as UK time?",
+    answer:
+      "UTC and GMT share the same offset, UTC+0, so their clocks agree while the UK is on GMT in winter. They are not the same thing, though: UTC is the global reference standard, while GMT is the name of the UK's winter time zone. In summer the UK is on British Summer Time (BST, UTC+1) from the last Sunday in March to the last Sunday in October, so UK time is then one hour ahead of UTC and GMT.",
+  },
+  {
+    question: "How do I convert UTC to local time?",
+    answer:
+      "Add the local UTC offset that is in force on that date. So 14:00 UTC is 2:00 pm in London in winter (GMT, UTC+0), 3:00 pm in London in summer (BST, UTC+1), and 9:00 am in New York in winter (UTC−5). If adding or subtracting the offset crosses midnight, the local date moves a day as well.",
+  },
+  {
+    question: "How do I calculate the time difference between two countries?",
+    answer:
+      "Pick a city in each country rather than the country alone, because large countries such as the USA span several time zones and daylight saving rules differ by place. Then compare the two cities' UTC offsets on your date: the larger offset is ahead, and the gap between the offsets is the time difference. London (UTC+0 in winter, UTC+1 in summer) against Delhi (UTC+5:30 all year) puts Delhi 5 hours 30 minutes ahead in winter and 4 hours 30 minutes ahead in summer.",
+  },
+  {
+    question: "How do I subtract a time difference?",
+    answer:
+      "To find the gap itself, subtract one place's UTC offset from the other's: BST (UTC+1) minus EDT (UTC−4) is 5 hours, with London ahead. To move a clock time backwards by a difference, subtract the hours and minutes, borrowing 60 minutes if needed, and if the result crosses midnight add 24 hours and step back to the previous day.",
+  },
 ];
 
 const faqJsonLd = {
@@ -202,6 +232,13 @@ export default function TimeDifferenceCalculatorPage() {
           Common mistakes this converter is designed to prevent
         </h2>
         <p className={bodyClass}>First, converting without a date, and being an hour out during the March and October windows. Second, treating a time-zone abbreviation as a place: EST, CST and IST each mean different things in different countries, and none of them tells you whether daylight time applies. Third, forgetting the day change — 11:00 pm in London is already the next morning in Karachi and the next afternoon in Sydney, while 1:00 am in London is still the previous evening in New York — so a converted time without its date is only half an answer. Fourth, writing 7 hours 30 minutes as 7.30 hours and underpaying or undercharging. Fifth, subtracting clock faces across a clock-change night and paying 8 hours for a 7-hour or 9-hour night without noticing. Sixth, assuming a whole country changes clocks when parts of it, like Arizona, do not. Seventh, fixing a recurring meeting in one city's time without realising the other city's local time will move twice a year. Each of these is prevented by the same design choices: ask for cities and a date, store IANA zones rather than offsets, always show the date on both sides, show decimal and clock-face durations together, and flag nonexistent and repeated local times instead of silently adjusting them.</p>
+      </section>
+
+      <section className="space-y-3">
+        <h2 className="text-xl font-semibold text-slate-900 dark:text-slate-50">
+          Working out a time difference in Excel
+        </h2>
+        <p className={bodyClass}>Excel stores times as fractions of a day, so subtracting one time from another gives a fraction, not hours: multiply by 24 to get decimal hours. With a start time in A1 and a finish time in B1, <strong className="font-semibold text-slate-900 dark:text-slate-50">=(B1-A1)*24</strong> gives the gap in hours, and <strong className="font-semibold text-slate-900 dark:text-slate-50">=MOD(B1-A1,1)*24</strong> handles a finish after midnight, such as a 22:00–06:00 night shift, which correctly returns 8. To convert between cities, add the offset difference in hours divided by 24 — for example, adding 5/24 moves a New York time to London time while the gap is five hours. Excel does not know daylight saving rules, so the offset you type in is only right for the dates it applies to; check March and October dates against the converter above rather than copying a formula down a whole year.</p>
       </section>
 
       <section className="space-y-3">

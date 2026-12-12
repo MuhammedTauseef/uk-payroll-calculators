@@ -209,6 +209,42 @@ const FAQS: { question: string; answer: string }[] = [
     answer:
       "No. Scotland uses earnings arrestment with its own tables and protected threshold, and Northern Ireland has separate fines-attachment rules. The England and Wales council tax tables and the court/DEA rules on this page should not be applied to Scottish or Northern Irish orders.",
   },
+  {
+    question:
+      "How is an attachment of earnings deduction calculated in the UK?",
+    answer:
+      "First identify the order type, because each is calculated differently. Council tax and Direct Earnings Attachment orders apply a percentage from a statutory table to your whole net pay — for council tax, net means after Income Tax, National Insurance and pension contributions. A court order instead deducts the fixed normal deduction rate on the order, limited by your protected earnings rate, and your employer may add £1 per deduction for admin.",
+  },
+  {
+    question: "What percentage of my wages can be taken?",
+    answer:
+      "For council tax in England the rate runs from 0% on monthly net pay of £300 or less to 17% at £2,020, plus 50% of any pay above £2,020; Wales uses the same headline rates with higher thresholds. A Direct Earnings Attachment takes 0% to 20% depending on net earnings. A court order has no percentage at all — it takes a fixed amount, subject to your protected earnings rate.",
+  },
+  {
+    question: "How much can attachment of earnings take per month?",
+    answer:
+      "It depends on your net pay and order type. For council tax in England, monthly net pay of £300 or less loses £0, £900 loses £63, £1,600 loses £272 and £2,500 loses £583.40, plus up to £1 admin per deduction; the same £1,600 in Wales loses £192. For a court order, the monthly amount is the normal deduction rate stated on your order, limited by protected earnings.",
+  },
+  {
+    question: "Can attachment of earnings take more than 50% of my wages?",
+    answer:
+      "Not under a single council tax order: even in the top band only the pay above the threshold is charged at 50%, with 17% on the first £2,020 a month in England, so the overall share stays below half your net pay. A DEA is capped by its 20% top rate and the rule leaving you at least 60% of net earnings. A court order has no percentage cap, so compare the normal deduction rate with your protected earnings rate on the paperwork — the employer cannot deduct below that protected floor, apart from the £1 admin charge.",
+  },
+  {
+    question: "What is the maximum attachment of earnings deduction?",
+    answer:
+      "There is no single fixed maximum in pounds. A council tax deduction keeps rising with pay under the top-band rule (17% of the first £2,020 plus 50% of the rest, monthly in England), while a DEA tops out at 20% of net earnings and must leave you at least 60%. For a court order, the most that can be taken each payday is the amount due — the normal deduction rate plus any carried-forward priority arrears — and only down to your protected earnings rate.",
+  },
+  {
+    question: "How long does an attachment of earnings order last?",
+    answer:
+      "Until the debt is paid in full — there is no fixed number of paydays. At a steady deduction, divide the debt by the amount taken each payday: £1,360 at £272 a month clears in five paydays, while zero-band months or short pay stretch the timeline out. Changing jobs ends deductions with that employer, but the debt remains and the order can be reissued to a new employer.",
+  },
+  {
+    question: "How much can attachment of earnings take for court fines?",
+    answer:
+      "For fines, the court sets a fixed normal deduction rate on the order rather than applying a percentage table, and your employer cannot deduct below your protected earnings rate (apart from the £1 admin charge, which cannot take you below the National Minimum Wage). Fines are priority orders, so any shortfall in a low-pay period carries forward to the next payday. Check the two rates on your order paperwork and use the calculator's court mode to see the exact deduction.",
+  },
 ];
 
 const faqJsonLd = {
@@ -748,6 +784,39 @@ export default function AttachmentOfEarningsCalculatorPage() {
             not debt advice.
           </li>
         </ul>
+      </section>
+
+      <section className="space-y-3">
+        <h2 className="text-xl font-semibold text-slate-900 dark:text-slate-50">
+          How long an attachment of earnings order lasts — and how
+          it ends
+        </h2>
+        <p className={bodyClass}>
+          There is no fixed term: an order runs payday to payday
+          until the total debt on it is paid in full. How long that
+          takes is simply the debt divided by what comes out each
+          payday — the £1,360 council tax debt in Example 1 clears
+          in five monthly deductions of £272 — but only while pay
+          stays steady. A month in the table&apos;s zero band, or a
+          court payday where protected earnings leave nothing to
+          take, collects nothing and stretches the timeline; on a
+          priority court order the missed amount also carries
+          forward, while on a non-priority order it does not,
+          though the debt itself remains either way.
+        </p>
+        <p className={bodyClass}>
+          Paying the balance in full is the cleanest way to end an
+          order. Short of that, a council can withdraw or suspend a
+          council tax order if you agree a payment arrangement (the
+          percentage itself cannot be renegotiated), a court can
+          vary the normal deduction or protected earnings rate on
+          its order if your circumstances change, and DWP or the
+          local authority can be asked to reduce a DEA that causes
+          hardship. Your employer cannot stop or reduce deductions
+          on your say-so, and changing jobs only ends deductions
+          with that employer — the debt remains and the order can
+          be reissued to a new employer.
+        </p>
       </section>
 
       <section className="space-y-3">

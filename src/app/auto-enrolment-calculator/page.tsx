@@ -63,6 +63,26 @@ const FAQS: { question: string; answer: string }[] = [
   {
     "question": "Does salary sacrifice change the minimum?",
     "answer": "The pension still receives the same minimum total, but you save employee National Insurance as well as Income Tax, and your employer saves employer National Insurance. Sacrificing the £1,188.00 minimum on £30,000 costs £855.36 a year from take-home pay instead of £950.40, provided pay stays at or above the minimum wage."
+  },
+  {
+    "question": "How is auto enrolment pension calculated?",
+    "answer": "Take the slice of pay between £6,240 and £50,270 a year — your qualifying earnings — and apply 8% for the minimum total, at least 3% from the employer and 5% from you including tax relief. On £30,000, qualifying earnings are £23,760, so the minimum total is £1,900.80 a year. Some schemes certify on basic or total pay from the first pound instead, which gives higher amounts."
+  },
+  {
+    "question": "What are qualifying earnings?",
+    "answer": "Qualifying earnings are the slice of pay between £6,240 and £50,270 a year (£520 to £4,189 a month) on which minimum auto-enrolment contributions are worked out. They include salary or wages, overtime, bonuses, commission and statutory sick and family pay, in the period they are paid. Pay below £6,240 and above £50,270 does not count towards the statutory minimum."
+  },
+  {
+    "question": "When does auto enrolment start for new employees?",
+    "answer": "From the day you first meet the eligibility rules — aged 22 to State Pension age and earning over £10,000 a year with that employer — unless your employer uses postponement. Postponement can delay enrolment by up to three months, but the employer must write to you within six weeks with the end date, and you can ask to join during the delay."
+  },
+  {
+    "question": "How much is auto enrolment per month?",
+    "answer": "At the minimum on a £30,000 salary (£2,500 a month), £158.40 a month goes into the pension: £59.40 from the employer (3% of qualifying earnings) and £99.00 from you (5% including tax relief), costing £79.20 from take-home pay under relief at source. Monthly qualifying earnings are pay between £520 and £4,189, so the monthly amount rises and falls with pay in that band."
+  },
+  {
+    "question": "Is auto enrolment compulsory for employers?",
+    "answer": "Yes. Every employer must assess staff each pay period, automatically enrol eligible workers (aged 22 to State Pension age, earning over £10,000 a year), pay at least 3% of qualifying earnings, and re-enrol those who opt out roughly every three years. Employees may opt out, but the employer must not encourage or induce them to, and The Pensions Regulator can issue compliance and penalty notices for failures."
   }
 ];
 

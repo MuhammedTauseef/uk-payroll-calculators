@@ -74,6 +74,36 @@ const FAQS: { question: string; answer: string }[] = [
     answer:
       "The arithmetic uses exact conversion factors and full-precision π, so the calculation itself is exact for the dimensions entered. The limit is your measurement: a 1 cm error on each side of a 4 m × 3.5 m room changes the area by roughly 0.075 m², about half a percent. Measure twice, and order with wastage, and that uncertainty is comfortably covered.",
   },
+  {
+    question: "What is the basic formula for area?",
+    answer:
+      "For a rectangle, area = length × width, with both sides in the same unit. A 5 m × 4 m patio is 20 m². Other shapes use the same idea with a shape factor: a triangle is ½ × base × height, and a circle is π × radius².",
+  },
+  {
+    question: "How do I calculate square metres (m²)?",
+    answer:
+      "Measure the length and width in metres and multiply them: 4 m × 3.5 m = 14 m². If you measured in centimetres, multiply first and then divide by 10,000, because 1 m² = 10,000 cm². If you have square feet, multiply by 0.09290304 to get m².",
+  },
+  {
+    question: "How do I calculate the area of a house?",
+    answer:
+      "Work floor by floor: measure the internal length and width of each floor, multiply, then add the floors together, including halls, stairs and bathrooms if you want total internal floor area. A house with two floors of 8 m × 6 m has about 96 m² (roughly 1,033 ft²). Check whether any figure you are comparing against is internal or external, as the two differ by the wall thickness.",
+  },
+  {
+    question: "How do I calculate length and width?",
+    answer:
+      "Area alone does not fix both sides, because many length-and-width pairs give the same area. If you know the area and one side, divide: a 20 m² room that is 4 m wide is 20 ÷ 4 = 5 m long. For a square, each side is the square root of the area, so a 20 m² square is about 4.47 m on each side.",
+  },
+  {
+    question: "How do I calculate free area?",
+    answer:
+      "Free area is the open area left after frames, blades or mesh block part of an opening: gross area (width × height) minus the blocked area. If a grille or louvre states a free-area percentage, multiply the gross area by it — a 600 mm × 400 mm grille (0.24 m² gross) rated at 60% free area gives 0.144 m². Use the manufacturer's stated free area for ventilation sizing where one is given.",
+  },
+  {
+    question: "How do I calculate the area of a property?",
+    answer:
+      "Decide which area you mean: the plot (land) or the building's floor area, as listings quote both. For a rectangular plot, multiply length by width; a 40 m × 25 m plot is 1,000 m², which is 0.1 hectares or about 0.247 acres (1 acre = 4,046.86 m², 1 hectare = 10,000 m²). For an irregular plot, split it into rectangles and triangles, work out each part, and add them.",
+  },
 ];
 
 const faqJsonLd = {
@@ -218,6 +248,14 @@ export default function AreaCalculatorPage() {
           Common mistakes this calculator is designed to prevent
         </h2>
         <p className={bodyClass}>First, squaring a diameter instead of a radius, which quadruples a circle. Second, converting area with a length factor — multiplying square feet by 0.3048 instead of 0.09290304 — which overstates square metres more than threefold. Third, writing feet-and-inches as a decimal, 12.6 for 12 ft 6 in. Fourth, measuring to the outside of walls, or including a chimney breast or fitted units in a flooring area, then ordering for floor that will never be laid. Fifth, forgetting wastage entirely and discovering on the last row that the remaining boards are all short offcuts. Sixth, adding wastage and then rounding packs down, or to the nearest pack, instead of up — flooring is sold in whole packs, so the rounding direction is not a matter of taste. Seventh, double-counting an overlap when splitting an L-shape, which the add-and-subtract rows make visible. Eighth, using a sloping side as a triangle's height. Each of these is a small slip with a large consequence, and the working line under every result exists so you can spot which one, if any, has crept into your numbers before you spend money on them.</p>
+      </section>
+
+      <section className="space-y-3">
+        <h2 className="text-xl font-semibold text-slate-900 dark:text-slate-50">
+          Measuring land and irregular plots, including from a map
+        </h2>
+        <p className={bodyClass}>For land, the same geometry applies at a bigger scale, and the answer is usually wanted in acres or hectares rather than square metres: divide square metres by 4,046.86 for acres, or by 10,000 for hectares. An irregular plot is handled by splitting it on a sketch into rectangles, triangles and trapezoids, calculating each piece and adding them together. A four-sided plot needs care: the four side lengths alone do not fix its area, because the corners can flex like a hinged frame, so measure one diagonal as well and treat the plot as two triangles, or measure the perpendicular distance from that diagonal to each opposite corner. Perimeter is simply the side lengths added together, which is the figure you need for fencing or edging, and it cannot be worked out from the area alone — a long thin plot and a square plot of equal area have very different perimeters.</p>
+        <p className={bodyClass}>You can also estimate a plot or garden area from an aerial map: in Google Maps on a computer, right-click the map, choose Measure distance, then click points around the boundary and close the shape to see the enclosed area. Treat that figure as an estimate, not a survey — the result depends on how precisely you place the points, aerial imagery may be a few years old, and the boundary you can see (a hedge or fence line) may not be the legal boundary. The same applies to measuring from an image or a phone app: without a known scale or a reference length in the picture, an image gives proportions, not an absolute area. For buying, selling or a boundary question, the title plan and a measured survey are what count; for ordering turf, fencing or membrane, a map estimate checked against a tape measurement on the ground is usually close enough.</p>
       </section>
 
       <section className="space-y-3">

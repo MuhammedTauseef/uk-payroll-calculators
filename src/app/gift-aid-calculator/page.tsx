@@ -142,6 +142,43 @@ const FAQS: { question: string; answer: string }[] = [
     answer:
       "Keep the date, amount and charity for each gift. GOV.UK says records normally need keeping for at least 22 months from the end of the tax year, and you should keep them longer if you are in Self Assessment.",
   },
+  {
+    question:
+      "How much Gift Aid can be claimed on £100, and how much on £1,000?",
+    answer:
+      "On a £100 donation the charity claims £25 and receives £125 in total; on £1,000 it claims £250 and receives £1,250. That 25p-per-£1 claim is the charity's, not money back to you — a 40% taxpayer can separately claim £25 back on the £100 gift, or £250 on the £1,000 gift, through Self Assessment or a tax code change.",
+  },
+  {
+    question: "How do you calculate Gift Aid?",
+    answer:
+      "Multiply your donation by 1.25 to get what the charity receives, so the Gift Aid itself is 25% of the amount you give. This grosses your gift up at the 20% basic rate — £100 is 80% of the £125 gross gift — and if you pay tax above the basic rate, your extra relief is the gross gift multiplied by your rate minus 20%.",
+  },
+  {
+    question: "What is the Gift Aid calculator?",
+    answer:
+      "It is a tool that works out both sides of a UK charity donation from the amount, frequency and your tax rate, including Scottish rates. It shows what the charity receives, the Gift Aid it can claim from HMRC, any higher-rate relief you can claim back, your real net cost, and whether you have paid enough tax to cover the claim.",
+  },
+  {
+    question: "How does HMRC check Gift Aid?",
+    answer:
+      "Charities must hold a valid Gift Aid declaration from you and keep records of each claim, which HMRC can check against the amounts they reclaim. On your side, the total reclaimed must not exceed the Income Tax and Capital Gains Tax you paid that year, and HMRC may ask you to repay the difference if it does.",
+  },
+  {
+    question: "What is the downside of Gift Aid?",
+    answer:
+      "The main risk is signing a declaration when you have not paid enough tax to cover it, because HMRC may ask you to repay the excess the charity claimed. Higher-rate and additional-rate relief is also never automatic, so it is lost if you do not claim it, and each charity needs its own declaration from you.",
+  },
+  {
+    question:
+      "What is the most tax-efficient way to give to charity?",
+    answer:
+      "For most donors it is giving under a Gift Aid declaration and, if you pay tax above the basic rate, claiming the extra relief through Self Assessment or your tax code. Payroll Giving is worth the same and gives higher-rate relief automatically if your employer runs a scheme, while donors in the Child Benefit charge or Personal Allowance taper zones should check the timing and size of a large gift, as effective relief there can be higher.",
+  },
+  {
+    question: "Do I need to declare Gift Aid on my tax return?",
+    answer:
+      "Not if you only pay basic-rate tax — the charity makes the claim and there is no extra relief for you to declare. If you pay tax above the basic rate and file a Self Assessment return, enter your total Gift Aid donations for the year to get your extra relief; if you do not file a return, ask HMRC to amend your tax code instead.",
+  },
 ];
 
 const faqJsonLd = {
