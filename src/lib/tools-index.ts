@@ -154,6 +154,13 @@ export const CATEGORY_BY_HREF: Record<string, string> = {
   "/cm-to-inches-converter": "Converters",
   "/litres-to-gallons-converter": "Converters",
   "/miles-per-gallon-calculator": "Converters",
+  "/area-calculator": "Converters",
+  "/convert-time-difference": "Converters",
+  "/settlement-agreement-calculator": "Pay & Salary",
+  "/gift-aid-calculator": "Tax & HMRC",
+  "/attachment-of-earnings-calculator": "Pay & Salary",
+  "/salary-after-tax-30000": "Pay & Salary",
+  "/auto-enrolment-calculator": "Pay & Salary",
 };
 
 /**
@@ -166,6 +173,13 @@ export const CATEGORY_BY_HREF: Record<string, string> = {
  * this map only ever holds hrefs.
  */
 export const RELATED_BY_HREF: Record<string, string[]> = {
+  "/area-calculator": ["/stamp-duty-calculator", "/council-tax-calculator", "/cm-to-inches-converter", "/miles-to-km-converter"],
+  "/convert-time-difference": ["/overtime-calculator", "/hourly-rate-converter", "/payroll-cut-off-date-calculator", "/miles-to-km-converter"],
+  "/settlement-agreement-calculator": ["/redundancy-pay-calculator", "/pilon-calculator", "/notice-period-calculator", "/holiday-pay-calculator", "/take-home-pay-calculator"],
+  "/gift-aid-calculator": ["/adjusted-net-income-calculator", "/income-tax-bands", "/marriage-allowance-calculator", "/take-home-pay-calculator"],
+  "/attachment-of-earnings-calculator": ["/payslip-calculator", "/council-tax-calculator", "/take-home-pay-calculator", "/cms-calculator"],
+  "/salary-after-tax-30000": ["/take-home-pay-calculator", "/auto-enrolment-calculator", "/student-loan-repayment-calculator", "/monthly-salary-calculator", "/40k-after-tax-uk"],
+  "/auto-enrolment-calculator": ["/salary-after-tax-30000", "/salary-sacrifice-calculator", "/employer-cost-calculator", "/pension-drawdown-calculator", "/take-home-pay-calculator"],
   "/salary-sacrifice-car-calculator": [
     "/salary-sacrifice-calculator",
     "/p11d-calculator",
@@ -897,6 +911,13 @@ const KEYWORDS_BY_HREF: Record<string, string> = {
   "/salary-sacrifice-car-calculator": "salary sacrifice car scheme ev company car bik benefit in kind lease",
   "/miles-per-gallon-calculator": "mpg miles per gallon fuel economy cost per mile litres per 100km",
   "/uk-inflation-calculator": "uk inflation calculator cpi worth today pay rise keep up with inflation",
+  "/area-calculator": "area calculator square metres square feet room area flooring m2 ft2 acre hectare",
+  "/convert-time-difference": "convert time difference time zone converter london new york shift hours duration",
+  "/settlement-agreement-calculator": "settlement agreement calculator termination payment 30000 exemption penp redundancy notice holiday tax",
+  "/gift-aid-calculator": "gift aid calculator charity donation 25p higher rate relief gasds payroll giving",
+  "/attachment-of-earnings-calculator": "attachment of earnings calculator council tax deduction court order dea protected earnings",
+  "/salary-after-tax-30000": "salary after tax 30000 30k after tax take home pay 30000 monthly",
+  "/auto-enrolment-calculator": "auto enrolment calculator workplace pension minimum contributions qualifying earnings employer employee",
   "/council-tax-calculator": "council tax calculator council tax bands band d single person discount council tax bill monthly second home premium challenge band",
   "/personal-contract-purchase-calculator": "personal contract purchase calculator pcp calculator pcp car finance balloon payment gmfv hp vs pcp excess mileage voluntary termination",
   "/student-loan-repayment-calculator": "student loan repayment plan 1 plan 2 plan 5 postgraduate",
@@ -1344,6 +1365,13 @@ export const CARD_COPY_BY_HREF: Record<string, ToolCardCopy> = {
     audience: "The full ONS CPI table is printed on the page, year by year.",
     linkText: "Open the UK inflation calculator →",
   },
+  "/area-calculator": { title: "Area Calculator", description: "Room, flooring and land area in square metres and square feet — shapes, unit conversion, wastage and whole-pack flooring cost.", audience: "UK m² flooring flow with planned wastage versus real overage after pack rounding.", linkText: "Open the area calculator →" },
+  "/convert-time-difference": { title: "Time Difference Converter", description: "Convert times between cities with real clock-change dates, plus duration and shift-pay hours.", audience: "Includes the clock-change night warning: a 22:00–06:00 shift can be 7 or 9 real hours.", linkText: "Open the time difference converter →" },
+  "/settlement-agreement-calculator": { title: "Settlement Agreement Calculator UK", description: "Your settlement split in full: redundancy, notice, holiday, the £30,000 exemption, PENP, tax and National Insurance.", audience: "Offer versus statutory floor gap shown in pounds and months.", linkText: "Open the settlement agreement calculator →" },
+  "/gift-aid-calculator": { title: "Gift Aid Calculator UK", description: "What your charity receives, what it costs you at every tax rate, and whether your tax covers the reclaim.", audience: "Donor and small-donations charity modes in one tool.", linkText: "Open the Gift Aid calculator →" },
+  "/attachment-of-earnings-calculator": { title: "Attachment of Earnings Calculator UK", description: "Council tax, court order and DEA deductions from pay — the right table for each system, with cliff-edge warnings.", audience: "Three different systems share one name; this tool keeps them apart.", linkText: "Open the attachment of earnings calculator →" },
+  "/salary-after-tax-30000": { title: "£30,000 Salary After Tax UK", description: "Take-home pay on £30,000 for 2026/27: tax, National Insurance, pension and student loan variants, Scotland compared.", audience: "Explains why calculators disagree by a pound or two.", linkText: "Open the £30,000 after tax calculator →" },
+  "/auto-enrolment-calculator": { title: "Auto Enrolment Calculator UK", description: "Workplace pension minimum contributions on qualifying earnings — employer and employee cost, eligibility and opt-out exchange.", audience: "Effective percentage of full salary shown, not just the headline 8%.", linkText: "Open the auto enrolment calculator →" },
   "/council-tax-calculator": {
     title: "Council Tax Calculator UK",
     description: "Your council tax bill by band and nation for 2026/27 — single-person and disabled discounts, second-home and empty-home premiums, 10 or 12 instalments, and the bill as a share of your take-home pay.",
