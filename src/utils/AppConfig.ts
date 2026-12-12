@@ -200,6 +200,13 @@ export const AppConfig = {
       icon: "🏠",
       flag: "🇬🇧",
     },
+    { href: "/area-calculator", label: "Area Calculator", icon: "📐", flag: "🇬🇧" },
+    { href: "/convert-time-difference", label: "Time Difference Converter", icon: "🕐", flag: "🇬🇧" },
+    { href: "/settlement-agreement-calculator", label: "Settlement Agreement Calculator", icon: "🤝", flag: "🇬🇧" },
+    { href: "/gift-aid-calculator", label: "Gift Aid Calculator", icon: "🎁", flag: "🇬🇧" },
+    { href: "/attachment-of-earnings-calculator", label: "Attachment of Earnings Calculator", icon: "🧾", flag: "🇬🇧" },
+    { href: "/salary-after-tax-30000", label: "£30,000 After Tax", icon: "💰", flag: "🇬🇧" },
+    { href: "/auto-enrolment-calculator", label: "Auto Enrolment Calculator", icon: "🐷", flag: "🇬🇧" },
     { href: "/hmrc-tax-code-checker", label: "Tax Code Checker", icon: "🏷️", flag: "🇬🇧" },
     {
       href: "/marriage-allowance-calculator",
