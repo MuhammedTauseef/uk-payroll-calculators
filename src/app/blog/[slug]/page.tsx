@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { BlogArticleBody } from "@/components/BlogArticle";
+import AnnuityCalculator from "@/components/AnnuityCalculator";
 import ReviewCard from "@/components/ReviewCard";
 import ShareButtons from "@/components/ShareButtons";
 import { AppConfig } from "@/utils/AppConfig";
@@ -85,6 +86,21 @@ export default async function BlogArticlePage({ params }: RouteParams) {
       )}
       {post.description && (
         <p className="mt-4 max-w-2xl text-base leading-relaxed text-slate-700 dark:text-slate-300">{post.description}</p>
+      )}
+
+      {post.slug === "pension-annuity-comparison-uk" && (
+        <section className="mt-8" aria-label="Annuity calculator">
+          <h2 className="text-xl font-semibold text-slate-900 dark:text-slate-50">
+            Work out your annuity income
+          </h2>
+          <p className="mt-2 text-sm leading-6 text-slate-600 dark:text-slate-300">
+            Estimate only, on typical December 2026 rates — no email needed.
+            Change the pot and age to see your monthly and yearly income.
+          </p>
+          <div className="mt-4">
+            <AnnuityCalculator defaultTaxFreePercent="0" embedded />
+          </div>
+        </section>
       )}
 
       {post.cover_image_url && (

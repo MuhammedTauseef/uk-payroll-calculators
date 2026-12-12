@@ -24,9 +24,15 @@ const inputClass =
   "w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2.5 text-base text-slate-900 dark:text-slate-50 shadow-sm transition focus:border-brand-700 focus:outline-none focus:ring-1 focus:ring-brand-700";
 const labelClass = "block text-sm font-medium text-slate-700 dark:text-slate-300";
 
-export default function AnnuityCalculator() {
+export default function AnnuityCalculator({
+  defaultTaxFreePercent = "25",
+  embedded = false,
+}: {
+  defaultTaxFreePercent?: string;
+  embedded?: boolean;
+} = {}) {
   const [pot, setPot] = useState("100000");
-  const [taxFree, setTaxFree] = useState("25");
+  const [taxFree, setTaxFree] = useState(defaultTaxFreePercent);
   const [age, setAge] = useState("65");
   const [life, setLife] = useState("single");
   const [escalation, setEscalation] = useState<AnnuityEscalation>("level");
@@ -247,7 +253,7 @@ export default function AnnuityCalculator() {
 
         <div className="mt-3 space-y-2 text-sm text-slate-600 dark:text-slate-300">
           <p>
-            This is an estimate from typical November 2026 market
+            This is an estimate from typical December 2026 market
             rates for a buyer in good health — not a quote. A real
             quote depends on the provider, your health and postcode,
             and the options chosen, and can be higher or lower.
@@ -255,12 +261,14 @@ export default function AnnuityCalculator() {
           </p>
         </div>
 
-        <PrintButton />
+        {embedded ? null : <PrintButton />}
       </div>
-      <StickyResultBar
-        label="Estimated annuity income per year"
-        value={gbp.format(result.annualIncome)}
-      />
+      {embedded ? null : (
+        <StickyResultBar
+          label="Estimated annuity income per year"
+          value={gbp.format(result.annualIncome)}
+        />
+      )}
     </div>
   );
 }

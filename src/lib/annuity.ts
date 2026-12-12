@@ -64,7 +64,7 @@
  * remainder buys the annuity. That ordering is the edge case the
  * verify script pins down.
  *
- * Rates labelled: illustrative, typical market, November 2026.
+ * Rates labelled: illustrative, typical market, December 2026. Re-anchored 12 December 2026 to Hargreaves Lansdown best-buy examples generated 10 December 2026 (age 60 £7,406, age 65 £8,176, age 70 £8,916 per £100,000, single-life level, monthly in advance); ages 55 and 75 scaled by the same December/November ratio. MoneyHelper data correct at 7 December 2026 topped at £8,187 at 65, corroborating the anchor.
  * Annuity rates move with gilt yields — the 15-year gilt yield was
  * about 5.6% in late October 2026, which is why rates are near
  * their best levels in over a decade — so this table is re-checked
@@ -76,11 +76,11 @@ export type AnnuityGuaranteeYears = 0 | 5 | 10;
 
 /** Anchor ages and the single-life, level, no-guarantee income per £100,000. */
 export const ANNUITY_RATE_ANCHORS: readonly { age: number; per100k: number }[] = [
-  { age: 55, per100k: 7150 },
-  { age: 60, per100k: 7700 },
-  { age: 65, per100k: 8100 },
-  { age: 70, per100k: 9100 },
-  { age: 75, per100k: 10600 },
+  { age: 55, per100k: 7217 },
+  { age: 60, per100k: 7406 },
+  { age: 65, per100k: 8176 },
+  { age: 70, per100k: 8916 },
+  { age: 75, per100k: 10699 },
 ];
 
 /** Option adjustment factors applied to the anchor rate. */
