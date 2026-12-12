@@ -59,6 +59,7 @@ export default function PayrollCutOffCalculator() {
   const [cutOffDays, setCutOffDays] = useState("5");
   const [fixedDay, setFixedDay] = useState("15");
   const [payLagDays, setPayLagDays] = useState("0");
+  const [changeDate, setChangeDate] = useState("");
 
   const changeFrequency = (next: PayFrequency) => {
     setFrequency(next);
@@ -264,6 +265,32 @@ export default function PayrollCutOffCalculator() {
             ))}
           </tbody>
         </table>
+      </div>
+
+
+      <div className="mt-6 rounded-xl border border-slate-200 p-4 dark:border-slate-800 print:hidden">
+        <h2 className="text-base font-semibold text-slate-900 dark:text-slate-50">
+          Will my overtime, expenses or change make this pay?
+        </h2>
+        <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">
+          Put the date your item was submitted and approved. We compare
+          it with the cut-off for each of the 12 runs above and tell you
+          the first payday it can land in.
+        </p>
+        <div className="mt-3 max-w-xs">
+          <label htmlFor="pc-change" className={labelClass}>Date submitted &amp; approved</label>
+          <input id="pc-change" type="date" value={changeDate} onChange={(e) => setChangeDate(e.target.value)} className={inputClass} />
+        </div>
+        {changeDate && (() => {
+          const run = schedule.find((r) => changeDate <= r.cutOffDate);
+          return (
+            <p className="mt-3 text-sm font-medium text-slate-900 dark:text-slate-50" role="status">
+              {run
+                ? `In time for the pay run paid on ${formatUkDate(run.payDate)} — its cut-off is ${formatUkDate(run.cutOffDate)}, and your date is on or before it.`
+                : "After the cut-off for all 12 runs shown — check the pay date and rule above match your employer, or ask payroll which run it is scheduled for."}
+            </p>
+          );
+        })()}
       </div>
 
       <p className="mt-4 text-sm text-slate-500 dark:text-slate-400">

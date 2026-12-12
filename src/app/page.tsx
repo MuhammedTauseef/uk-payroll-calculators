@@ -835,7 +835,13 @@ export default async function HomePage() {
           Every calculator and converter on the hub in one list —
           search by name or keyword, or filter by category. The
           Scotland, US, Australia and Switzerland tools are in the
-          same list, under their own country sections.
+          same list, under their own country sections. Planning a
+          pay run? Start with the{" "}
+          <Link href="/payroll-cut-off-date-calculator" className="font-semibold text-brand-700 underline decoration-brand-300 underline-offset-2 hover:text-brand-800 dark:text-brand-300">
+            payroll cut off date calculator
+          </Link>{" "}
+          for your cut-off, BACS submission and pay dates across the
+          next 12 runs.
         </p>
         <div className="mt-6">
           <ToolsDirectory tools={DIRECTORY_TOOLS} />

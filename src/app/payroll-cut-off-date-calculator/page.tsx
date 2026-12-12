@@ -15,8 +15,8 @@ import RelatedCalculators from "@/components/RelatedCalculators";
 
 export const metadata: Metadata = pageMetadata(
   "/payroll-cut-off-date-calculator",
-  "Payroll Cut Off Date Calculator UK — Plan 12 Pay Runs Ahead",
-  "Free payroll cut off date calculator for UK employers: enter your pay date, pay frequency and cut-off rule and see the cut-off date, BACS submission date and pay period for your next 12 pay runs — weekly, fortnightly, four-weekly or monthly, with England & Wales bank holidays counted properly.",
+  "Payroll Cut Off Date Calculator UK — Cut-Off, BACS & Pay Dates",
+  "Free payroll cut off date calculator UK: enter your pay date and cut-off rule to get the cut-off date, BACS submission date and pay period for your next 12 pay runs — and check whether overtime, expenses or a change submitted today will make your next pay. Weekly, fortnightly, four-weekly or monthly, bank holidays counted properly.",
 );
 
 const linkClass =
@@ -94,6 +94,16 @@ function RunTable({ runs }: { runs: PayRun[] }) {
 }
 
 const FAQS: { question: string; answer: string }[] = [
+  {
+    question: "How do payroll cut-off dates work?",
+    answer:
+      "Your employer picks a pay date, then counts backwards: three working days for the BACS payment file to reach the bank, plus checking time before that. The day that count lands on is the cut-off — the last day timesheets, overtime, expenses and changes can be submitted for that pay run. Submit on or before the cut-off and the item is in that payday; submit after it and the item is paid in the next run as arrears. Weekly payrolls typically close 1–3 working days before payday, monthly payrolls 3–7 working days before, and bank holidays inside the count pull the cut-off earlier still.",
+  },
+  {
+    question: "What is the cut-off date for salary?",
+    answer:
+      "There is no single UK cut-off date for salary — each employer sets its own, because the cut-off is an internal deadline, not a legal one. For a monthly salary paid on the last working day, the cut-off is usually 3–7 working days earlier; paid on the 25th, it is often fixed on the 15th. Your basic salary is not affected by the cut-off at all — it comes from your contract and lands on the normal pay date. The cut-off only governs variable items: overtime, expenses, bonuses and changes. Use the calculator above with your pay date to see the cut-off dates your pattern produces.",
+  },
   {
     question: "What is a payroll cut-off date?",
     answer:
@@ -753,6 +763,112 @@ export default function PayrollCutOffDateCalculatorPage() {
           Worked example: you pay staff on the 28th of each month with a cut-off five working days earlier. The FPS is still due on or before the 28th — the cut-off does not move it — and the tax and National Insurance deducted on the 28th are paid to HMRC by the 22nd of the next month (electronic). So one pay run has three separate dates: your cut-off for inputs, payday for staff and the FPS, and the 22nd for the money to HMRC. Deadlines checked against GOV.UK payroll guidance, 11 December 2026. The <Link href="/payslip-calculator" className={linkClass}>payslip calculator</Link> shows what lands on the payslip that payday produces.
         </p>
 
+      </section>
+
+
+      <section className="space-y-3">
+        <h2 className="text-xl font-semibold text-slate-900 dark:text-slate-50">
+          Will my overtime or expenses make this pay?
+        </h2>
+        <p className="max-w-2xl text-base leading-relaxed text-slate-700 dark:text-slate-300">
+          This is the employee side of the same date. Enter your pay
+          date and your employer&apos;s cut-off rule in the calculator
+          above, then put the date your overtime, extra shift, expense
+          claim or change was submitted <em>and approved</em> into the
+          checker under the schedule. If that date is on or before the
+          cut-off, the item should be in that payday. If it is after,
+          it will normally be paid in the following run as arrears —
+          delayed, not lost, and taxed in the month it is paid.
+        </p>
+        <div className={tableWrapClass}>
+          <table className="w-full text-left text-sm table-stack">
+            <thead>
+              <tr className="border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800">
+                <th className={thClass}>Situation</th>
+                <th className={thClass}>What usually happens</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+              <tr><td className={`${tdClass} font-medium text-slate-900 dark:text-slate-50`}>Submitted and approved on or before the cut-off</td><td className={tdClass}>Included in that pay run and that payday.</td></tr>
+              <tr><td className={`${tdClass} font-medium text-slate-900 dark:text-slate-50`}>Submitted on time, approved after the cut-off</td><td className={tdClass}>Usually treated as late — paid in the next run. Ask which deadline your employer publishes: submission or approval.</td></tr>
+              <tr><td className={`${tdClass} font-medium text-slate-900 dark:text-slate-50`}>Submitted after the cut-off</td><td className={tdClass}>Paid in the next run as arrears, alongside that run&apos;s own pay.</td></tr>
+              <tr><td className={`${tdClass} font-medium text-slate-900 dark:text-slate-50`}>Basic salary</td><td className={tdClass}>Not governed by the cut-off — it comes from your contract and lands on the normal pay date.</td></tr>
+              <tr><td className={`${tdClass} font-medium text-slate-900 dark:text-slate-50`}>New starter just after the cut-off</td><td className={tdClass}>Set up for the next run; first pay can be five to six weeks after starting on a monthly payroll.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p className="max-w-2xl text-base leading-relaxed text-slate-700 dark:text-slate-300">
+          If a payment is missing from your payslip, check three
+          things before assuming an error: the date the item was
+          approved (not just submitted), whether a bank holiday moved
+          that month&apos;s cut-off earlier, and whether your employer
+          pays variable items a month in arrears as policy. Then ask
+          payroll or HR which run the item is scheduled for — a
+          specific run and pay date is the answer you are entitled
+          to, and the checker above tells you which run it should be.
+        </p>
+      </section>
+
+      <section className="space-y-3">
+        <h2 className="text-xl font-semibold text-slate-900 dark:text-slate-50">
+          Different changes can have different cut-offs
+        </h2>
+        <p className="max-w-2xl text-base leading-relaxed text-slate-700 dark:text-slate-300">
+          One published cut-off is the simple version. Many employers
+          run several, because different changes need different amounts
+          of checking. A workable pattern for a monthly payroll paid on
+          the last working day:
+        </p>
+        <div className={tableWrapClass}>
+          <table className="w-full text-left text-sm table-stack">
+            <thead>
+              <tr className="border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800">
+                <th className={thClass}>Change</th>
+                <th className={thClass}>Typical cut-off</th>
+                <th className={thClass}>Why</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+              <tr><td className={`${tdClass} font-medium text-slate-900 dark:text-slate-50`}>New starters, leavers, salary changes</td><td className={tdClass}>Earliest — often a fixed day such as the 15th</td><td className={tdClass}>Contracts, tax codes, bank details and final-pay calculations all need verifying.</td></tr>
+              <tr><td className={`${tdClass} font-medium text-slate-900 dark:text-slate-50`}>Timesheets and overtime</td><td className={tdClass}>3–5 working days before payday</td><td className={tdClass}>Hours need manager approval, then checking against rotas and rates.</td></tr>
+              <tr><td className={`${tdClass} font-medium text-slate-900 dark:text-slate-50`}>Expenses</td><td className={tdClass}>Often the same as timesheets, sometimes earlier</td><td className={tdClass}>Receipts and policy checks take longer than the claim itself.</td></tr>
+              <tr><td className={`${tdClass} font-medium text-slate-900 dark:text-slate-50`}>Bank detail changes</td><td className={tdClass}>Before the BACS file is built</td><td className={tdClass}>After the file is submitted, the money goes to the old account.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p className="max-w-2xl text-base leading-relaxed text-slate-700 dark:text-slate-300">
+          Whichever pattern you run, publish every date with a time of
+          day attached. &ldquo;The 20th&rdquo; leaves an 11 p.m.
+          timesheet in limbo; &ldquo;midday on the 20th&rdquo; does not.
+        </p>
+      </section>
+
+      <section className="space-y-3">
+        <h2 className="text-xl font-semibold text-slate-900 dark:text-slate-50">
+          UK payroll compliance dates around the cut-off
+        </h2>
+        <div className={tableWrapClass}>
+          <table className="w-full text-left text-sm table-stack">
+            <thead>
+              <tr className="border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800">
+                <th className={thClass}>Deadline</th>
+                <th className={thClass}>When</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+              <tr><td className={`${tdClass} font-medium text-slate-900 dark:text-slate-50`}>Full Payment Submission (FPS)</td><td className={tdClass}>On or before each payday</td></tr>
+              <tr><td className={`${tdClass} font-medium text-slate-900 dark:text-slate-50`}>Employer Payment Summary (EPS)</td><td className={tdClass}>By the 19th of the following tax month, where one is needed</td></tr>
+              <tr><td className={`${tdClass} font-medium text-slate-900 dark:text-slate-50`}>PAYE and National Insurance payment</td><td className={tdClass}>By the 22nd of the following tax month electronically, 19th by post</td></tr>
+              <tr><td className={`${tdClass} font-medium text-slate-900 dark:text-slate-50`}>P60 to employees</td><td className={tdClass}>By 31 May after the tax year ends</td></tr>
+              <tr><td className={`${tdClass} font-medium text-slate-900 dark:text-slate-50`}>P11D benefits forms</td><td className={tdClass}>By 6 July after the tax year ends</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p className="max-w-2xl text-sm leading-relaxed text-slate-500 dark:text-slate-400">
+          Sources checked 12 December 2026: GOV.UK running payroll and
+          reporting to HMRC guidance; Pay.UK BACS payment timings;
+          GOV.UK England and Wales bank holiday list.
+        </p>
       </section>
 
       <section className="space-y-4">
