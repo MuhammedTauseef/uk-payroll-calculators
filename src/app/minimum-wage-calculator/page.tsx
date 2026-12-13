@@ -79,7 +79,7 @@ const FAQS: { question: string; answer: string }[] = [
     question: "Does holiday pay count in the minimum wage check?",
     answer:
       "For hourly-paid work, holiday pay and holiday hours are both taken out of the check, so a generous holiday payment cannot mask an underpaid working rate. Work 120 hours at £12.00 (£1,440) and take 40 hours of holiday paid at £15 (£600), and the payslip total of £2,040 over 160 hours looks like £12.75 an hour — a pass. The real check is £1,440 ÷ 120 = £12.00, which is £85.20 short of the 120 × £12.71 = £1,525.20 minimum. The exception is payment in lieu for holiday never taken, which stays in the pay that counts.",
-  },,
+  },
   {
     question: "At what age do you start getting the minimum wage?",
     answer:
