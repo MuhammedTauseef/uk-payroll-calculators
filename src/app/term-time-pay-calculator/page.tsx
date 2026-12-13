@@ -626,6 +626,18 @@ export default function TermTimePayCalculatorPage() {
         </p>
       </section>
 
+      <section className="space-y-3">
+        <h2 className="text-xl font-semibold text-slate-900 dark:text-slate-50">
+          The term-time pay formula in one line — and 42-week contracts
+        </h2>
+        <p className={bodyClass}>
+          Written as a single formula, term-time pay is: full-time salary × (working weeks + 5.6 × working weeks ÷ 46.4) ÷ 52.143, scaled by contracted ÷ full-time hours where the job is also part-time in hours. The middle term is the holiday pay: the paid holiday weeks the working weeks attract, priced at the same weekly rate as the working weeks — on 39 weeks and a £24,000 full-time salary that holiday element is worth £2,166.46 a year, already inside the £20,117.09 total rather than paid separately when leave is taken.
+        </p>
+        <p className={bodyClass}>
+          A 42-week contract is still term-time only in most schools — it is the roughly 39 term weeks plus about 3 extra working weeks, for INSET days, exam and results periods, or holiday-period cover, in the same way a &quot;term time only + 2 weeks&quot; contract is 41. It is not a full-year job: 42 working weeks attract 5.07 holiday weeks, giving 47.07 paid weeks, so on a £24,000 full-time salary the pay is £21,664.56 a year — £1,805.38 a month in twelve equal instalments. The rules for the holiday itself do not change with the extra weeks: the leave is taken in the school closures, leave during term is normally not allowed unless the contract says otherwise, and the paid weeks on the contract — not the label &quot;term time only&quot; — decide the salary. Teachers are the exception to the pattern: their annual salary is already paid in twelve monthly instalments through the school holidays, rather than being built up from term weeks plus holiday weeks.
+        </p>
+      </section>
+
       <section className="space-y-4">
         <h2 className="text-xl font-semibold text-slate-900 dark:text-slate-50">
           Frequently asked questions

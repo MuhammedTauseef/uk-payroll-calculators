@@ -162,7 +162,22 @@ const FAQS: { question: string; answer: string }[] = [
     question: "My hours dropped mid-year — is my holiday recalculated for the whole year?",
     answer:
       "No. The year is split at the date your hours changed, and holiday already accrued stands. Work 40 hours a week for 3 months, then 20 hours a week for 9 months, and the entitlement is (40 × 5.6 × 3/12) + (20 × 5.6 × 9/12) = 56 + 84 = 140 hours. Recalculating the whole year at 20 hours would wrongly give 112 hours.",
+  },,
+  {
+    question: "What is the formula for calculating annual leave entitlement?",
+    answer:
+      "For regular hours the formula is 5.6 × the days you work each week, capped at 28 days: five days a week gives 28 days, three days gives 16.8 days, one day gives 5.6 days. In hours it is the same formula with your weekly hours: 37.5 hours a week × 5.6 = 210 hours of leave a year. If you start or leave part-way through the leave year, multiply the full-year figure by the twelfths of the year you are employed for. For irregular-hours and part-year workers there is no fixed pattern to multiply, so leave instead accrues at 12.07% of the hours actually worked in each pay period.",
   },
+  {
+    question: "How do I calculate my annual leave payment?",
+    answer:
+      "Divide your annual salary by 52 to get a week's pay, then divide by the days you work each week to get a day's pay, and multiply by the days of leave. On a £31,200 salary working five days a week that is £600 a week and £120 a day, so a full 28-day entitlement is worth £3,360, and 9 untaken days owed when you leave are worth £1,080. That is the figure for a steady salary; where pay varies — overtime, commission, irregular hours — holiday pay is based on average pay over the 52-week reference period instead, and rolled-up holiday pay for irregular-hours workers is 12.07% added to each payslip.",
+  },
+  {
+    question: "How do I calculate holiday entitlement based on hours worked?",
+    answer:
+      "If your hours are the same every week, multiply your weekly hours by 5.6: 20 hours a week gives 112 hours of leave a year, and 37.5 hours gives 210 hours. To turn hours of leave into days, divide by the length of your working day — 112 hours at 4 hours a day is 28 days of your own pattern. If your hours vary from week to week, entitlement is not based on a weekly pattern at all: for leave years beginning on or after 1 April 2024 it accrues at 12.07% of the hours worked in each pay period, so 100 hours worked accrues 12.07 hours of leave, booked as 12.",
+  }
 ];
 
 const faqJsonLd = {

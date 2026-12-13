@@ -79,7 +79,17 @@ const FAQS: { question: string; answer: string }[] = [
     question: "Does holiday pay count in the minimum wage check?",
     answer:
       "For hourly-paid work, holiday pay and holiday hours are both taken out of the check, so a generous holiday payment cannot mask an underpaid working rate. Work 120 hours at £12.00 (£1,440) and take 40 hours of holiday paid at £15 (£600), and the payslip total of £2,040 over 160 hours looks like £12.75 an hour — a pass. The real check is £1,440 ÷ 120 = £12.00, which is £85.20 short of the 120 × £12.71 = £1,525.20 minimum. The exception is payment in lieu for holiday never taken, which stays in the pay that counts.",
+  },,
+  {
+    question: "How do I calculate whether I am being paid minimum wage?",
+    answer:
+      "Use one pay reference period at a time — the period your pay covers, never longer than a month. The formula is: pay that counts in that period, divided by the hours that count in the same period. Counted pay is your gross pay minus deductions for uniform, tools or till shortages and minus any salary sacrifice; tips and overtime premiums do not count. Counted hours include required training, travel between jobs and unpaid time the job requires. If the result is below the rate for your age — £12.71 an hour at 21 and over from April 2026, £10.85 at 18 to 20, £8.00 under 18 — the difference multiplied by the hours is the shortfall for that period. The checker at the top of this page runs exactly that calculation, including arrears.",
   },
+  {
+    question: "At what age do you start getting the minimum wage?",
+    answer:
+      "From school leaving age — in England, the last Friday in June of the school year in which you turn 16. Before that there is no legal minimum hourly rate. From school leaving age the under-18 rate applies (£8.00 an hour from April 2026, the same rate at 16 and 17), then £10.85 at 18 to 20, and the National Living Wage of £12.71 at 21 and over. An 18-year-old working 37.5 hours a week must therefore be paid at least £406.88 a week — £1,763.13 a month — before tax. Each higher rate starts from the first pay reference period that begins after the birthday, not mid-period.",
+  }
 ];
 
 // Weekly and monthly pay at the April 2026 rates, by hours
