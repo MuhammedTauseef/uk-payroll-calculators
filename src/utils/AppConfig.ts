@@ -137,6 +137,12 @@ export const AppConfig = {
       icon: "🏖️",
       flag: "🇬🇧",
     },
+    {
+      href: "/52-week-holiday-pay-calculator",
+      label: "52 Week Holiday Pay",
+      icon: "🗓️",
+      flag: "🇬🇧",
+    },
     { href: "/40k-after-tax-uk", label: "Take-Home Pay", icon: "💰", flag: "🇬🇧" },
     {
       href: "/take-home-pay-calculator",

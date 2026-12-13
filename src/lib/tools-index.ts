@@ -161,6 +161,7 @@ export const CATEGORY_BY_HREF: Record<string, string> = {
   "/attachment-of-earnings-calculator": "Pay & Salary",
   "/salary-after-tax-30000": "Pay & Salary",
   "/auto-enrolment-calculator": "Pay & Salary",
+  "/52-week-holiday-pay-calculator": "Pay & Salary",
 };
 
 /**
@@ -180,6 +181,7 @@ export const RELATED_BY_HREF: Record<string, string[]> = {
   "/attachment-of-earnings-calculator": ["/payslip-calculator", "/council-tax-calculator", "/take-home-pay-calculator", "/cms-calculator"],
   "/salary-after-tax-30000": ["/take-home-pay-calculator", "/auto-enrolment-calculator", "/student-loan-repayment-calculator", "/monthly-salary-calculator", "/40k-after-tax-uk"],
   "/auto-enrolment-calculator": ["/salary-after-tax-30000", "/salary-sacrifice-calculator", "/employer-cost-calculator", "/pension-drawdown-calculator", "/take-home-pay-calculator"],
+  "/52-week-holiday-pay-calculator": ["/holiday-pay-calculator", "/annual-leave-calculator", "/pro-rata-holiday-calculator", "/term-time-pay-calculator", "/overtime-calculator"],
   "/salary-sacrifice-car-calculator": [
     "/salary-sacrifice-calculator",
     "/p11d-calculator",
@@ -918,6 +920,7 @@ const KEYWORDS_BY_HREF: Record<string, string> = {
   "/attachment-of-earnings-calculator": "attachment of earnings calculator council tax deduction court order dea protected earnings",
   "/salary-after-tax-30000": "salary after tax 30000 30k after tax take home pay 30000 monthly",
   "/auto-enrolment-calculator": "auto enrolment calculator workplace pension minimum contributions qualifying earnings employer employee",
+  "/52-week-holiday-pay-calculator": "52 week holiday pay calculator reference period average weekly pay nil pay weeks 104 weeks irregular hours part year 12.07 rolled up excel",
   "/council-tax-calculator": "council tax calculator council tax bands band d single person discount council tax bill monthly second home premium challenge band",
   "/personal-contract-purchase-calculator": "personal contract purchase calculator pcp calculator pcp car finance balloon payment gmfv hp vs pcp excess mileage voluntary termination",
   "/student-loan-repayment-calculator": "student loan repayment plan 1 plan 2 plan 5 postgraduate",
@@ -1372,6 +1375,7 @@ export const CARD_COPY_BY_HREF: Record<string, ToolCardCopy> = {
   "/attachment-of-earnings-calculator": { title: "Attachment of Earnings Calculator UK", description: "Council tax, court order and DEA deductions from pay — the right table for each system, with cliff-edge warnings.", audience: "Three different systems share one name; this tool keeps them apart.", linkText: "Open the attachment of earnings calculator →" },
   "/salary-after-tax-30000": { title: "£30,000 Salary After Tax UK", description: "Take-home pay on £30,000 for 2026/27: tax, National Insurance, pension and student loan variants, Scotland compared.", audience: "Explains why calculators disagree by a pound or two.", linkText: "Open the £30,000 after tax calculator →" },
   "/auto-enrolment-calculator": { title: "Auto Enrolment Calculator UK", description: "Workplace pension minimum contributions on qualifying earnings — employer and employee cost, eligibility and opt-out exchange.", audience: "Effective percentage of full salary shown, not just the headline 8%.", linkText: "Open the auto enrolment calculator →" },
+  "/52-week-holiday-pay-calculator": { title: "52 Week Holiday Pay Calculator UK", description: "Paste weekly pay for the 52-week reference period average — nil-pay, SSP-only and statutory-leave weeks skipped, 104-week cap applied.", audience: "Workings shown week by week: paid weeks used, weeks skipped, how far back it looked.", linkText: "Open the 52 week holiday pay calculator →" },
   "/council-tax-calculator": {
     title: "Council Tax Calculator UK",
     description: "Your council tax bill by band and nation for 2026/27 — single-person and disabled discounts, second-home and empty-home premiums, 10 or 12 instalments, and the bill as a share of your take-home pay.",
