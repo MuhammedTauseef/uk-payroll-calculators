@@ -12,8 +12,8 @@ import RelatedCalculators from "@/components/RelatedCalculators";
 
 export const metadata: Metadata = pageMetadata(
   "/annual-leave-calculator",
-  "Annual Leave Calculator",
-  "Free annual leave calculator: holiday entitlement for full-time, part-time and irregular-hours workers — 5.6 weeks a year and the 12.07% accrual method.",
+  "Annual Leave Calculator — UK Holiday Entitlement",
+  "Free annual leave calculator: UK holiday entitlement in days and hours — full-time, part-time and irregular hours, 5.6 weeks, carry-over and booking rules.",
 );
 
 const linkClass =
@@ -132,6 +132,36 @@ const FAQS: { question: string; answer: string }[] = [
   {
     question: "What happens to my holiday when I leave a job?",
     answer: `Leave is worked out to your last day, in twelfths. Holiday you have built up but not taken must be paid in your final pay — paying for statutory leave instead of taking it is only allowed when a job ends. Leave on 30 June in a January-to-December leave year on a five-day week and you have accrued 28 × 6/12 = ${LEAVER_ACCRUED_DAYS} days; if you had taken ${LEAVER_TAKEN_DAYS}, the remaining ${LEAVER_OWED_DAYS} days are paid. The mirror image also applies: if you have taken more than you had accrued, your employer can take the excess back out of your final pay — but only if your contract or a written agreement says they can.`,
+  },
+  {
+    question: "Can I carry unused holiday into next year if I just did not book it?",
+    answer:
+      "Only if your contract or a relevant agreement allows it, and on a 28-day entitlement the most that can carry over this way is 8 days — the 1.6 weeks above the four-week core. If you have 10 days left and your contract allows the maximum, you carry 8 and lose 2, unless sickness, family leave or your employer's failure to give you a chance to take it applies instead.",
+  },
+  {
+    question: "Does holiday build up on maternity leave, and can I carry it over?",
+    answer:
+      "Yes. Holiday keeps building up through maternity, paternity, adoption and shared parental leave, and the leave year itself does not move. Untaken leave from family-related leave can be carried into the next leave year — it is not capped at 8 days. On a five-day week, taking 4 days before maternity leave leaves 28 − 4 = 24 days to carry over or take after you return.",
+  },
+  {
+    question: "What if I am ill during booked holiday?",
+    answer:
+      "You can take those days as sick leave instead of holiday, if you report the sickness under your employer's normal procedure. Book 10 days, fall ill for 3 of the working days, and 3 days go back into your holiday balance — 7 days of holiday used, with sick-pay rules applying to the 3. Holiday also keeps building up while you are off sick, however long the absence lasts.",
+  },
+  {
+    question: "Can my employer refuse my holiday dates or make me take a Christmas shutdown?",
+    answer:
+      "Your employer can refuse particular dates — for example at busy periods — but cannot refuse your leave altogether, and must give notice of at least the length of the leave plus 1 day. They can also tell you to take leave, such as a Christmas shutdown, with notice of at least twice the length of the leave. Your own request needs notice of at least twice the leave plus 1 day, unless your contract sets different rules: for 5 days off, that is 11 days' notice from you, 6 days for a refusal, and at least 10 days for a shutdown.",
+  },
+  {
+    question: "I work 3 days a week and never Mondays — do I miss bank holidays?",
+    answer:
+      "Your total is still 16.8 days, because the entitlement is 5.6 of your own weeks. The pro-rata share of 8 bank holidays on a 3-day week is 8 × 3 ÷ 5 = 4.8 days. A Monday-to-Wednesday worker with 6 bank holidays on their working days has 16.8 − 6 = 10.8 days left to book; a Wednesday-to-Friday worker with 2 has 14.8 days to book. Same total, different bookable balance — and an employer cannot make you use entitlement for a bank holiday that falls on your non-working day.",
+  },
+  {
+    question: "My hours dropped mid-year — is my holiday recalculated for the whole year?",
+    answer:
+      "No. The year is split at the date your hours changed, and holiday already accrued stands. Work 40 hours a week for 3 months, then 20 hours a week for 9 months, and the entitlement is (40 × 5.6 × 3/12) + (20 × 5.6 × 9/12) = 56 + 84 = 140 hours. Recalculating the whole year at 20 hours would wrongly give 112 hours.",
   },
 ];
 
@@ -461,6 +491,141 @@ export default function AnnualLeaveCalculatorPage() {
 
       <section className="space-y-3">
         <h2 className="text-xl font-semibold text-slate-900 dark:text-slate-50">
+          Carrying holiday over into the next leave year
+        </h2>
+        <p className="max-w-2xl text-base leading-relaxed text-slate-700 dark:text-slate-300">
+          Unused statutory holiday is not automatically lost, and it
+          cannot simply be paid off while you stay in the job — the
+          reason it was not taken decides what carries over. Your
+          contract sets the ordinary rule: on a 28-day entitlement,
+          at most 8 days can carry over by agreement, because that
+          is the 1.6 weeks above the four-week core. A 3-day worker
+          on 16.8 days can carry at most 1.6 × 3 = 4.8 days this
+          way. The exceptions below override the contract.
+        </p>
+        <div className="overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm">
+          <table className="w-full text-left text-sm table-stack">
+            <thead>
+              <tr className="border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800">
+                <th className="px-4 py-2 font-semibold text-slate-700 dark:text-slate-300">Reason leave was not taken</th>
+                <th className="px-4 py-2 font-semibold text-slate-700 dark:text-slate-300">What carries over</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+              <tr><td className="px-4 py-2">Simply not booked</td><td className="px-4 py-2">Only what the contract or agreement allows — maximum 8 of 28 days</td></tr>
+              <tr><td className="px-4 py-2">Too sick to take it</td><td className="px-4 py-2">Up to 20 of 28 days on regular hours, up to 28 days on irregular or part-year hours; Acas puts the use-by limit at 18 months from the end of the leave year it accrued in</td></tr>
+              <tr><td className="px-4 py-2">Maternity, paternity, adoption or shared parental leave</td><td className="px-4 py-2">The untaken leave, into the next leave year — no 8-day cap</td></tr>
+              <tr><td className="px-4 py-2">No reasonable chance to take it, or never told it would be lost</td><td className="px-4 py-2">The untaken entitlement carries over rather than being forfeited</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p className="max-w-2xl text-base leading-relaxed text-slate-700 dark:text-slate-300">
+          Holiday keeps building up during sick leave and family
+          leave at the same 5.6-week rate, and bank holidays that
+          sit inside your entitlement build up too. If you fall ill
+          just before or during booked holiday, you can take those
+          days as sick leave instead — report it the normal way —
+          and your employer cannot force you to use annual leave
+          while you are eligible for sick leave. From 6 April 2026
+          employers must also keep annual-leave and holiday-pay
+          records for at least 6 years, so the balance should
+          always be checkable against a record.
+        </p>
+      </section>
+
+      <section className="space-y-3">
+        <h2 className="text-xl font-semibold text-slate-900 dark:text-slate-50">
+          Booking holiday: notice, refusals and shutdowns
+        </h2>
+        <p className="max-w-2xl text-base leading-relaxed text-slate-700 dark:text-slate-300">
+          The leave year is the 12 months your entitlement runs
+          over — often 1 January to 31 December or 1 April to 31
+          March. If the contract does not state it, the leave year
+          starts on the first day of the job. Unless the contract
+          sets its own booking rules, GOV.UK&apos;s default notice
+          periods are:
+        </p>
+        <div className="overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm">
+          <table className="w-full text-left text-sm table-stack">
+            <thead>
+              <tr className="border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800">
+                <th className="px-4 py-2 font-semibold text-slate-700 dark:text-slate-300">Situation</th>
+                <th className="px-4 py-2 font-semibold text-slate-700 dark:text-slate-300">Notice</th>
+                <th className="px-4 py-2 font-semibold text-slate-700 dark:text-slate-300">For 5 days of leave</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+              <tr><td className="px-4 py-2">You request leave</td><td className="px-4 py-2">At least twice the leave, plus 1 day</td><td className="px-4 py-2">11 days</td></tr>
+              <tr><td className="px-4 py-2">Employer refuses or cancels dates</td><td className="px-4 py-2">At least the length of the leave, plus 1 day</td><td className="px-4 py-2">6 days</td></tr>
+              <tr><td className="px-4 py-2">Employer requires leave (shutdown, bank holidays)</td><td className="px-4 py-2">At least twice the leave</td><td className="px-4 py-2">10 days</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p className="max-w-2xl text-base leading-relaxed text-slate-700 dark:text-slate-300">
+          An employer can refuse particular dates and restrict
+          busy periods, but cannot refuse your leave altogether.
+          The pay for the days you do take is a separate sum: the{" "}
+          <Link href="/holiday-pay-calculator" className={linkClass}>
+            holiday pay calculator
+          </Link>{" "}
+          prices a week of leave, and the{" "}
+          <Link href="/52-week-holiday-pay-calculator" className={linkClass}>
+            52-week reference period calculator
+          </Link>{" "}
+          works out average pay where earnings vary.
+        </p>
+      </section>
+
+      <section className="space-y-3">
+        <h2 className="text-xl font-semibold text-slate-900 dark:text-slate-50">
+          Part-time bank holidays, compressed hours and shifts
+        </h2>
+        <p className="max-w-2xl text-base leading-relaxed text-slate-700 dark:text-slate-300">
+          Where bank holidays sit inside the 5.6 weeks, a
+          part-time worker&apos;s fair share of 8 bank holidays
+          (England and Wales) is pro rata — 8 × days worked ÷ 5 —
+          so the bookable balance does not depend on whether
+          Mondays are a working day:
+        </p>
+        <div className="overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm">
+          <table className="w-full text-left text-sm table-stack">
+            <thead>
+              <tr className="border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800">
+                <th className="px-4 py-2 font-semibold text-slate-700 dark:text-slate-300">Days a week</th>
+                <th className="px-4 py-2 font-semibold text-slate-700 dark:text-slate-300">Bank-holiday share</th>
+                <th className="px-4 py-2 font-semibold text-slate-700 dark:text-slate-300">Other leave</th>
+                <th className="px-4 py-2 font-semibold text-slate-700 dark:text-slate-300">Total</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+              <tr><td className="px-4 py-2">5 days</td><td className="px-4 py-2">8 days</td><td className="px-4 py-2">20 days</td><td className="px-4 py-2">28 days</td></tr>
+              <tr><td className="px-4 py-2">4 days</td><td className="px-4 py-2">6.4 days</td><td className="px-4 py-2">16 days</td><td className="px-4 py-2">22.4 days</td></tr>
+              <tr><td className="px-4 py-2">3 days</td><td className="px-4 py-2">4.8 days</td><td className="px-4 py-2">12 days</td><td className="px-4 py-2">16.8 days</td></tr>
+              <tr><td className="px-4 py-2">2.5 days</td><td className="px-4 py-2">4 days</td><td className="px-4 py-2">10 days</td><td className="px-4 py-2">14 days</td></tr>
+              <tr><td className="px-4 py-2">1 day</td><td className="px-4 py-2">1.6 days</td><td className="px-4 py-2">4 days</td><td className="px-4 py-2">5.6 days</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p className="max-w-2xl text-base leading-relaxed text-slate-700 dark:text-slate-300">
+          Compressed hours and shift rotas are fairest counted in
+          hours. A 37.5-hour week squeezed into 4 days is 9.375
+          hours a day, and 22.4 days × 9.375 = 210 hours of leave —
+          exactly the same as a 5-day colleague on 37.5 hours. A
+          4-on, 4-off rota of 12-hour shifts averages 3.5 shifts a
+          week, so entitlement is 3.5 × 5.6 = 19.6 shifts, or
+          235.2 hours. If your hours change mid-year, the year
+          splits at the change date: 40 hours a week for 3 months
+          then 20 hours for 9 months gives 56 + 84 = 140 hours,
+          not the 112 hours a whole year at the new pattern would
+          suggest. Extra days for long service sit on top of all
+          this only if the contract gives them — there is no
+          statutory right to them, and a part-time share is pro
+          rata like everything else.
+        </p>
+      </section>
+
+      <section className="space-y-3">
+        <h2 className="text-xl font-semibold text-slate-900 dark:text-slate-50">
           Rules used by this calculator
         </h2>
         <div className="overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm">
@@ -552,7 +717,7 @@ export default function AnnualLeaveCalculatorPage() {
           .
         </p>
         <p className="text-sm text-slate-500 dark:text-slate-400">
-          Leave rules checked against GOV.UK on 9 November 2026. This
+          Leave rules checked against GOV.UK and Acas on 13 December 2026. This
           calculator covers the statutory minimum; your contract may
           give more, and Scotland, Wales and Northern Ireland set the
           same 5.6-week floor under the same Regulations.

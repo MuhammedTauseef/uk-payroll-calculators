@@ -142,6 +142,21 @@ const FAQS: { question: string; answer: string }[] = [
     answer:
       "For term-time staff it usually changes nothing, because leave is built into the paid-weeks calculation rather than booked day by day, and most bank holidays fall in school closures anyway. Where a contract gives a specific bank-holiday entitlement on top, a bank holiday on a non-working day normally earns a pro-rata day in lieu — the contract or local agreement (for example the NJC Green Book) is what governs, so check that wording first.",
   },
+  {
+    question: "Why does my contract say 44.65 paid weeks, not 43.71?",
+    answer:
+      "Because many school support contracts follow the NJC Green Book, which gives more leave than the statutory minimum — 33 days for a full-time worker (23 days plus 8 public holidays and 2 extra-statutory days), rising after five years. On 39 working weeks that produces about 44.65 paid weeks, or about 45.25 after five years, instead of the 43.71 paid weeks the statutory 5.6 weeks produces. This calculator works out the statutory floor; if your contract states a higher paid-weeks figure, your pay is higher than the figure here — on a £24,000 full-time salary, 44.65 paid weeks is about £20,551 a year against £20,117.09 at the statutory minimum.",
+  },
+  {
+    question: "What happens to term-time pay if I start or leave mid-year?",
+    answer:
+      "The twelve equal instalments are reconciled against the weeks actually worked and the holiday they attracted. Start part-way through the year and you are paid for the share of the annual figure that matches your time in post; leave mid-year and payroll compares what you have been paid in instalments with what you had earned by your last day, then adjusts the final pay up or down. The exact method varies by employer, so ask payroll for the written calculation — the figures to check are your working weeks, paid weeks and how many instalments you received.",
+  },
+  {
+    question: "How do I work out my hourly rate from monthly term-time pay?",
+    answer:
+      "There are two different hourly rates, and mixing them up causes most arguments. Your contractual hourly rate is the full-time salary divided by full-time hours over the year: £24,000 ÷ (52.143 × 37.5) = £12.27 an hour. Your pay per hour actually worked is higher, because holiday pay is spread into the same instalments: £20,117.09 ÷ (39 × 37.5) = £13.76 per worked hour. The contractual rate is the one to compare with the minimum wage and with colleagues' pay scales.",
+  },
 ];
 
 const faqJsonLd = {
@@ -564,6 +579,51 @@ export default function TermTimePayCalculatorPage() {
           Pro rata means exactly this scaling: pay in proportion to the fraction of the full-time job you work. For term-time staff the fraction has two parts — weeks and hours — and a payslip that only shows one of them is where most queries start. The <Link href="/pro-rata-salary-calculator" className={linkClass}>pro-rata salary calculator</Link> handles the hours side for year-round part-time work; this page adds the term-weeks side on top.
         </p>
 
+      </section>
+
+
+      <section className="space-y-3">
+        <h2 className="text-xl font-semibold text-slate-900 dark:text-slate-50">
+          Statutory floor or Green Book paid weeks?
+        </h2>
+        <p className={bodyClass}>
+          This calculator is built on the statutory minimum: 5.6 weeks of leave, which turns 39 working weeks into 43.71 paid weeks. Many school and council support-staff contracts go further. Under the NJC Green Book, a full-time worker gets 33 days of leave — 23 days plus 8 public holidays and 2 extra-statutory days — rising to 36 days after five years of service. Run through the same paid-weeks construction, that is about 44.65 paid weeks on a 39-week contract, and about 45.25 paid weeks after five years. Academies may follow the Green Book or set their own terms, so the contract figure always governs.
+        </p>
+        <div className="overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm">
+          <table className="w-full text-left text-sm table-stack">
+            <thead>
+              <tr className="border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800">
+                <th className="px-4 py-2 font-semibold text-slate-700 dark:text-slate-300">Basis (39 working weeks)</th>
+                <th className="px-4 py-2 font-semibold text-slate-700 dark:text-slate-300">Paid weeks</th>
+                <th className="px-4 py-2 font-semibold text-slate-700 dark:text-slate-300">Pay on £24,000 FTE</th>
+                <th className="px-4 py-2 font-semibold text-slate-700 dark:text-slate-300">Per month</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+              <tr><td className="px-4 py-2">Statutory minimum (5.6 weeks) — this calculator</td><td className="px-4 py-2">43.71</td><td className="px-4 py-2">£20,117.09</td><td className="px-4 py-2">£1,676.42</td></tr>
+              <tr><td className="px-4 py-2">Green Book, under 5 years (33 days)</td><td className="px-4 py-2">about 44.65</td><td className="px-4 py-2">about £20,551</td><td className="px-4 py-2">about £1,713</td></tr>
+              <tr><td className="px-4 py-2">Green Book, 5+ years (36 days)</td><td className="px-4 py-2">about 45.25</td><td className="px-4 py-2">about £20,827</td><td className="px-4 py-2">about £1,736</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p className={bodyClass}>
+          So if an offer letter quotes 44.65 paid weeks and this page gives a lower figure, the offer is not wrong — it is more generous than the legal floor. The check that matters is the other way round: a figure below the statutory line for your weeks and hours is an underpayment, whatever the contract calls it. One paid week on a £24,000 full-time salary is worth £24,000 ÷ 52.143 = £460.27 a year, which is the size of the error when a week goes missing from the calculation.
+        </p>
+      </section>
+
+      <section className="space-y-3">
+        <h2 className="text-xl font-semibold text-slate-900 dark:text-slate-50">
+          Starting or leaving mid-year, and checking your contract
+        </h2>
+        <p className={bodyClass}>
+          Equal monthly instalments only balance out over a full year in post. Start in January and your first year is a share of the annual figure, not the whole of it — a common reason a first payslip looks short against the salary in the advert. Leave mid-year and payroll reconciles the instalments already paid against the working weeks done plus the holiday they attracted, adjusting final pay either way. Methods differ between employers, and this is where over- and under-payments happen, so ask for the written calculation rather than accepting a single unexplained figure.
+        </p>
+        <p className={bodyClass}>
+          Five figures on the contract or offer letter decide everything, and they are worth checking before you sign: the full-time-equivalent salary (or NJC spinal point), the full-time hours it is based on, your contracted hours, your working weeks (38, 39 or 40 — INSET days are the usual difference), and the paid weeks the salary is built from. If the paid weeks are missing, ask for them: they are the difference between the statutory floor and a Green Book contract, worth roughly £430 a year on the £24,000 example above. Tax, National Insurance and pension are then worked out on the actual monthly instalment, not the full-time salary — the <Link href="/monthly-salary-calculator" className={linkClass}>monthly salary calculator</Link> shows the take-home side, and the <Link href="/minimum-wage-calculator" className={linkClass}>minimum wage checker</Link> tests the contractual hourly rate against the legal floor.
+        </p>
+        <p className={bodyClass}>
+          Two hourly rates hide inside every term-time salary. The contractual rate — £24,000 ÷ (52.143 × 37.5) = £12.27 — is the rate on the pay scale. The pay per hour actually worked — £20,117.09 ÷ (39 × 37.5) = £13.76 — is higher because paid holiday is spread through the same instalments. Comparing the second figure with a colleague&apos;s contractual rate, or with the minimum wage, gives a false sense of security. Scotland follows its own local-government terms and Northern Ireland has not adopted the 12.07% part-year accrual reform, so contracts there can be built differently — the weeks and paid weeks on your own contract remain the figures that count.
+        </p>
       </section>
 
       <section className="space-y-4">

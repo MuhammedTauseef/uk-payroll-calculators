@@ -60,6 +60,26 @@ const FAQS: { question: string; answer: string }[] = [
     answer:
       "At the April 2026 National Living Wage of £12.71, 37.5 hours a week is £476.63 a week, £2,065.38 a month and £24,784.50 a year before tax. At the 18-to-20 rate of £10.85 it is £406.88 a week and £21,157.50 a year. From April 2027, when the rate rises to £13.21, the same 37.5 hours becomes £495.38 a week and £25,759.50 a year.",
   },
+  {
+    question: "I turn 21 mid-month — when does the higher rate start?",
+    answer:
+      "From the first pay reference period that starts after your birthday, not from the birthday itself. The same timing applies when rates rise on 1 April and when an apprentice finishes the first year of their apprenticeship at 19 or over: a monthly-paid worker who turns 21 on the 15th stays on the 18-to-20 rate for that month, and the £12.71 rate applies from the next pay period. Each pay reference period — never longer than a calendar month — must pass the test on its own; a good year cannot average out a bad month.",
+  },
+  {
+    question: "Does my overtime premium count towards the minimum wage?",
+    answer:
+      "Only the basic-rate part counts. Work 37.5 hours at £12.50 plus 5 overtime hours at time-and-a-half (£18.75) and the gross pay is £562.50, which looks like £13.24 an hour over 42.5 hours. But the £6.25-an-hour premium is stripped out of the check, leaving counted pay of £531.25 — £12.50 an hour, below the £12.71 floor. The week is short by 42.5 × £12.71 − £531.25 = £8.93, despite the overtime.",
+  },
+  {
+    question: "I am paid per item — how does the minimum wage work?",
+    answer:
+      "Piece or output work is paid either at the hourly minimum for every hour, or at a fair piece rate. The fair rate divides the average hourly output by 1.2, then divides the hourly minimum by that number: if the average worker picks 24kg an hour, 24 ÷ 1.2 = 20, and £12.71 ÷ 20 = 64p per kilo, rounded up to the nearest penny. The employer must give you written notice of the fair rate before it applies — without that notice, you are entitled to the hourly rate for the hours worked.",
+  },
+  {
+    question: "Does holiday pay count in the minimum wage check?",
+    answer:
+      "For hourly-paid work, holiday pay and holiday hours are both taken out of the check, so a generous holiday payment cannot mask an underpaid working rate. Work 120 hours at £12.00 (£1,440) and take 40 hours of holiday paid at £15 (£600), and the payslip total of £2,040 over 160 hours looks like £12.75 an hour — a pass. The real check is £1,440 ÷ 120 = £12.00, which is £85.20 short of the 120 × £12.71 = £1,525.20 minimum. The exception is payment in lieu for holiday never taken, which stays in the pay that counts.",
+  },
 ];
 
 // Weekly and monthly pay at the April 2026 rates, by hours
@@ -400,7 +420,9 @@ export default function MinimumWageCalculatorPage() {
           at work” (tips never count towards the minimum wage).
           Last verified: 29 November 2026; the rates, the
           accommodation offset and the tips rule were re-verified
-          against GOV.UK on 4 December 2026.
+          against GOV.UK on 4 December 2026, and the pay-period,
+          overtime-premium, holiday-pay and piece-rate rules
+          against GOV.UK and HMRC guidance on 13 December 2026.
         </p>
       </section>
 
@@ -411,6 +433,30 @@ export default function MinimumWageCalculatorPage() {
         </p>
         <p className={bodyClass}>
           It is also just above the voluntary real Living Wage: £13.45 an hour across the UK and £14.80 in London for 2025–26 (Living Wage Foundation, announced 22 October 2025). The real Living Wage is not law — accredited employers choose to pay it — while the National Living Wage is the legal floor every employer must meet. So £13.50 beats the legal minimum everywhere, beats the real Living Wage outside London by 5p, and falls £1.30 short of it in London. Rates checked 11 December 2026; the <Link href="/take-home-pay-calculator" className={linkClass}>take-home pay calculator</Link> turns any of these hourly rates into monthly pay after tax and National Insurance.
+        </p>
+      </section>
+
+
+      <section className="space-y-3">
+        <h2 className={h2Class}>Each pay period must pass on its own</h2>
+        <p className={bodyClass}>
+          The minimum wage is tested over a pay reference period — the period your pay covers, never longer than a calendar month — and every period must pass by itself. A year that averages out fine still contains an unlawful month if unpaid extra hours dragged that month below the floor. The same period logic sets when a higher rate begins: turning 21, the 1 April rate rise, and the end of an apprentice&apos;s first year all take effect from the first pay reference period that starts after the change, not mid-period. Records matter here too: employers must keep minimum-wage records for at least 6 years, and the burden of proving compliance sits with the employer.
+        </p>
+        <p className={bodyClass}>
+          For salaried staff the monthly check runs off basic annual hours. A salary of £2,100 a month for 160 basic hours is £13.13 an hour, against a floor of 160 × £12.71 = £2,033.60 — headroom of £66.40, which is also the most salary sacrifice that pay can absorb. From April 2027 the announced £13.21 rate lifts the floor for the same hours to £2,113.60, so the same £2,100 salary falls £13.60 a month short without anything changing. Pay that passes today can fail in April; the checker above runs both rate sets so the gap shows up before it becomes arrears.
+        </p>
+      </section>
+
+      <section className="space-y-3">
+        <h2 className={h2Class}>Overtime premiums and holiday pay can hide a shortfall</h2>
+        <p className={bodyClass}>
+          Two payments make an underpaid rate look legal on a payslip. The first is the overtime premium: only the basic-rate part of overtime pay counts in the check. A week of 37.5 hours at £12.50 plus 5 hours at time-and-a-half grosses £562.50, but counted pay is £531.25 once the premium is removed — £12.50 an hour, £8.93 short of the £540.18 minimum for 42.5 hours. The <Link href="/overtime-calculator" className={linkClass}>overtime calculator</Link> prices the premium itself; this page tests whether the basic rate underneath it is lawful.
+        </p>
+        <p className={bodyClass}>
+          The second is holiday pay. For hourly-paid work, holiday pay and holiday hours both come out of the calculation: 120 hours worked at £12.00 plus 40 hours of holiday at £15 totals £2,040, an apparent £12.75 an hour, but the lawful check is £1,440 ÷ 120 = £12.00 — £85.20 short. Entitlement and pay are separate questions, which is why the <Link href="/annual-leave-calculator" className={linkClass}>annual leave calculator</Link> counts the days while this checker tests the rate. Piece-rate work has its own version of the same protection: a fair piece rate (average output divided by 1.2, then the hourly minimum divided by that figure — 64p a kilo on GOV.UK&apos;s 24kg-an-hour example), notified in writing, or the hourly rate applies instead.
+        </p>
+        <p className={bodyClass}>
+          Not everyone is covered. Genuinely self-employed people running their own business, company directors, volunteers and students on a work placement of up to a year sit outside the minimum wage — but the label on the contract is not what decides it, the real working arrangement is. Arrears, when they are owed, are worked out at today&apos;s rate for the age band at the time, not the rate in force when the underpayment happened, and HMRC can add a penalty of up to 200% of the arrears, capped at £20,000 per worker. Employers who find and declare an error themselves, and pay the arrears in full, generally avoid both the penalty and public naming — one more reason the employer view in the checker shows the full cost of putting it right early.
         </p>
       </section>
 
