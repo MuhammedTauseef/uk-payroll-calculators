@@ -162,6 +162,9 @@ export const CATEGORY_BY_HREF: Record<string, string> = {
   "/salary-after-tax-30000": "Pay & Salary",
   "/auto-enrolment-calculator": "Pay & Salary",
   "/52-week-holiday-pay-calculator": "Pay & Salary",
+  "/salary-overpayment-repayment-calculator": "Pay & Salary",
+  "/paid-twice-in-one-month-tax-calculator": "Tax & HMRC",
+  "/week-53-payroll-calculator": "Business Tools",
 };
 
 /**
@@ -182,6 +185,9 @@ export const RELATED_BY_HREF: Record<string, string[]> = {
   "/salary-after-tax-30000": ["/take-home-pay-calculator", "/auto-enrolment-calculator", "/student-loan-repayment-calculator", "/monthly-salary-calculator", "/40k-after-tax-uk"],
   "/auto-enrolment-calculator": ["/salary-after-tax-30000", "/salary-sacrifice-calculator", "/employer-cost-calculator", "/pension-drawdown-calculator", "/take-home-pay-calculator"],
   "/52-week-holiday-pay-calculator": ["/holiday-pay-calculator", "/annual-leave-calculator", "/pro-rata-holiday-calculator", "/term-time-pay-calculator", "/overtime-calculator"],
+  "/salary-overpayment-repayment-calculator": ["/payslip-calculator", "/take-home-pay-calculator", "/student-loan-repayment-calculator", "/salary-sacrifice-calculator", "/minimum-wage-calculator"],
+  "/paid-twice-in-one-month-tax-calculator": ["/payslip-calculator", "/take-home-pay-calculator", "/hmrc-tax-code-checker", "/second-job-tax-calculator", "/student-loan-repayment-calculator"],
+  "/week-53-payroll-calculator": ["/payroll-cut-off-date-calculator", "/employer-national-insurance-calculator", "/payslip-generator", "/take-home-pay-calculator", "/student-loan-repayment-calculator"],
   "/salary-sacrifice-car-calculator": [
     "/salary-sacrifice-calculator",
     "/p11d-calculator",
@@ -921,6 +927,9 @@ const KEYWORDS_BY_HREF: Record<string, string> = {
   "/salary-after-tax-30000": "salary after tax 30000 30k after tax take home pay 30000 monthly",
   "/auto-enrolment-calculator": "auto enrolment calculator workplace pension minimum contributions qualifying earnings employer employee",
   "/52-week-holiday-pay-calculator": "52 week holiday pay calculator reference period average weekly pay nil pay weeks 104 weeks irregular hours part year 12.07 rolled up excel",
+  "/salary-overpayment-repayment-calculator": "salary overpayment repayment calculator overpaid wages gross or net repay overpayment nhs overpayment repayment plan letter deduct final pay",
+  "/paid-twice-in-one-month-tax-calculator": "paid twice in one month tax calculator double pay tax spike refund next payslip universal credit two paydays emergency code",
+  "/week-53-payroll-calculator": "week 53 payroll calculator week 54 week 56 extra payday 2026 2027 monday payday tax still to pay cwg2",
   "/council-tax-calculator": "council tax calculator council tax bands band d single person discount council tax bill monthly second home premium challenge band",
   "/personal-contract-purchase-calculator": "personal contract purchase calculator pcp calculator pcp car finance balloon payment gmfv hp vs pcp excess mileage voluntary termination",
   "/student-loan-repayment-calculator": "student loan repayment plan 1 plan 2 plan 5 postgraduate",
@@ -1376,6 +1385,9 @@ export const CARD_COPY_BY_HREF: Record<string, ToolCardCopy> = {
   "/salary-after-tax-30000": { title: "£30,000 Salary After Tax UK", description: "Take-home pay on £30,000 for 2026/27: tax, National Insurance, pension and student loan variants, Scotland compared.", audience: "Explains why calculators disagree by a pound or two.", linkText: "Open the £30,000 after tax calculator →" },
   "/auto-enrolment-calculator": { title: "Auto Enrolment Calculator UK", description: "Workplace pension minimum contributions on qualifying earnings — employer and employee cost, eligibility and opt-out exchange.", audience: "Effective percentage of full salary shown, not just the headline 8%.", linkText: "Open the auto enrolment calculator →" },
   "/52-week-holiday-pay-calculator": { title: "52 Week Holiday Pay Calculator UK", description: "Paste weekly pay for the 52-week reference period average — nil-pay, SSP-only and statutory-leave weeks skipped, 104-week cap applied.", audience: "Workings shown week by week: paid weeks used, weeks skipped, how far back it looked.", linkText: "Open the 52 week holiday pay calculator →" },
+  "/salary-overpayment-repayment-calculator": { title: "Salary Overpayment Repayment Calculator UK", description: "The net cash you actually received from a gross overpayment, a checker for the amount payroll is demanding, and an affordable repayment plan with a copy-ready letter.", audience: "Gross or net settled with the deduction split shown line by line.", linkText: "Open the salary overpayment calculator →" },
+  "/paid-twice-in-one-month-tax-calculator": { title: "Paid Twice in One Month Tax Calculator UK", description: "The tax spike in a double-pay month, the lower tax or refund on the next payment, and the National Insurance and student loan effects that do not reverse.", audience: "Cumulative PAYE worked from your tax month, not a rule of thumb.", linkText: "Open the paid twice tax calculator →" },
+  "/week-53-payroll-calculator": { title: "Week 53 Payroll Calculator UK 2026/27", description: "Week 53, 54 and 56 tax, National Insurance, student loan and take-home pay for the extra payday, plus the tax still to pay for the year.", audience: "The CWG2 one-period method with every working line shown.", linkText: "Open the week 53 payroll calculator →" },
   "/council-tax-calculator": {
     title: "Council Tax Calculator UK",
     description: "Your council tax bill by band and nation for 2026/27 — single-person and disabled discounts, second-home and empty-home premiums, 10 or 12 instalments, and the bill as a share of your take-home pay.",

@@ -143,6 +143,24 @@ export const AppConfig = {
       icon: "🗓️",
       flag: "🇬🇧",
     },
+    {
+      href: "/salary-overpayment-repayment-calculator",
+      label: "Salary Overpayment Repayment",
+      icon: "↩️",
+      flag: "🇬🇧",
+    },
+    {
+      href: "/paid-twice-in-one-month-tax-calculator",
+      label: "Paid Twice in One Month Tax",
+      icon: "✌️",
+      flag: "🇬🇧",
+    },
+    {
+      href: "/week-53-payroll-calculator",
+      label: "Week 53 Payroll",
+      icon: "📅",
+      flag: "🇬🇧",
+    },
     { href: "/40k-after-tax-uk", label: "Take-Home Pay", icon: "💰", flag: "🇬🇧" },
     {
       href: "/take-home-pay-calculator",
