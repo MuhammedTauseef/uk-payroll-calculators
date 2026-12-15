@@ -5,8 +5,8 @@ import { PAYE_RATES_LABEL, RATES_LAST_VERIFIED } from "@/lib/rates";
 
 export const metadata: Metadata = pageMetadata(
   "/best-hr-software-for-small-business-uk",
-  "Best HR Software for Small Business UK",
-  "Breathe HR, PeopleHR, Sage HR, Ciphr and Xero Payroll compared for UK small businesses — who each one suits, what it costs, and how to choose.",
+  "Best HR Software for Small Business UK — Prices Compared (December 2026)",
+  "Breathe HR, PeopleHR (from £4/employee/month), Sage HR (from £5), Ciphr and Xero Payroll compared for UK small businesses — December 2026 prices, who each suits, and how to choose.",
 );
 
 interface Product {
@@ -81,6 +81,14 @@ const PRODUCTS: Product[] = [
   },
 ];
 
+const PRICES: Record<string, string> = {
+  "Breathe HR": "Per-employee pricing by headcount band — confirm on the provider site",
+  "PeopleHR": "From £4 per employee/month (Starter); £6.25 Core, £9.25 Pro, £11 Elite+ — checked November 2026",
+  "Sage HR": "From £5 per employee/month — checked December 2026",
+  "Ciphr": "Quote-based — confirm on the provider site",
+  "Xero Payroll": "Per-employee payroll pricing by plan — confirm on the provider site",
+};
+
 const FAQS: { question: string; answer: string }[] = [
   {
     question: "How much does HR software cost a small business in the UK?",
@@ -106,6 +114,16 @@ const FAQS: { question: string; answer: string }[] = [
     question: "Is my employee data safe in cloud HR software?",
     answer:
       "The established UK providers store data under UK GDPR with encryption, access controls and audit trails, and act as your data processor — you remain the data controller. Before signing up, check where data is hosted, who can access it, and how you get your data back if you leave. A reputable provider answers all three plainly.",
+  },
+  {
+    question: "What is the most commonly used HR software for small businesses?",
+    answer:
+      "There is no single winner — small UK employers split by need. Breathe HR is the common first step for very small teams, PeopleHR is widely used where published per-employee pricing and growth features matter, and Sage HR is common where payroll already runs on Sage. The most commonly used tool in your sector matters less than fit: holiday and absence recording, documents, and a price that stays sane as headcount grows.",
+  },
+  {
+    question: "Is there free HR software for a small business?",
+    answer:
+      "Free tiers exist but are usually capped at a handful of employees or stripped of absence and document features, and several well-known free plans have been withdrawn or limited in recent years. For most employers the honest comparison is a low per-employee price — PeopleHR from £4 and Sage HR from £5 per employee per month at our last checks — against the admin hours saved. If a free plan fits your headcount today, check what it costs at double the team before building your records inside it.",
   },
 ];
 
@@ -158,6 +176,9 @@ export default function BestHrSoftwarePage() {
                 <th className="px-4 py-2 font-semibold text-slate-700 dark:text-slate-300">
                   Standout point
                 </th>
+                <th className="px-4 py-2 font-semibold text-slate-700 dark:text-slate-300">
+                  UK price (sourced, dated)
+                </th>
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
@@ -168,6 +189,7 @@ export default function BestHrSoftwarePage() {
                   </td>
                   <td className="px-4 py-2">{p.bestFor}</td>
                   <td className="px-4 py-2">{p.standout}</td>
+                  <td className="px-4 py-2">{PRICES[p.name] ?? "Confirm on the provider site"}</td>
                 </tr>
               ))}
             </tbody>
@@ -223,6 +245,24 @@ export default function BestHrSoftwarePage() {
           — the numbers HR software will be tracking for you.
         </p>
         <p className="max-w-2xl text-base leading-relaxed text-slate-700 dark:text-slate-300">
+          Two jobs deserve their own shortlists. If sickness absence is the
+          pain — Bradford Factor triggers, fit notes and SSP tracking — see
+          our{" "}
+          <Link href="/sickness-absence-management-software" className="font-semibold text-brand-700 dark:text-brand-300 underline decoration-brand-300 underline-offset-2 hover:text-brand-800 dark:hover:text-brand-300">
+            sickness absence management software guide
+          </Link>
+          . Accountancy practices choosing between practice HR and client
+          bureau software should start with{" "}
+          <Link href="/hr-software-for-accountants" className="font-semibold text-brand-700 dark:text-brand-300 underline decoration-brand-300 underline-offset-2 hover:text-brand-800 dark:hover:text-brand-300">
+            HR software for accountants
+          </Link>
+          , and shift-based employers planning hours from demand can use the{" "}
+          <Link href="/labour-forecasting-calculator" className="font-semibold text-brand-700 dark:text-brand-300 underline decoration-brand-300 underline-offset-2 hover:text-brand-800 dark:hover:text-brand-300">
+            labour forecasting calculator
+          </Link>
+          .
+        </p>
+        <p className="max-w-2xl text-base leading-relaxed text-slate-700 dark:text-slate-300">
           Want the deeper version of this shortlist — full prices, plan
           limits and headcount cost comparisons? Read our in-depth guide
           to the{" "}
@@ -243,7 +283,7 @@ export default function BestHrSoftwarePage() {
         <p className="max-w-2xl text-base leading-relaxed text-slate-700 dark:text-slate-300">
           UK Payroll Calculators is a free calculator site for UK employers
           and employees. This guide is based on each provider&apos;s own
-          published product and pricing pages, checked in November 2026;
+          published product and pricing pages, checked in November–December 2026 as dated in the table;
           prices and features change, so confirm them on the
           provider&apos;s site before you buy. We may earn a commission
           from some providers if you sign up after visiting them — it never
