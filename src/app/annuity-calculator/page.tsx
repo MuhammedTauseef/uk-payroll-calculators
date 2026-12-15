@@ -1056,6 +1056,25 @@ export default function AnnuityCalculatorPage() {
         </div>
       </section>
 
+      <section className="space-y-3">
+        <h2 className="text-xl font-semibold text-slate-900 dark:text-slate-50">
+          The rates behind this calculator
+        </h2>
+        <p className={bodyClass}>
+          Every figure above comes from our{" "}
+          <Link href="/annuity-rate-table" className={linkClass}>
+            annuity rate table for December 2026
+          </Link>
+          , printed age by age with its sources and dates. If
+          locking in for life feels final, the{" "}
+          <Link href="/fixed-term-annuity-comparison" className={linkClass}>
+            fixed term annuity comparison
+          </Link>{" "}
+          sets a guaranteed term income, with money back at the end,
+          against these lifetime rates.
+        </p>
+      </section>
+
       <RelatedCalculators href="/annuity-calculator" />
       <RelatedGuides
         guides={[

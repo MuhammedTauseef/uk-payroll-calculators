@@ -1,0 +1,408 @@
+import type { Metadata } from "next";
+import { pageMetadata } from "@/utils/metadata";
+import Link from "next/link";
+import { calculateFixedTermAnnuity } from "@/lib/fixed-term-annuity";
+import { AppConfig } from "@/utils/AppConfig";
+import SubscribeBox from "@/components/SubscribeBox";
+import ReviewCard from "@/components/ReviewCard";
+import ShareButtons from "@/components/ShareButtons";
+import RelatedCalculators from "@/components/RelatedCalculators";
+import RelatedGuides from "@/components/RelatedGuides";
+
+export const metadata: Metadata = pageMetadata(
+  "/fixed-term-annuity-comparison",
+  "Fixed Term Annuity Comparison UK — December 2026",
+  "Fixed term annuity comparison UK: guaranteed income and maturity value compared term by term and against a lifetime annuity on December 2026 rates, with the model printed.",
+);
+
+const gbp = new Intl.NumberFormat("en-GB", {
+  style: "currency",
+  currency: "GBP",
+  maximumFractionDigits: 0,
+});
+
+const bodyClass =
+  "max-w-2xl text-base leading-relaxed text-slate-700 dark:text-slate-300";
+const linkClass =
+  "font-semibold text-brand-700 dark:text-brand-300 underline decoration-brand-300 underline-offset-2 hover:text-brand-800 dark:hover:text-brand-300";
+const tableWrapClass =
+  "overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm";
+const thClass = "px-4 py-2 font-semibold text-slate-700 dark:text-slate-300";
+const tdClass = "px-4 py-2";
+
+// Every figure on this page is computed by the same function the
+// fixed-term calculator runs, so the comparison can never disagree
+// with the calculator. Lifetime figures use the site's December
+// 2026 anchored rate table (Hargreaves Lansdown best-buy examples
+// generated 10 December 2026; MoneyHelper data correct at
+// 14 December 2026 topped at £8,187 a year per £100,000 at 65).
+const BASE = { pot: 100000, taxFreePercent: 25, age: 65, interestPercent: 4.5 };
+
+const TERM_ROWS = [3, 5, 10, 15, 20, 25].map((termYears) => ({
+  termYears,
+  half: calculateFixedTermAnnuity({ ...BASE, termYears, maturityPercent: 50 }),
+  none: calculateFixedTermAnnuity({ ...BASE, termYears, maturityPercent: 0 }),
+}));
+
+const MATURITY_ROWS = [0, 25, 50, 75, 100].map((maturityPercent) => ({
+  maturityPercent,
+  result: calculateFixedTermAnnuity({ ...BASE, termYears: 10, maturityPercent }),
+}));
+
+const EXAMPLE = calculateFixedTermAnnuity({
+  ...BASE,
+  termYears: 10,
+  maturityPercent: 50,
+});
+
+const FAQS: { question: string; answer: string }[] = [
+  {
+    question: "How do you compare fixed term annuities in the UK?",
+    answer:
+      "Compare three numbers together, never the income alone: the guaranteed income, the guaranteed maturity value, and the term. A higher income with no maturity value and a lower income with half the money back can be the same product priced two ways. No UK provider publishes a fixed-term rate table — checked in December 2026 — so an honest comparison models the trade-off openly, as this page does, and then tests it against real open-market quotes for your own pot, age and health.",
+  },
+  {
+    question: "Which fixed term annuity pays the most?",
+    answer:
+      "The one with no maturity value pays the most income, because nothing is held back for the end of the term. On this page's model — £75,000 used at 65 after 25% tax-free cash from a £100,000 pot, 10-year term, assumed 4.5% a year — 0% maturity pays about £9,478 a year and nothing back, 50% maturity pays about £6,427 a year plus £37,500 back, and 100% maturity pays about £3,375 a year plus the full £75,000 back. Most income is not the same as best value: the maturity value is what buys your next decision.",
+  },
+  {
+    question: "Is a fixed term annuity better than a lifetime annuity?",
+    answer:
+      "They insure different risks. A lifetime annuity insures living a long time: on December 2026 rates, £75,000 at 65 buys about £6,132 a year for life, however long that is, with normally nothing left at the end. A fixed term insures the next few years and keeps the decision open, with a guaranteed maturity value to choose again with at an older age, when lifetime rates are higher and a health change may qualify you for an enhanced rate. Certainty for life points to lifetime; flexibility and a second decision point to fixed term.",
+  },
+  {
+    question: "What term length is best for a fixed term annuity?",
+    answer:
+      "The term should match the job. Short terms of 3 to 5 years suit bridging to State Pension age or to a planned lifetime decision. Ten years is the common middle ground. Terms of 20 to 25 years pay a higher income in the model but lock a usually level income in for decades, so inflation does more damage, and the maturity decision arrives very late. The comparison table above shows the same £75,000 over every term so the trade is visible before any quote.",
+  },
+  {
+    question: "Can I compare fixed term annuity rates online?",
+    answer:
+      "Not from a published table, because none exists in the UK: MoneyHelper, Standard Life, Legal & General and Age Partnership describe fixed-term annuities but publish no comparison rates, checked in December 2026. Anyone showing a precise fixed-term rate table without a quote is inventing it. The honest route is a transparent model for the shape of the answer — income against maturity value against term — followed by open-market quotes, where health, postcode and death-benefit choices move the real figure.",
+  },
+];
+
+const faqJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: FAQS.map((f) => ({
+    "@type": "Question",
+    name: f.question,
+    acceptedAnswer: { "@type": "Answer", text: f.answer },
+  })),
+};
+
+export default function FixedTermAnnuityComparisonPage() {
+  return (
+    <div className="space-y-10">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+      />
+
+      <section className="space-y-3">
+        <h1 className="text-3xl font-bold tracking-tight text-slate-900 dark:text-slate-50 sm:text-4xl">
+          Fixed Term Annuity Comparison UK
+        </h1>
+        <p className={bodyClass}>
+          On a £100,000 pension pot at 65, after 25% tax-free cash,
+          a 10-year fixed-term annuity with half the money guaranteed
+          back pays an estimated {gbp.format(EXAMPLE.annualIncome)} a
+          year, then {gbp.format(EXAMPLE.maturityValue)} at 75. The
+          same £75,000 buys about{" "}
+          {gbp.format(EXAMPLE.lifetimeAnnualIncome)} a year for life
+          on December 2026 lifetime rates. Run your own pot through
+          our{" "}
+          <Link href="/fixed-term-annuity-calculator" className={linkClass}>
+            fixed term annuity calculator
+          </Link>{" "}
+          to see your version of that trade.
+        </p>
+        <p className={bodyClass}>
+          PayrollCalc — UK Payroll Calculators — is a free library
+          of UK pay, tax and pension calculators published by
+          Muhammad Tauseef. This comparison prints its model and its
+          sources instead of hiding them, because no UK provider
+          publishes a fixed-term rate table to copy.
+        </p>
+        <p className="text-sm text-slate-500 dark:text-slate-400">
+          By Muhammad Tauseef, CEO, PayrollCalc · Lifetime comparison
+          rates verified 15 December 2026 against the published
+          tables named below.
+        </p>
+      </section>
+
+      <section className="space-y-3">
+        <h2 className="text-xl font-semibold text-slate-900 dark:text-slate-50">
+          The comparison that matters: income, maturity value, term
+        </h2>
+        <p className={bodyClass}>
+          A fixed-term annuity is two guarantees priced as one: an
+          income for a set number of years, and a lump sum — the
+          maturity value — at the end. Comparing incomes alone is
+          how buyers get misled, because the highest income simply
+          means nothing is held back. The table below holds the pot
+          still — £75,000 used at 65, the amount left from £100,000
+          after the usual 25% tax-free cash — and varies only the
+          term, at two maturity choices.
+        </p>
+        <div className={tableWrapClass}>
+          <div className="overflow-x-auto">
+            <table className="w-full min-w-[620px] text-left text-sm">
+              <thead>
+                <tr className="border-b border-slate-200 dark:border-slate-800">
+                  <th className={thClass}>Term</th>
+                  <th className={thClass}>Income, 50% maturity</th>
+                  <th className={thClass}>Back at the end</th>
+                  <th className={thClass}>Income, 0% maturity</th>
+                  <th className={thClass}>Age at maturity</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+                {TERM_ROWS.map((row) => (
+                  <tr key={row.termYears}>
+                    <td className={tdClass}>{row.termYears} years</td>
+                    <td className={tdClass}>
+                      {gbp.format(row.half.annualIncome)} a year
+                    </td>
+                    <td className={tdClass}>
+                      {gbp.format(row.half.maturityValue)}
+                    </td>
+                    <td className={tdClass}>
+                      {gbp.format(row.none.annualIncome)} a year
+                    </td>
+                    <td className={tdClass}>{row.half.ageAtMaturity}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <p className={bodyClass}>
+          Read the two income columns together. Over 10 years, giving
+          up the {gbp.format(EXAMPLE.maturityValue)} maturity value
+          buys roughly £3,000 a year more income — and leaves nothing
+          to decide with at 75. Over 25 years the gap widens further,
+          but so does the inflation damage to a level income: our{" "}
+          <Link href="/uk-inflation-calculator" className={linkClass}>
+            UK inflation calculator
+          </Link>{" "}
+          shows what a fixed payment is worth after a decade or two.
+          The lifetime alternative for the same money is on the{" "}
+          <Link href="/annuity-rate-table" className={linkClass}>
+            annuity rate table
+          </Link>
+          , age by age.
+        </p>
+      </section>
+
+      <section className="space-y-3">
+        <h2 className="text-xl font-semibold text-slate-900 dark:text-slate-50">
+          Maturity value: the dial that moves the income
+        </h2>
+        <p className={bodyClass}>
+          Hold the term at 10 years and turn only the maturity dial,
+          and the whole product reveals itself. Every extra pound
+          guaranteed back at the end is a pound that cannot pay
+          income during the term.
+        </p>
+        <div className={tableWrapClass}>
+          <div className="overflow-x-auto">
+            <table className="w-full min-w-[560px] text-left text-sm">
+              <thead>
+                <tr className="border-b border-slate-200 dark:border-slate-800">
+                  <th className={thClass}>Maturity value</th>
+                  <th className={thClass}>Income for 10 years</th>
+                  <th className={thClass}>Back at 75</th>
+                  <th className={thClass}>Total back over the term</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+                {MATURITY_ROWS.map((row) => (
+                  <tr key={row.maturityPercent}>
+                    <td className={tdClass}>{row.maturityPercent}%</td>
+                    <td className={tdClass}>
+                      {gbp.format(row.result.annualIncome)} a year
+                    </td>
+                    <td className={tdClass}>
+                      {gbp.format(row.result.maturityValue)}
+                    </td>
+                    <td className={tdClass}>
+                      {gbp.format(row.result.totalBack)}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <p className={bodyClass}>
+          Most buyers land in the middle for a reason: a maturity
+          value large enough to buy a meaningful lifetime annuity
+          later, without starving the income now. What that later
+          annuity might pay is exactly what our{" "}
+          <Link href="/annuity-calculator" className={linkClass}>
+            pension annuity calculator
+          </Link>{" "}
+          estimates at older ages — try the maturity value at 75 and
+          compare it with buying lifetime income today.
+        </p>
+      </section>
+
+      <section className="space-y-3">
+        <h2 className="text-xl font-semibold text-slate-900 dark:text-slate-50">
+          Fixed term against the alternatives
+        </h2>
+        <p className={bodyClass}>
+          Against a lifetime annuity, the fixed term trades
+          certainty for a second decision. Lifetime income on
+          December 2026 rates — Hargreaves Lansdown best-buy examples
+          generated 10 December 2026 put a healthy 65-year-old at
+          £8,176 a year per £100,000, and MoneyHelper data correct at
+          14 December 2026 topped at £8,187 — never stops, but
+          normally leaves nothing. The fixed term stops on schedule
+          and hands the maturity value back. Our{" "}
+          <Link href="/annuity-quote-calculator" className={linkClass}>
+            annuity quote calculator
+          </Link>{" "}
+          prices the lifetime side with joint life, rising payments
+          and a health uplift, so the comparison uses your shape of
+          annuity, not a generic one.
+        </p>
+        <p className={bodyClass}>
+          Against drawdown, the trade reverses: drawdown keeps
+          everything flexible and invested, with no guarantee at
+          all. The{" "}
+          <Link href="/pension-drawdown-calculator" className={linkClass}>
+            pension drawdown calculator
+          </Link>{" "}
+          shows how long the same pot lasts at a chosen withdrawal —
+          the honest counterpoint to a guaranteed fixed-term income.
+          Many retirees split the difference: a fixed term covering
+          essential spending, drawdown for the rest. And one product
+          sits outside this comparison entirely: the care fees plan
+          priced on our{" "}
+          <Link
+            href="/immediate-needs-annuity-calculator"
+            className={linkClass}
+          >
+            immediate needs annuity calculator
+          </Link>
+          , bought when care is actually needed.
+        </p>
+        <p className={bodyClass}>
+          Before comparing anything, make sure the pot itself is
+          complete — a lost pension from an old job changes every
+          figure above. PensionHunter&apos;s{" "}
+          <a
+            href="https://pensionhunter.ai/pension-checker?partner=payrollcalc&utm_source=partner-payrollcalc&utm_medium=referral&utm_campaign=affiliate"
+            className={linkClass}
+            rel="sponsored nofollow"
+          >
+            pension checker
+          </a>{" "}
+          traces lost pensions. Still building the pot? The{" "}
+          <Link href="/salary-sacrifice-calculator" className={linkClass}>
+            salary sacrifice calculator
+          </Link>{" "}
+          shows how much extra pension a sacrificed salary buys
+          before any annuity decision arrives, and the{" "}
+          <Link href="/income-tax-bands" className={linkClass}>
+            income tax bands guide
+          </Link>{" "}
+          shows where annuity income lands once it starts.
+        </p>
+      </section>
+
+      <section className="space-y-3">
+        <h2 className="text-xl font-semibold text-slate-900 dark:text-slate-50">
+          How this comparison is built
+        </h2>
+        <p className={bodyClass}>
+          No UK provider publishes fixed-term annuity comparison
+          rates — MoneyHelper, Standard Life, Legal &amp; General and
+          Age Partnership describe the product but publish no
+          fixed-term table, checked in December 2026. So this page
+          models the pricing the way it is actually done: the amount
+          used equals the present value of the guaranteed income
+          plus the present value of the guaranteed maturity value,
+          solved for income at an assumed 4.5% a year. That
+          assumption sits below the roughly 5.6% 15-year gilt yield
+          recorded in late October 2026, because a provider prices
+          in expenses, capital costs and margin. In the calculator
+          you can move the assumption between 2% and 6% and watch
+          every figure move — that range is the honest shape of the
+          answer until a provider quotes your own case.
+        </p>
+        <p className={bodyClass}>
+          The lifetime figures are anchored differently: published
+          December 2026 best-buy tables, named above with their
+          dates. Tax follows the usual pension rules — annuity
+          income taxed as earnings through PAYE, tax-free cash
+          normally up to 25% subject to the £268,275 Lump Sum
+          Allowance, and the maturity value staying inside the
+          pension until withdrawn. For provider-by-provider lifetime
+          detail, our{" "}
+          <Link
+            href="/blog/pension-annuity-comparison-uk"
+            className={linkClass}
+          >
+            pension annuity comparison guide
+          </Link>{" "}
+          walks the open market properly.
+        </p>
+      </section>
+
+      <section className="space-y-4">
+        <h2 className="text-xl font-semibold text-slate-900 dark:text-slate-50">
+          Frequently asked questions
+        </h2>
+        <div className="space-y-4">
+          {FAQS.map((f) => (
+            <div
+              key={f.question}
+              className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 shadow-sm"
+            >
+              <h3 className="text-base font-semibold text-slate-900 dark:text-slate-50">
+                {f.question}
+              </h3>
+              <p className="mt-1 max-w-2xl text-base leading-relaxed text-slate-700 dark:text-slate-300">
+                {f.answer}
+              </p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="space-y-3">
+        <h2 className="text-xl font-semibold text-slate-900 dark:text-slate-50">
+          Your next step
+        </h2>
+        <p className={bodyClass}>
+          Put your own pot, term and maturity value into the{" "}
+          <Link href="/fixed-term-annuity-calculator" className={linkClass}>
+            fixed term annuity calculator
+          </Link>{" "}
+          — it is the next page, and it turns this comparison into
+          your numbers in seconds.
+        </p>
+      </section>
+
+      <RelatedCalculators href="/fixed-term-annuity-comparison" />
+      <RelatedGuides
+        guides={[
+          {
+            href: "/blog/pension-annuity-comparison-uk",
+            title: "Pension Annuity Comparison UK",
+            description:
+              "Our full guide to comparing annuity providers and options — what changes the quote, and how to shop the open market properly.",
+          },
+        ]}
+      />
+      <ShareButtons />
+      <ReviewCard />
+      <SubscribeBox />
+    </div>
+  );
+}

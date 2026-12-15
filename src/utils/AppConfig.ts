@@ -96,6 +96,8 @@ export const AppConfig = {
     { href: "/annuity-quote-calculator", label: "Annuity Quote Calculator", icon: "📈", flag: "🇬🇧" },
     { href: "/immediate-needs-annuity-calculator", label: "Immediate Needs Annuity Calculator", icon: "🏥", flag: "🇬🇧" },
     { href: "/fixed-term-annuity-calculator", label: "Fixed Term Annuity Calculator", icon: "⏳", flag: "🇬🇧" },
+    { href: "/fixed-term-annuity-comparison", label: "Fixed Term Annuity Comparison", icon: "⚖️", flag: "🇬🇧" },
+    { href: "/annuity-rate-table", label: "Annuity Rate Table", icon: "📋", flag: "🇬🇧" },
     {
       href: "/paternity-pay-calculator",
       label: "Paternity Pay",

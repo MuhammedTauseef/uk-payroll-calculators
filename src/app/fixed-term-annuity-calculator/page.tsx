@@ -448,7 +448,16 @@ export default function FixedTermAnnuityCalculatorPage() {
           </Link>{" "}
           to see the lifetime income side by side — that single
           comparison, with your real numbers, is the decision this
-          page exists to make clear.
+          page exists to make clear. Term by term and maturity by
+          maturity, the same trade is laid out in our{" "}
+          <Link href="/fixed-term-annuity-comparison" className={linkClass}>
+            fixed term annuity comparison
+          </Link>
+          , and the lifetime side sits in the{" "}
+          <Link href="/annuity-rate-table" className={linkClass}>
+            annuity rate table
+          </Link>
+          .
         </p>
       </section>
 

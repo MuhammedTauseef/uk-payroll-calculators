@@ -1,0 +1,352 @@
+import type { Metadata } from "next";
+import { pageMetadata } from "@/utils/metadata";
+import Link from "next/link";
+import {
+  annuityRatePer100k,
+  ANNUITY_RATE_ANCHORS,
+} from "@/lib/annuity";
+import { AppConfig } from "@/utils/AppConfig";
+import SubscribeBox from "@/components/SubscribeBox";
+import ReviewCard from "@/components/ReviewCard";
+import ShareButtons from "@/components/ShareButtons";
+import RelatedCalculators from "@/components/RelatedCalculators";
+import RelatedGuides from "@/components/RelatedGuides";
+
+export const metadata: Metadata = pageMetadata(
+  "/annuity-rate-table",
+  "Annuity Rate Table UK — December 2026 Rates by Age",
+  "UK annuity rate table for December 2026: income per £100,000 at 55 to 75, single and joint life, level, rising and RPI-linked, from dated published best-buy tables.",
+);
+
+const gbp = new Intl.NumberFormat("en-GB", {
+  style: "currency",
+  currency: "GBP",
+  maximumFractionDigits: 0,
+});
+
+const bodyClass =
+  "max-w-2xl text-base leading-relaxed text-slate-700 dark:text-slate-300";
+const linkClass =
+  "font-semibold text-brand-700 dark:text-brand-300 underline decoration-brand-300 underline-offset-2 hover:text-brand-800 dark:hover:text-brand-300";
+const tableWrapClass =
+  "overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm";
+const thClass = "px-4 py-2 font-semibold text-slate-700 dark:text-slate-300";
+const tdClass = "px-4 py-2";
+
+// The table is printed from the same anchored rates the annuity
+// calculator runs, so the two can never disagree. Anchors:
+// Hargreaves Lansdown best-buy examples generated 10 December 2026
+// (age 60 £7,406, age 65 £8,176, age 70 £8,916 per £100,000, single
+// life, level); MoneyHelper data correct at 14 December 2026 ranged
+// £6,751 to £8,187 at 65; Retirement Line best standard rate at 65
+// was £8,560 on 1 December 2026. Option columns apply the typical
+// market relationships recorded in src/lib/annuity.ts.
+const AGE_ROWS = ANNUITY_RATE_ANCHORS.map(({ age, per100k }) => ({
+  age,
+  singleLevel: per100k,
+  jointLevel: annuityRatePer100k({
+    age,
+    jointLife: true,
+    escalation: "level",
+    guaranteeYears: 0,
+  }),
+  singleRising3: annuityRatePer100k({
+    age,
+    jointLife: false,
+    escalation: "fixed3",
+    guaranteeYears: 0,
+  }),
+  singleRpi: annuityRatePer100k({
+    age,
+    jointLife: false,
+    escalation: "rpi",
+    guaranteeYears: 0,
+  }),
+}));
+
+const FAQS: { question: string; answer: string }[] = [
+  {
+    question: "What are current annuity rates in the UK?",
+    answer:
+      "In December 2026 a healthy 65-year-old buying a single-life, level annuity with £100,000 gets about £8,176 a year on Hargreaves Lansdown best-buy examples generated 10 December 2026. MoneyHelper data correct at 14 December 2026 put the provider range at 65 between £6,751 and £8,187 a year, and Retirement Line's best standard rate at 65 was £8,560 on 1 December 2026. That spread is why shopping the open market matters: the worst quote pays roughly a fifth less than the best for the same pot.",
+  },
+  {
+    question: "How much annuity income does £100,000 buy at 65?",
+    answer:
+      "About £8,176 a year single life and level on December 2026 best-buy examples — but that is £100,000 actually used to buy the annuity. If the £100,000 is your whole pot and you take the usual 25% tax-free cash first, £75,000 buys the annuity and the income is about £6,132 a year, plus £25,000 tax-free in hand. Joint life, rising payments and guarantee periods all start lower, as the table above shows.",
+  },
+  {
+    question: "Do annuity rates rise with age?",
+    answer:
+      "Yes, steeply. On this table the single-life level income per £100,000 rises from £7,217 at 55 to £7,406 at 60, £8,176 at 65, £8,916 at 70 and £10,699 at 75, because the provider expects to pay for fewer years. Waiting is not free money, though: every year waited is a year of income not received, and rates themselves move with gilt yields, so a later purchase can coincide with lower rates.",
+  },
+  {
+    question: "What is the best annuity rate available?",
+    answer:
+      "The highest published standard figure found for December 2026 is Retirement Line's £8,560 a year per £100,000 at 65, recorded 1 December 2026, ahead of the £8,187 MoneyHelper best correct at 14 December and Hargreaves Lansdown's £8,176 generated 10 December. Enhanced annuities for smokers and people with health conditions pay more again — Hargreaves Lansdown's December examples put a smoker at £8,684 — which is why disclosing health honestly is worth money, not a risk.",
+  },
+  {
+    question: "How often do annuity rates change?",
+    answer:
+      "Constantly, because they are priced from gilt yields. The 15-year gilt yield was about 5.6% in late October 2026, which is why rates sit near their best levels in over a decade. A table like this one is a dated snapshot — December 2026, sources named — and a real quote is only fixed when a provider issues it, usually guaranteed for a limited window. This page is re-checked against published best-buy tables and re-anchored when it drifts.",
+  },
+];
+
+const faqJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: FAQS.map((f) => ({
+    "@type": "Question",
+    name: f.question,
+    acceptedAnswer: { "@type": "Answer", text: f.answer },
+  })),
+};
+
+export default function AnnuityRateTablePage() {
+  return (
+    <div className="space-y-10">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+      />
+
+      <section className="space-y-3">
+        <h1 className="text-3xl font-bold tracking-tight text-slate-900 dark:text-slate-50 sm:text-4xl">
+          Annuity Rate Table UK — December 2026
+        </h1>
+        <p className={bodyClass}>
+          In December 2026, £100,000 buys a healthy 65-year-old
+          about £8,176 a year for life, single life and level —
+          Hargreaves Lansdown best-buy examples generated 10
+          December 2026. MoneyHelper data correct at 14 December
+          2026 ranged from £6,751 to £8,187 across providers. Put
+          your own pot and age through our{" "}
+          <Link href="/annuity-calculator" className={linkClass}>
+            pension annuity calculator
+          </Link>{" "}
+          to turn this table into your income.
+        </p>
+        <p className={bodyClass}>
+          PayrollCalc — UK Payroll Calculators — is a free library
+          of UK pay, tax and pension calculators published by
+          Muhammad Tauseef. This table is printed in full, with its
+          sources and dates, because a rate you cannot check is a
+          rate you cannot trust.
+        </p>
+        <p className="text-sm text-slate-500 dark:text-slate-400">
+          By Muhammad Tauseef, CEO, PayrollCalc · Rates verified 15
+          December 2026 against the published tables named below.
+        </p>
+      </section>
+
+      <section className="space-y-3">
+        <h2 className="text-xl font-semibold text-slate-900 dark:text-slate-50">
+          Annuity rates by age: income per £100,000
+        </h2>
+        <p className={bodyClass}>
+          Every figure is the starting yearly income for £100,000
+          used to buy the annuity — after any tax-free cash has been
+          taken. Single life pays only while you live; joint life
+          continues at 50% to a spouse or partner; rising payments
+          start lower and climb.
+        </p>
+        <div className={tableWrapClass}>
+          <div className="overflow-x-auto">
+            <table className="w-full min-w-[640px] text-left text-sm">
+              <thead>
+                <tr className="border-b border-slate-200 dark:border-slate-800">
+                  <th className={thClass}>Age</th>
+                  <th className={thClass}>Single life, level</th>
+                  <th className={thClass}>Joint life, level</th>
+                  <th className={thClass}>Single, rising 3% a year</th>
+                  <th className={thClass}>Single, RPI-linked</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+                {AGE_ROWS.map((row) => (
+                  <tr key={row.age}>
+                    <td className={tdClass}>{row.age}</td>
+                    <td className={tdClass}>{gbp.format(row.singleLevel)}</td>
+                    <td className={tdClass}>{gbp.format(row.jointLevel)}</td>
+                    <td className={tdClass}>
+                      {gbp.format(row.singleRising3)}
+                    </td>
+                    <td className={tdClass}>{gbp.format(row.singleRpi)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <p className={bodyClass}>
+          Two lessons hide in the columns. Age is the biggest lever
+          you control: the same £100,000 pays roughly half as much
+          again at 75 as at 55. And inflation protection is bought,
+          not given — an RPI-linked annuity at 65 starts around
+          £5,631 on Hargreaves Lansdown&apos;s December examples,
+          roughly a third below the level income, in exchange for
+          rising with prices. Our{" "}
+          <Link href="/uk-inflation-calculator" className={linkClass}>
+            UK inflation calculator
+          </Link>{" "}
+          shows what a level income loses over 20 years, which is
+          the other side of that choice.
+        </p>
+      </section>
+
+      <section className="space-y-3">
+        <h2 className="text-xl font-semibold text-slate-900 dark:text-slate-50">
+          What the December 2026 sources actually say
+        </h2>
+        <p className={bodyClass}>
+          Three published tables anchor this page, and they agree
+          closely. Hargreaves Lansdown best-buy examples generated
+          10 December 2026: £7,406 a year per £100,000 at 60,
+          £8,176 at 65 and £8,916 at 70, single life and level, with
+          joint life at £7,616, RPI-linked at £5,631 and a smoker
+          rate of £8,684 at 65. MoneyHelper data, correct at 14
+          December 2026 and reported by Which?, put the provider
+          range at 65 between £6,751 and £8,187. Retirement
+          Line&apos;s best standard rate at 65 was £8,560 on 1
+          December 2026. The table above sits on the Hargreaves
+          Lansdown line — near the top of the MoneyHelper range,
+          deliberately not the single best quote in the market,
+          because most buyers land inside the range rather than on
+          its best line.
+        </p>
+        <p className={bodyClass}>
+          That provider spread is the most valuable number on this
+          page. Between £6,751 and £8,187 is over £1,400 a year,
+          every year, for the same pot and the same person — the
+          difference between accepting a pension provider&apos;s own
+          offer and shopping the open market. Our{" "}
+          <Link
+            href="/blog/pension-annuity-comparison-uk"
+            className={linkClass}
+          >
+            pension annuity comparison guide
+          </Link>{" "}
+          walks through how to collect competing quotes properly,
+          and the{" "}
+          <Link href="/annuity-quote-calculator" className={linkClass}>
+            annuity quote calculator
+          </Link>{" "}
+          estimates your quote after tax, including a health uplift.
+        </p>
+      </section>
+
+      <section className="space-y-3">
+        <h2 className="text-xl font-semibold text-slate-900 dark:text-slate-50">
+          Reading the table without fooling yourself
+        </h2>
+        <p className={bodyClass}>
+          First, the £100,000 is the amount annuitised, not the
+          whole pot. Take the usual 25% tax-free cash from a
+          £100,000 pot and £75,000 buys the annuity: about £6,132 a
+          year at 65 on these rates, with £25,000 tax-free in hand.
+          Tax-free cash is capped across all your pensions by the
+          £268,275 Lump Sum Allowance, and annuity income is taxed
+          as earnings — the{" "}
+          <Link href="/income-tax-bands" className={linkClass}>
+            income tax bands guide
+          </Link>{" "}
+          shows where it lands.
+        </p>
+        <p className={bodyClass}>
+          Second, health pays. Enhanced annuities price in smoking,
+          medication, weight and diagnosed conditions, and the
+          December smoker example above — £8,684 against £8,176
+          standard — is only the mildest version. Third, this table
+          is lifetime income only. If locking in for life feels
+          final, the{" "}
+          <Link href="/fixed-term-annuity-comparison" className={linkClass}>
+            fixed term annuity comparison
+          </Link>{" "}
+          sets guaranteed income for a set term, with money back at
+          the end, against these lifetime rates; and the{" "}
+          <Link href="/pension-drawdown-calculator" className={linkClass}>
+            pension drawdown calculator
+          </Link>{" "}
+          shows the flexible, unguaranteed alternative. Care fees
+          are a different product again, priced on the{" "}
+          <Link
+            href="/immediate-needs-annuity-calculator"
+            className={linkClass}
+          >
+            immediate needs annuity calculator
+          </Link>
+          .
+        </p>
+        <p className={bodyClass}>
+          Finally, make sure the pot is complete before pricing it.
+          PensionHunter&apos;s{" "}
+          <a
+            href="https://pensionhunter.ai/pension-checker?partner=payrollcalc&utm_source=partner-payrollcalc&utm_medium=referral&utm_campaign=affiliate"
+            className={linkClass}
+            rel="sponsored nofollow"
+          >
+            pension checker
+          </a>{" "}
+          traces lost pensions from old jobs — a found pot moves you
+          to a different row of this table. Still contributing? The{" "}
+          <Link href="/salary-sacrifice-calculator" className={linkClass}>
+            salary sacrifice calculator
+          </Link>{" "}
+          shows how much extra pot a sacrificed salary builds before
+          any rate on this page applies to you.
+        </p>
+      </section>
+
+      <section className="space-y-4">
+        <h2 className="text-xl font-semibold text-slate-900 dark:text-slate-50">
+          Frequently asked questions
+        </h2>
+        <div className="space-y-4">
+          {FAQS.map((f) => (
+            <div
+              key={f.question}
+              className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 shadow-sm"
+            >
+              <h3 className="text-base font-semibold text-slate-900 dark:text-slate-50">
+                {f.question}
+              </h3>
+              <p className="mt-1 max-w-2xl text-base leading-relaxed text-slate-700 dark:text-slate-300">
+                {f.answer}
+              </p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="space-y-3">
+        <h2 className="text-xl font-semibold text-slate-900 dark:text-slate-50">
+          Your next step
+        </h2>
+        <p className={bodyClass}>
+          Find your age in the table, then put your real pot through
+          the{" "}
+          <Link href="/annuity-calculator" className={linkClass}>
+            pension annuity calculator
+          </Link>{" "}
+          — it is the next page, and it converts these rates into
+          your monthly income after tax-free cash.
+        </p>
+      </section>
+
+      <RelatedCalculators href="/annuity-rate-table" />
+      <RelatedGuides
+        guides={[
+          {
+            href: "/blog/pension-annuity-comparison-uk",
+            title: "Pension Annuity Comparison UK",
+            description:
+              "Our full guide to comparing annuity providers and options — what changes the quote, and how to shop the open market properly.",
+          },
+        ]}
+      />
+      <ShareButtons />
+      <ReviewCard />
+      <SubscribeBox />
+    </div>
+  );
+}
