@@ -886,6 +886,40 @@ export default function PayrollCutOffDateCalculatorPage() {
 
       <section className="space-y-4">
         <h2 className="text-xl font-semibold text-slate-900 dark:text-slate-50">
+          What are the payroll cut-off dates for 2026?
+        </h2>
+        <p className="max-w-2xl text-base leading-relaxed text-slate-700 dark:text-slate-300">
+          There is no single set of UK payroll cut-off dates for 2026, because
+          each employer sets its own cut-off around its pay date. A monthly
+          payroll paid on the last working day usually closes 3–7 working
+          days earlier, and bank holidays pull that date back further: for a
+          pay run paid on Thursday 31 December 2026, for example, the
+          calculator above puts the cut-off on Tuesday 22 December 2026 once
+          Christmas Day and Boxing Day are counted. Enter your own pay date
+          and cut-off rule in the calculator above and it prints the cut-off,
+          BACS submission and pay dates for your next twelve pay runs, so you
+          can publish the whole calendar to staff instead of announcing each
+          month as it comes.
+        </p>
+        <h2 className="text-xl font-semibold text-slate-900 dark:text-slate-50">
+          What is the 10 day rule for payroll?
+        </h2>
+        <p className="max-w-2xl text-base leading-relaxed text-slate-700 dark:text-slate-300">
+          There is no 10 day rule in UK payroll law. The phrase comes from
+          other countries&apos; payroll practice and from some payroll
+          providers whose own submission cut-off falls on the 10th of the
+          month. In the UK the cut-off is an internal deadline each employer
+          sets, normally 3–5 working days before payday, built around the
+          three-working-day BACS cycle: the payment file must reach the bank
+          three working days before payday, and the cut-off sits before that
+          to leave checking time. If your employer or provider quotes a
+          10-day deadline, it is their house rule, not a legal requirement —
+          ask for it in writing with the time of day attached.
+        </p>
+      </section>
+
+      <section className="space-y-4">
+        <h2 className="text-xl font-semibold text-slate-900 dark:text-slate-50">
           Frequently asked questions
         </h2>
         <div className="space-y-4">
