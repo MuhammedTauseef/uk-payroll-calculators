@@ -152,6 +152,7 @@ export const CATEGORY_BY_HREF: Record<string, string> = {
   "/annuity-rate-table": "Money & Finance",
   "/hr-software-for-accountants": "Business Tools",
   "/sickness-absence-management-software": "Business Tools",
+  "/labour-forecasting-calculator": "Business Tools",
   "/cms-calculator": "Family & Baby",
   "/stone-to-kg-converter": "Converters",
   "/kg-to-stone-converter": "Converters",
@@ -732,6 +733,13 @@ export const RELATED_BY_HREF: Record<string, string[]> = {
     "/auto-enrolment-calculator",
     "/payroll-cut-off-date-calculator",
   ],
+  "/labour-forecasting-calculator": [
+    "/employer-cost-calculator",
+    "/employer-national-insurance-calculator",
+    "/holiday-pay-calculator",
+    "/best-hr-software-for-small-business-uk",
+    "/sickness-absence-management-software",
+  ],
   "/sickness-absence-management-software": [
     "/ssp-calculator",
     "/how-much-is-statutory-sick-pay",
@@ -1015,6 +1023,7 @@ const KEYWORDS_BY_HREF: Record<string, string> = {
   "/fixed-term-annuity-comparison": "fixed term annuity comparison compare fixed term annuities fixed term annuity rates short term annuity comparison maturity value comparison",
   "/annuity-rate-table": "annuity rate table annuity rates table best annuity rates uk annuity rates by age pension annuity rates december 2026",
   "/hr-software-for-accountants": "hr software for accountants payroll software for accountants bureau payroll software accountants hr software uk practice management",
+  "/labour-forecasting-calculator": "labour forecasting software labour forecasting calculator forecast labour demand labour cost percentage sales per labour hour staffing forecast uk",
   "/sickness-absence-management-software": "sickness absence management software absence management tool sickness management software bradford factor calculator ssp tracking fit note return to work",
   "/immediate-needs-annuity-calculator": "immediate needs annuity calculator care fees annuity immediate care plan care annuity calculator how much does a care annuity cost paying for care home fees long term care annuity",
   "/payroll-cut-off-date-calculator": "payroll cut off date calculator payroll cutoff date cut off date calculator payroll deadline timesheet deadline pay run dates bacs submission date",
@@ -1425,6 +1434,12 @@ export const CARD_COPY_BY_HREF: Record<string, ToolCardCopy> = {
     description: "Practice HR and client bureau software kept apart — Sage HR, Breathe and PeopleHR for your own team; BrightPay, IRIS and Moneysoft for client payroll, with dated UK prices.",
     audience: "Two shortlists, because the two jobs need different tools.",
     linkText: "Open the accountants HR software guide →",
+  },
+  "/labour-forecasting-calculator": {
+    title: "Labour Forecasting Calculator UK",
+    description: "Forecast sales in, labour hours, staff needed and labour cost percentage out — including UK employer on-costs, with an SME vs enterprise software comparison.",
+    audience: "Plan the rota from demand, not from last week.",
+    linkText: "Open the labour forecasting calculator →",
   },
   "/sickness-absence-management-software": {
     title: "Sickness Absence Management Software UK",

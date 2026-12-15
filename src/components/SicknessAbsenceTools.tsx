@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { calculateSsp } from "@/lib/ssp";
+import { SaveResultButtons } from "@/components/SaveResultButtons";
 
 const gbp = new Intl.NumberFormat("en-GB", {
   style: "currency",
@@ -91,6 +92,16 @@ export function BradfordFactorCalculator() {
           whole point of the formula. Trigger points are set by each
           employer&apos;s own policy; there is no legal Bradford threshold.
         </p>
+        <SaveResultButtons
+          title="Bradford Factor Result"
+          filename="bradford-factor-result"
+          lines={[
+            `Bradford Factor score: ${score.toLocaleString("en-GB")} points`,
+            `${s} separate sickness spells, ${d} total days absent in 52 weeks (S squared x D).`,
+            bradfordBand(score),
+            "Trigger points are set by each employer policy; there is no legal Bradford threshold.",
+          ]}
+        />
       </div>
     </div>
   );
@@ -192,6 +203,16 @@ export function SspCostCalculator() {
           automatically. Contractual sick pay on top of SSP is a separate
           cost — check the employee&apos;s contract.
         </p>
+        <SaveResultButtons
+          title="SSP Cost Result"
+          filename="ssp-cost-result"
+          lines={[
+            `SSP payable: ${gbp.format(result.totalPayable)}`,
+            `Weekly rate ${gbp.format(result.weeklyRate)}, daily rate ${gbp.format(result.dailyRate)} over ${qualifyingDays} qualifying days a week.`,
+            `${result.daysPayable} of ${absentNumber} absent days payable under the April 2026 rules.`,
+            "SSP is the lower of 123.25 pounds a week or 80% of average weekly earnings, from day one, up to 28 weeks.",
+          ]}
+        />
       </div>
     </div>
   );
