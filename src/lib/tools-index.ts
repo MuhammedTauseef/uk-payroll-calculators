@@ -151,6 +151,7 @@ export const CATEGORY_BY_HREF: Record<string, string> = {
   "/fixed-term-annuity-comparison": "Money & Finance",
   "/annuity-rate-table": "Money & Finance",
   "/hr-software-for-accountants": "Business Tools",
+  "/sickness-absence-management-software": "Business Tools",
   "/cms-calculator": "Family & Baby",
   "/stone-to-kg-converter": "Converters",
   "/kg-to-stone-converter": "Converters",
@@ -731,6 +732,13 @@ export const RELATED_BY_HREF: Record<string, string[]> = {
     "/auto-enrolment-calculator",
     "/payroll-cut-off-date-calculator",
   ],
+  "/sickness-absence-management-software": [
+    "/ssp-calculator",
+    "/how-much-is-statutory-sick-pay",
+    "/how-is-ssp-calculated",
+    "/best-hr-software-for-small-business-uk",
+    "/employer-cost-calculator",
+  ],
   "/cms-calculator": [
     "/childcare-calculator",
     "/council-energy-support-finder",
@@ -1007,6 +1015,7 @@ const KEYWORDS_BY_HREF: Record<string, string> = {
   "/fixed-term-annuity-comparison": "fixed term annuity comparison compare fixed term annuities fixed term annuity rates short term annuity comparison maturity value comparison",
   "/annuity-rate-table": "annuity rate table annuity rates table best annuity rates uk annuity rates by age pension annuity rates december 2026",
   "/hr-software-for-accountants": "hr software for accountants payroll software for accountants bureau payroll software accountants hr software uk practice management",
+  "/sickness-absence-management-software": "sickness absence management software absence management tool sickness management software bradford factor calculator ssp tracking fit note return to work",
   "/immediate-needs-annuity-calculator": "immediate needs annuity calculator care fees annuity immediate care plan care annuity calculator how much does a care annuity cost paying for care home fees long term care annuity",
   "/payroll-cut-off-date-calculator": "payroll cut off date calculator payroll cutoff date cut off date calculator payroll deadline timesheet deadline pay run dates bacs submission date",
   "/cms-calculator": "child maintenance service cms child support",
@@ -1416,6 +1425,12 @@ export const CARD_COPY_BY_HREF: Record<string, ToolCardCopy> = {
     description: "Practice HR and client bureau software kept apart — Sage HR, Breathe and PeopleHR for your own team; BrightPay, IRIS and Moneysoft for client payroll, with dated UK prices.",
     audience: "Two shortlists, because the two jobs need different tools.",
     linkText: "Open the accountants HR software guide →",
+  },
+  "/sickness-absence-management-software": {
+    title: "Sickness Absence Management Software UK",
+    description: "Sickness absence software compared for UK employers — Bradford Factor triggers, fit notes, SSP tracking and return-to-work workflow, with free Bradford and SSP calculators.",
+    audience: "Record spells properly, spot patterns early, pay SSP correctly.",
+    linkText: "Open the sickness absence software guide →",
   },
   "/annuity-rate-table": {
     title: "Annuity Rate Table UK",
