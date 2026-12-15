@@ -101,6 +101,7 @@ export const AppConfig = {
     { href: "/hr-software-for-accountants", label: "HR Software for Accountants", icon: "🧑‍💼", flag: "🇬🇧" },
     { href: "/sickness-absence-management-software", label: "Sickness Absence Software", icon: "🤒", flag: "🇬🇧" },
     { href: "/labour-forecasting-calculator", label: "Labour Forecasting Calculator", icon: "📈", flag: "🇬🇧" },
+    { href: "/sent-home-pay-checker", label: "Sent Home Pay Checker", icon: "🏠", flag: "🇬🇧" },
     {
       href: "/paternity-pay-calculator",
       label: "Paternity Pay",
@@ -440,6 +441,10 @@ export const AppConfig = {
     {
       href: "/labour-forecasting-calculator",
       label: "Labour Forecasting Calculator UK",
+    },
+    {
+      href: "/sent-home-pay-checker",
+      label: "Sent Home Pay Checker UK",
     },
     { href: "/what-is-statutory-sick-pay", label: "What is Statutory Sick Pay?" },
     {
