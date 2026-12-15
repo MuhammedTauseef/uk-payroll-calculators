@@ -96,6 +96,15 @@ export default async function BlogArticlePage({ params }: RouteParams) {
           <p className="mt-2 text-sm leading-6 text-slate-600 dark:text-slate-300">
             Estimate only, on typical December 2026 rates — no email needed.
             Change the pot and age to see your monthly and yearly income.
+            Prefer guaranteed income for a set term with money back at the
+            end? Try the{" "}
+            <Link
+              href="/fixed-term-annuity-calculator"
+              className="font-semibold text-brand-700 dark:text-brand-300 underline decoration-brand-300 underline-offset-2"
+            >
+              fixed term annuity calculator
+            </Link>{" "}
+            to compare income against the guaranteed maturity value.
           </p>
           <div className="mt-4">
             <AnnuityCalculator defaultTaxFreePercent="0" embedded />

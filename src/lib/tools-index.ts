@@ -147,6 +147,7 @@ export const CATEGORY_BY_HREF: Record<string, string> = {
   "/pension-drawdown-calculator": "Money & Finance",
   "/annuity-quote-calculator": "Money & Finance",
   "/immediate-needs-annuity-calculator": "Money & Finance",
+  "/fixed-term-annuity-calculator": "Money & Finance",
   "/cms-calculator": "Family & Baby",
   "/stone-to-kg-converter": "Converters",
   "/kg-to-stone-converter": "Converters",
@@ -595,6 +596,7 @@ export const RELATED_BY_HREF: Record<string, string[]> = {
     "/free-invoice-generator-uk",
   ],
   "/annuity-calculator": [
+    "/fixed-term-annuity-calculator",
     "/annuity-quote-calculator",
     "/immediate-needs-annuity-calculator",
     "/pension-drawdown-calculator",
@@ -693,6 +695,12 @@ export const RELATED_BY_HREF: Record<string, string[]> = {
   "/immediate-needs-annuity-calculator": [
     "/annuity-calculator",
     "/annuity-quote-calculator",
+    "/pension-drawdown-calculator",
+  ],
+  "/fixed-term-annuity-calculator": [
+    "/annuity-calculator",
+    "/annuity-quote-calculator",
+    "/immediate-needs-annuity-calculator",
     "/pension-drawdown-calculator",
   ],
   "/cms-calculator": [
@@ -967,6 +975,7 @@ const KEYWORDS_BY_HREF: Record<string, string> = {
   "/small-employers-relief-calculator": "small employers relief calculator 45000 test 109% reclaim statutory maternity pay smp claim back eps advance funding",
   "/pension-drawdown-calculator": "pension drawdown flexi access income",
   "/annuity-quote-calculator": "annuity quote calculator annuity rates calculator joint annuity calculator joint life annuity calculator annuity quotes best annuity rates uk pension annuity quote",
+  "/fixed-term-annuity-calculator": "fixed term annuity calculator fixed term annuity comparison short term annuity rates fixed term annuity calculator uk maturity value guaranteed income term annuity bridge annuity",
   "/immediate-needs-annuity-calculator": "immediate needs annuity calculator care fees annuity immediate care plan care annuity calculator how much does a care annuity cost paying for care home fees long term care annuity",
   "/payroll-cut-off-date-calculator": "payroll cut off date calculator payroll cutoff date cut off date calculator payroll deadline timesheet deadline pay run dates bacs submission date",
   "/cms-calculator": "child maintenance service cms child support",
@@ -1358,6 +1367,12 @@ export const CARD_COPY_BY_HREF: Record<string, ToolCardCopy> = {
     description: "Estimate what a lump sum pays per month towards care fees for life — and the lump sum needed to cover a monthly shortfall — from published provider example prices at 75 to 90, level or rising 5% a year.",
     audience: "The example price table is printed in full, with the tax-free-to-a-registered-provider rule explained.",
     linkText: "Open the immediate needs annuity calculator →",
+  },
+  "/fixed-term-annuity-calculator": {
+    title: "Fixed Term Annuity Calculator UK",
+    description: "Estimate guaranteed income for 3 to 25 years plus a guaranteed maturity value — modelled transparently, compared with a lifetime annuity on December 2026 rates.",
+    audience: "No invented rate table: the assumption is printed and you can change it.",
+    linkText: "Open the fixed term annuity calculator →",
   },
   "/salary-sacrifice-car-calculator": {
     title: "Salary Sacrifice Car Calculator UK",

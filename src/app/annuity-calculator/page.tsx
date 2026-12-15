@@ -1019,6 +1019,20 @@ export default function AnnuityCalculatorPage() {
           including the lump sum needed to cover a monthly care
           fees shortfall for life.
         </p>
+        <p className={bodyClass}>
+          Not ready to lock in for life? A fixed-term annuity pays
+          a guaranteed income for a set number of years, then a
+          guaranteed maturity value to choose again with. Our{" "}
+          <Link
+            href="/fixed-term-annuity-calculator"
+            className={linkClass}
+          >
+            fixed term annuity calculator
+          </Link>{" "}
+          models the income and maturity value trade-off and
+          compares it with the lifetime income above on the same
+          December 2026 rates.
+        </p>
       </section>
 
       <section className="space-y-4">
