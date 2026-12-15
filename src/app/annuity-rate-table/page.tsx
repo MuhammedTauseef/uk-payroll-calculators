@@ -86,6 +86,21 @@ const FAQS: { question: string; answer: string }[] = [
       "The highest published standard figure found for December 2026 is Retirement Line's £8,560 a year per £100,000 at 65, recorded 1 December 2026, ahead of the £8,187 MoneyHelper best correct at 14 December and Hargreaves Lansdown's £8,176 generated 10 December. Enhanced annuities for smokers and people with health conditions pay more again — Hargreaves Lansdown's December examples put a smoker at £8,684 — which is why disclosing health honestly is worth money, not a risk.",
   },
   {
+    question: "How much does a £100,000 annuity pay monthly in the UK?",
+    answer:
+      "About £681 a month at 65, single life and level, if the full £100,000 buys the annuity: £8,176 a year divided by 12, on Hargreaves Lansdown best-buy examples generated 10 December 2026. If £100,000 is your whole pot and you take 25% tax-free cash first, £75,000 buys about £6,132 a year, roughly £511 a month, plus £25,000 tax-free in hand. Joint life and rising payments start lower each month, as the table above shows.",
+  },
+  {
+    question: "Is 7% a good annuity rate?",
+    answer:
+      "At 65 in December 2026, 7% is below the best standard rates: £8,176 a year per £100,000 is an 8.18% rate, Retirement Line recorded £8,560 (8.56%) on 1 December 2026, and even the bottom of the MoneyHelper range correct at 14 December 2026, £6,751, is 6.75%. So a 7% quote at 65 single life level is inside the market range but well under the top — shopping around is likely to beat it. At younger ages, or for joint life and rising payments, 7% can be strong, because those start lower by design.",
+  },
+  {
+    question: "What is a good annuity rate at the moment?",
+    answer:
+      "In December 2026, a good standard rate at 65 is around £8,200 a year per £100,000 single life and level — roughly 8.2% — with the best published figure £8,560 from Retirement Line on 1 December 2026 and Hargreaves Lansdown examples at £8,176 generated 10 December. Judge any quote against those dated figures and against the MoneyHelper provider range of £6,751 to £8,187 correct at 14 December 2026: near the top of that range is good, near the bottom means keep shopping.",
+  },
+  {
     question: "How often do annuity rates change?",
     answer:
       "Constantly, because they are priced from gilt yields. The 15-year gilt yield was about 5.6% in late October 2026, which is why rates sit near their best levels in over a decade. A table like this one is a dated snapshot — December 2026, sources named — and a real quote is only fixed when a provider issues it, usually guaranteed for a limited window. This page is re-checked against published best-buy tables and re-anchored when it drifts.",
@@ -294,6 +309,48 @@ export default function AnnuityRateTablePage() {
           </Link>{" "}
           shows how much extra pot a sacrificed salary builds before
           any rate on this page applies to you.
+        </p>
+      </section>
+
+      <section className="space-y-3">
+        <h2 className="text-xl font-semibold text-slate-900 dark:text-slate-50">
+          Rate percentage or income in pounds — the same number, two
+          costumes
+        </h2>
+        <p className={bodyClass}>
+          An annuity “rate” is just the yearly income divided by
+          the amount used to buy it. £8,176 a year per £100,000
+          is an 8.18% rate; £5,631 RPI-linked is 5.63%. The
+          percentage is useful for comparing quotes on different pot
+          sizes, but it is not interest, and it is not a return on
+          money you still own — the pot is exchanged for the income.
+          A higher percentage at an older age is not a better deal,
+          only a shorter expected payment period. Always convert
+          back to pounds a month on your real pot before deciding:
+          the{" "}
+          <Link href="/annuity-calculator" className={linkClass}>
+            pension annuity calculator
+          </Link>{" "}
+          does that conversion with tax-free cash included.
+        </p>
+        <p className={bodyClass}>
+          Joint-life RPI-linked rates are the figure buyers most
+          often cannot find, because published tables usually show
+          one option at a time. Both options cost income: joint
+          life at 65 starts at £7,616 level and single-life
+          RPI-linked at £5,631, on Hargreaves Lansdown examples
+          generated 10 December 2026. Combined, joint life with
+          RPI rises starts lower still — applying this page&apos;s
+          published option factors to the £8,176 anchor gives an
+          estimate around £5,170 a year per £100,000 at 65,
+          rising with inflation and continuing at 50% to a partner.
+          That combined figure is an estimate from stated factors,
+          not a published quote, because no December 2026 table
+          prints it; a provider quote is the only exact number. The{" "}
+          <Link href="/annuity-quote-calculator" className={linkClass}>
+            annuity quote calculator
+          </Link>{" "}
+          models joint and rising options together on your pot.
         </p>
       </section>
 

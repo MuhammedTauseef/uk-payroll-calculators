@@ -77,6 +77,16 @@ const FAQS: { question: string; answer: string }[] = [
       "The term should match the job. Short terms of 3 to 5 years suit bridging to State Pension age or to a planned lifetime decision. Ten years is the common middle ground. Terms of 20 to 25 years pay a higher income in the model but lock a usually level income in for decades, so inflation does more damage, and the maturity decision arrives very late. The comparison table above shows the same £75,000 over every term so the trade is visible before any quote.",
   },
   {
+    question: "What are the downsides of a fixed term annuity?",
+    answer:
+      "Four, and they are real. The income stops at the end of the term — it is not guaranteed for life. The maturity value is fixed in pounds, so inflation shrinks what it will buy, and there is no promise it buys the same income at 75 that it would have bought at 65. A level income loses spending power every year. And if you live a long time, a lifetime annuity bought at the start can pay far more in total, because it never stops. A fixed term buys flexibility, and flexibility is what you pay for.",
+  },
+  {
+    question: "Is a fixed term annuity a good idea?",
+    answer:
+      "It can be, for a specific job: bridging the years to State Pension age, covering essential spending while keeping the rest invested, or keeping a second decision open in case health changes qualify you for an enhanced lifetime rate later. It is a poor fit if you need income guaranteed for however long you live, or if the maturity value would tempt spending rather than re-annuitising. The test is whether the term matches a real date in your life — if it does not, lifetime income or drawdown usually fits better.",
+  },
+  {
     question: "Can I compare fixed term annuity rates online?",
     answer:
       "Not from a published table, because none exists in the UK: MoneyHelper, Standard Life, Legal & General and Age Partnership describe fixed-term annuities but publish no comparison rates, checked in December 2026. Anyone showing a precise fixed-term rate table without a quote is inventing it. The honest route is a transparent model for the shape of the answer — income against maturity value against term — followed by open-market quotes, where health, postcode and death-benefit choices move the real figure.",
@@ -351,6 +361,58 @@ export default function FixedTermAnnuityComparisonPage() {
             pension annuity comparison guide
           </Link>{" "}
           walks the open market properly.
+        </p>
+      </section>
+
+      <section className="space-y-3">
+        <h2 className="text-xl font-semibold text-slate-900 dark:text-slate-50">
+          “What am I missing?” — the maturity value is not extra
+          money
+        </h2>
+        <p className={bodyClass}>
+          The most common confusion with a fixed-term quote is
+          reading the maturity value as a bonus on top of the
+          income. It is not. It is part of your own money, held back
+          and handed back later, and the income is lower precisely
+          because it is held back. Compare total value, never the
+          headline income alone.
+        </p>
+        <p className={bodyClass}>
+          Worked example, same model as the tables above: £75,000
+          used at 65 — a £100,000 pot after 25% tax-free cash — over
+          10 years with 50% maturity. The income is about{" "}
+          {gbp.format(EXAMPLE.annualIncome)} a year, so ten years of
+          income is about {gbp.format(EXAMPLE.annualIncome * 10)},
+          plus the {gbp.format(EXAMPLE.maturityValue)} maturity
+          value: about {gbp.format(EXAMPLE.totalBack)} back in
+          total. Choose 0% maturity instead and the income rises to
+          about £9,478 a year — more each year, nothing at the end.
+          Neither is free money; they are the same £75,000 returned
+          in different shapes. Against both, a lifetime annuity on
+          December 2026 rates pays about{" "}
+          {gbp.format(EXAMPLE.lifetimeAnnualIncome)} a year and
+          keeps paying past 75, which is why living a long time is
+          the risk the fixed term does not insure. The{" "}
+          <Link href="/annuity-rate-table" className={linkClass}>
+            annuity rate table
+          </Link>{" "}
+          shows that lifetime income age by age, and the{" "}
+          <Link href="/fixed-term-annuity-calculator" className={linkClass}>
+            fixed term annuity calculator
+          </Link>{" "}
+          runs this total-value check on your own pot.
+        </p>
+        <p className={bodyClass}>
+          One more UK-specific warning: search answers about
+          “the best annuity providers” often return American
+          insurers and dollar rates, which are useless for a UK
+          pension. In the UK the names that actually quote are
+          providers such as Legal &amp; General, Aviva, Standard
+          Life, LV= and Canada Life, reached through the open
+          market — and for fixed term specifically, none of them
+          publishes a rate table, checked in December 2026. Any
+          fixed-term figure you are shown without a personal quote
+          is a model, including this page&apos;s, and should say so.
         </p>
       </section>
 
