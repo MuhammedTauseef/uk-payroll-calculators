@@ -15,8 +15,8 @@ import RelatedCalculators from "@/components/RelatedCalculators";
 
 export const metadata: Metadata = pageMetadata(
   "/payroll-cut-off-date-calculator",
-  "Payroll Cut Off Date Calculator UK — Cut-Off, BACS & Pay Dates",
-  "Free payroll cut off date calculator UK: enter your pay date and cut-off rule to get the cut-off date, BACS submission date and pay period for your next 12 pay runs — and check whether overtime, expenses or a change submitted today will make your next pay. Weekly, fortnightly, four-weekly or monthly, bank holidays counted properly.",
+  "Payroll Cut Off Date Calculator UK 2026/27 — Cut-Off, BACS & Pay Dates",
+  "Free UK payroll cut-off calculator: enter your pay date and rule to get cut-off, BACS and pay dates for your next 12 runs — and check if overtime submitted today makes next pay.",
 );
 
 const linkClass =
@@ -243,7 +243,12 @@ export default function PayrollCutOffDateCalculatorPage() {
           works out the cut-off date, the BACS submission date and
           the pay period for your next twelve pay runs, with England
           &amp; Wales bank holidays counted properly, so you can
-          publish the whole calendar to staff in one go.
+          publish the whole calendar to staff in one go. Paid on
+          the last day of the month? See what happens when you are{" "}
+          <Link href="/blog/paid-on-31st-what-happens-in-february" className={linkClass}>
+            paid on the 31st in February
+          </Link>
+          .
         </p>
         <p className="max-w-2xl text-base leading-relaxed text-slate-700 dark:text-slate-300">
           Set the pay date your runs start from, choose weekly,
@@ -737,7 +742,15 @@ export default function PayrollCutOffDateCalculatorPage() {
             SSP calculator
           </Link>{" "}
           for the statutory sick pay that so often arrives as a
-          last-minute change before the cut-off.
+          last-minute change before the cut-off, the{" "}
+          <Link href="/overtime-calculator" className={linkClass}>
+            overtime calculator
+          </Link>{" "}
+          for the extra hours those timesheets carry, and the{" "}
+          <Link href="/holiday-pay-calculator" className={linkClass}>
+            holiday pay calculator
+          </Link>{" "}
+          for leave that falls inside the pay period.
         </p>
       </section>
 

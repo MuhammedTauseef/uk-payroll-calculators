@@ -128,7 +128,7 @@ const FAQS: { question: string; answer: string }[] = [
   {
     question: "How much does a £100,000 annuity pay?",
     answer:
-      "On typical November 2026 market rates, about £8,100 a year for a healthy 65-year-old buying a single-life, level annuity with no guarantee period — £675 a month. The best quote in the Which? best-buy table (MoneyHelper figures, 16 November 2026) was £8,151 and the best open-market rate published by Retirement Line on 12 November 2026 was £8,520, so a personal quote can be higher — or lower, if you take your own provider's first offer. Take the usual 25% tax-free cash first and £75,000 is left, buying about £6,075 a year.",
+      "On typical December 2026 market rates, about £8,176 a year for a healthy 65-year-old buying a single-life, level annuity with no guarantee period — £681 a month. The best quote in the Which? best-buy table (MoneyHelper figures, correct at 14 December 2026) was £8,187 and the best open-market rate published by Retirement Line on 1 December 2026 was £8,560, so a personal quote can be higher — or lower, if you take your own provider's first offer. Take the usual 25% tax-free cash first and £75,000 is left, buying about £6,132 a year.",
   },
   {
     question: "Can I take 25% tax-free cash and buy an annuity with the rest?",
@@ -196,13 +196,18 @@ export default function AnnuityCalculatorPage() {
         </h1>
         {/* Answer-first intro (40–60 words). */}
         <p className={bodyClass}>
-          On typical November 2026 rates, a healthy 65-year-old buying
+          On typical December 2026 rates, a healthy 65-year-old buying
           a single-life, level annuity gets about{" "}
           {gbp.format(exHeadline.annualIncome)} a year for every
           £100,000 of pension pot — guaranteed for life. Joint life,
           rising payments and guarantee periods all lower the starting
           income; the full rate table is printed below so you can
-          check every figure.
+          check every figure. To see providers side by side, read
+          our{" "}
+          <Link href="/blog/pension-annuity-comparison-uk" className={linkClass}>
+            pension annuity comparison for December 2026
+          </Link>
+          .
         </p>
         <p className={bodyClass}>
           PayrollCalc — UK Payroll Calculators — is a free library of
@@ -214,7 +219,7 @@ export default function AnnuityCalculatorPage() {
         </p>
         <p className="text-sm text-slate-500 dark:text-slate-400">
           By Muhammad Tauseef, CEO, PayrollCalc · Annuity rates
-          verified 19 November 2026 against the published tables named
+          verified 15 December 2026 against the published tables named
           in the methodology section below.
         </p>
       </section>
@@ -230,7 +235,7 @@ export default function AnnuityCalculatorPage() {
 
       <section className="space-y-3">
         <h2 className="text-xl font-semibold text-slate-900 dark:text-slate-50">
-          What does a £100,000 annuity pay in November 2026?
+          What does a £100,000 annuity pay in December 2026?
         </h2>
         <p className={bodyClass}>
           Most annuity calculators hide their rates behind a quote
@@ -316,13 +321,13 @@ export default function AnnuityCalculatorPage() {
         <p className={bodyClass}>
           The table is anchored on typical market levels, not the
           single best quote available. In the Which? best-buy table
-          published in November 2026 (figures from the MoneyHelper
-          annuity calculator, correct at 16 November 2026), the same
-          £100,000 at 65 was quoted between £6,704 and £8,151 a year
-          depending on the provider — a spread of more than £1,400 a
-          year, every year, for life, on identical options. Retirement
-          Line&apos;s best standard rate on 12 November 2026 was
-          higher again, at £8,520. That spread is the single most
+          (figures from the MoneyHelper annuity calculator, correct
+          at 14 December 2026), the same £100,000 at 65 was quoted
+          between £6,751 and £8,187 a year depending on the provider
+          — a spread of more than £1,400 a year, every year, for
+          life, on identical options. Retirement Line&apos;s best
+          standard rate on 1 December 2026 was higher again, at
+          £8,560. That spread is the single most
           important fact on this page: the provider you choose changes
           the answer more than any option you can tick. Our{" "}
           <Link href="/blog/pension-annuity-comparison-uk" className={linkClass}>
@@ -333,7 +338,7 @@ export default function AnnuityCalculatorPage() {
         </p>
         <p className={bodyClass}>
           These are illustrative rates based on typical market levels
-          in November 2026, not live quotes. Real quotes are priced
+          in December 2026, not live quotes. Real quotes are priced
           for one person on one day: your health, postcode, the
           provider&apos;s own pricing and gilt yields on the day all
           move the figure, and an enhanced annuity for a buyer in poor
@@ -411,7 +416,7 @@ export default function AnnuityCalculatorPage() {
           example at the top of this page — the whole pot annuitised
           with no tax-free cash taken, bought at 65, single life,
           level payments, no guarantee period, buyer in good health,
-          on the November 2026 rates printed on this page. Because
+          on the December 2026 rates printed on this page. Because
           the rate is a straight percentage of the pot annuitised,
           each row is simply the headline{" "}
           {gbp.format(exHeadline.annualIncome)} per £100,000 scaled
@@ -689,7 +694,7 @@ export default function AnnuityCalculatorPage() {
           calculator stays honest when no provider is named. This
           table is the other half of the comparison: what the best
           quote in the market actually paid on one fixed date — the
-          Hargreaves Lansdown best-buy table of 26 November 2026,
+          Hargreaves Lansdown best-buy table of 10 December 2026,
           standard health, per £100,000 used to buy the annuity at
           65:
         </p>
@@ -710,7 +715,7 @@ export default function AnnuityCalculatorPage() {
                 >
                   Single life, level
                 </td>
-                <td className={tdClass}>{gbp.format(8177)}</td>
+                <td className={tdClass}>{gbp.format(8176)}</td>
                 <td className={tdClass}>{gbp.format(681)}</td>
                 <td className={tdClass}>
                   The highest starting income — but fixed for life,
@@ -723,7 +728,7 @@ export default function AnnuityCalculatorPage() {
                 >
                   Joint life (50%), level
                 </td>
-                <td className={tdClass}>{gbp.format(7617)}</td>
+                <td className={tdClass}>{gbp.format(7616)}</td>
                 <td className={tdClass}>{gbp.format(635)}</td>
                 <td className={tdClass}>
                   £560 a year less while both partners live; half
@@ -737,7 +742,7 @@ export default function AnnuityCalculatorPage() {
                 >
                   Single life, RPI-linked
                 </td>
-                <td className={tdClass}>{gbp.format(5632)}</td>
+                <td className={tdClass}>{gbp.format(5631)}</td>
                 <td className={tdClass}>{gbp.format(469)}</td>
                 <td className={tdClass}>
                   Starts £2,545 a year lower, then rises with
@@ -750,10 +755,10 @@ export default function AnnuityCalculatorPage() {
                 >
                   Single life, level — smoker
                 </td>
-                <td className={tdClass}>{gbp.format(8753)}</td>
-                <td className={tdClass}>{gbp.format(729)}</td>
+                <td className={tdClass}>{gbp.format(8684)}</td>
+                <td className={tdClass}>{gbp.format(724)}</td>
                 <td className={tdClass}>
-                  The enhanced end of the table: £576 a year more
+                  The enhanced end of the table: £508 a year more
                   than the standard-health profile.
                 </td>
               </tr>
@@ -769,13 +774,13 @@ export default function AnnuityCalculatorPage() {
           catch up until about age 90. Single against joint: £560 a
           year is the whole price of knowing a partner keeps an
           income for life. And health is worth money in this
-          direction: the table&apos;s smoker profile is paid £576 a
+          direction: the table&apos;s smoker profile is paid £508 a
           year more than its standard profile, which is why the
           health questions on a quote form are never a formality.
         </p>
         <p className={bodyClass}>
           One question this table settles: is a 7% annuity rate
-          good? {gbp.format(8177)} a year per £100,000 is a payout
+          good? {gbp.format(8176)} a year per £100,000 is a payout
           rate of about 8.2% — so at 65, in standard health, a 7%
           quote sits below the best in the market and is worth
           shopping around on. The payout rate is not an interest
@@ -786,7 +791,7 @@ export default function AnnuityCalculatorPage() {
         <p className={bodyClass}>
           Scale the table up and it answers the larger-pot
           questions too: £200,000 buys twice the £100,000 rows —{" "}
-          {gbp.format(16354)} a year ({gbp.format(1363)} a month)
+          {gbp.format(16352)} a year ({gbp.format(1363)} a month)
           as a single-life, level annuity at 65 on the same
           best-buy basis. What it cannot tell you is the best rate
           today: best-buy tables are republished as gilt yields
@@ -889,7 +894,7 @@ export default function AnnuityCalculatorPage() {
         <p className={bodyClass}>
           <strong>Accepting their own provider&apos;s first quote.</strong>{" "}
           You do not have to buy from the provider that held the pot,
-          and the November 2026 Which? table shows why it matters:
+          and the December 2026 Which? table shows why it matters:
           identical £100,000 purchases at 65 were quoted from £6,704
           to £8,151 a year. Exercising the open market option is the
           closest thing to free money in retirement planning.
@@ -957,19 +962,16 @@ export default function AnnuityCalculatorPage() {
           rate. The estimate for the standard case — £100,000 at 65 —
           was tested against the market before publication: the
           calculator gives {gbp.format(exHeadline.annualIncome)},
-          against £8,151 in the Which? best-buy table and £8,520 for
+          against £8,187 in the Which? best-buy table and £8,560 for
           Retirement Line&apos;s best rate, a difference of under 5%
           in both cases.
         </p>
         <p className={bodyClass}>
-          Sources: Which? best-buy annuity tables, November 2026
-          (figures from the MoneyHelper annuity calculator, correct
-          at 16 November 2026) · Retirement Line best standard annuity
-          rates, 12 November 2026 · Money to the Masses best-buy
-          check, 5 November 2026 · Sharing Pensions standard and
-          smoker annuity rate tables, updated 14 November 2026 ·
-          Hargreaves Lansdown best-buy annuity table, 26 November
-          2026 (the comparison table above) · MoneyHelper and
+          Sources: Which? best-buy annuity tables (figures from the
+          MoneyHelper annuity calculator, correct at 14 December
+          2026) · Retirement Line best standard annuity rates,
+          1 December 2026 · Hargreaves Lansdown best-buy annuity
+          table, 10 December 2026 (the comparison table above) · MoneyHelper and
           GOV.UK for the 25% tax-free cash rules and
           the {gbp.format(LUMP_SUM_ALLOWANCE)} Lump Sum Allowance ·
           2026/27 Income Tax bands and the State Pension rate for
