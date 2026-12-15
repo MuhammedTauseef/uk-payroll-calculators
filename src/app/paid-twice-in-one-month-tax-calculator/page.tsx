@@ -86,6 +86,16 @@ const FAQS: { question: string; answer: string }[] = [
       "Do not assume so. A clear duplicate wage is normally recoverable by the employer, and payroll may reverse it or deduct it from later pay while correcting tax reporting. Contact payroll in writing, keep the payslips and bank evidence, and do not spend the money until the employer confirms the position. If recovery from later pay would cause hardship, ask about a repayment schedule rather than ignoring the overpayment.",
   },
   {
+    question: "Is it illegal to keep overpaid wages in the UK?",
+    answer:
+      "Keeping money you know was paid by mistake is not a windfall you can safely spend. A duplicate wage remains the employer's money and they can recover it, including by deduction from later pay where the contract allows or by a civil claim. Deliberately hiding a clear duplicate can also become a conduct issue at work. The safe route is to tell payroll in writing as soon as you spot it, keep the money aside, and agree repayment in instalments if a single deduction would cause hardship. Our salary overpayment repayment calculator works out a fair instalment plan.",
+  },
+  {
+    question: "Can my employer take back a duplicate payment without my consent?",
+    answer:
+      "For a genuine overpayment of wages, yes in most cases: the Employment Rights Act 1996 allows deductions to recover an overpayment of wages without the written consent normally needed for other deductions, provided the amount is correct. That does not give payroll a blank cheque — the deduction must match the overpayment, you should be told in advance, and taking the whole amount from one payslip when it leaves you unable to meet essential bills is poor practice you can challenge. Ask for the calculation in writing and propose instalments if needed.",
+  },
+  {
     question: "When should I contact HMRC instead of payroll?",
     answer:
       "Contact payroll first about pay dates, tax periods, year-to-date figures and whether a correction is expected next payment. Contact HMRC, or use the Personal Tax Account or app, when the tax code itself is wrong, an old employment is still shown as current, your allowance is split incorrectly, or the tax year has ended and a P800 or Simple Assessment does not match your P60. Payroll generally must apply the code HMRC issues, so payroll cannot fix a wrong code by choosing another one.",
@@ -136,6 +146,28 @@ export default function Page() {
         </p>
         <p className="text-sm text-slate-500 dark:text-slate-400">
           By Muhammad Tauseef, CEO, PayrollCalc · Rules checked 13 December 2026 against GOV.UK tax code guidance and 2026/27 rates and thresholds for employers.
+        </p>
+      </section>
+
+      <section className="space-y-3">
+        <h2 className="text-xl font-semibold text-slate-900 dark:text-slate-50">
+          What happens if payroll pays me twice?
+        </h2>
+        <p className={bodyClass}>
+          If payroll pays you twice in the UK, three things happen. First,
+          the combined wage is taxed in one tax period, so Income Tax
+          spikes on that payslip — on a cumulative code it usually corrects
+          itself on the next payment as lower tax or a refund. Second,
+          National Insurance and student loan deductions are worked out per
+          pay period and do not automatically reverse. Third, if the second
+          payment was a duplicate made by mistake, it is not yours to keep:
+          tell payroll in writing, keep the money aside, and agree how it
+          is repaid — our{" "}
+          <Link href="/salary-overpayment-repayment-calculator" className={linkClass}>
+            salary overpayment repayment calculator
+          </Link>{" "}
+          works out instalments, and the calculator below shows the tax
+          spike and refund on your own figures.
         </p>
       </section>
 

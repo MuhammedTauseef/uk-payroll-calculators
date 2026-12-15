@@ -144,6 +144,24 @@ export default function Page() {
         </p>
       </section>
 
+      <section className="space-y-3">
+        <h2 className="text-xl font-semibold text-slate-900 dark:text-slate-50">
+          Paid twice by mistake? Start here
+        </h2>
+        <p className={bodyClass}>
+          The most common overpayment is a duplicate wage — payroll pays the
+          same month twice. That money is recoverable by your employer, and
+          the tax taken on it has to be corrected through payroll too. Tell
+          payroll in writing, do not spend the duplicate, and use the
+          calculator below to agree instalments you can actually afford.
+          For the tax spike on the double payslip itself, see our{" "}
+          <Link href="/paid-twice-in-one-month-tax-calculator" className={linkClass}>
+            paid twice in one month tax calculator
+          </Link>
+          .
+        </p>
+      </section>
+
       <SalaryOverpaymentCalculator />
 
       <p className="max-w-2xl text-sm leading-relaxed text-slate-500 dark:text-slate-400">
