@@ -98,6 +98,7 @@ export const AppConfig = {
     { href: "/fixed-term-annuity-calculator", label: "Fixed Term Annuity Calculator", icon: "⏳", flag: "🇬🇧" },
     { href: "/fixed-term-annuity-comparison", label: "Fixed Term Annuity Comparison", icon: "⚖️", flag: "🇬🇧" },
     { href: "/annuity-rate-table", label: "Annuity Rate Table", icon: "📋", flag: "🇬🇧" },
+    { href: "/hr-software-for-accountants", label: "HR Software for Accountants", icon: "🧑‍💼", flag: "🇬🇧" },
     {
       href: "/paternity-pay-calculator",
       label: "Paternity Pay",
@@ -425,6 +426,10 @@ export const AppConfig = {
     {
       href: "/best-hr-software-for-small-business-uk",
       label: "Best HR Software for Small Business UK",
+    },
+    {
+      href: "/hr-software-for-accountants",
+      label: "HR Software for Accountants UK",
     },
     { href: "/what-is-statutory-sick-pay", label: "What is Statutory Sick Pay?" },
     {

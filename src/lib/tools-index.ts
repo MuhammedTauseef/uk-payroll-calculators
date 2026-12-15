@@ -150,6 +150,7 @@ export const CATEGORY_BY_HREF: Record<string, string> = {
   "/fixed-term-annuity-calculator": "Money & Finance",
   "/fixed-term-annuity-comparison": "Money & Finance",
   "/annuity-rate-table": "Money & Finance",
+  "/hr-software-for-accountants": "Business Tools",
   "/cms-calculator": "Family & Baby",
   "/stone-to-kg-converter": "Converters",
   "/kg-to-stone-converter": "Converters",
@@ -723,6 +724,13 @@ export const RELATED_BY_HREF: Record<string, string[]> = {
     "/fixed-term-annuity-calculator",
     "/pension-drawdown-calculator",
   ],
+  "/hr-software-for-accountants": [
+    "/best-hr-software-for-small-business-uk",
+    "/employer-cost-calculator",
+    "/employer-national-insurance-calculator",
+    "/auto-enrolment-calculator",
+    "/payroll-cut-off-date-calculator",
+  ],
   "/cms-calculator": [
     "/childcare-calculator",
     "/council-energy-support-finder",
@@ -998,6 +1006,7 @@ const KEYWORDS_BY_HREF: Record<string, string> = {
   "/fixed-term-annuity-calculator": "fixed term annuity calculator fixed term annuity comparison short term annuity rates fixed term annuity calculator uk maturity value guaranteed income term annuity bridge annuity",
   "/fixed-term-annuity-comparison": "fixed term annuity comparison compare fixed term annuities fixed term annuity rates short term annuity comparison maturity value comparison",
   "/annuity-rate-table": "annuity rate table annuity rates table best annuity rates uk annuity rates by age pension annuity rates december 2026",
+  "/hr-software-for-accountants": "hr software for accountants payroll software for accountants bureau payroll software accountants hr software uk practice management",
   "/immediate-needs-annuity-calculator": "immediate needs annuity calculator care fees annuity immediate care plan care annuity calculator how much does a care annuity cost paying for care home fees long term care annuity",
   "/payroll-cut-off-date-calculator": "payroll cut off date calculator payroll cutoff date cut off date calculator payroll deadline timesheet deadline pay run dates bacs submission date",
   "/cms-calculator": "child maintenance service cms child support",
@@ -1401,6 +1410,12 @@ export const CARD_COPY_BY_HREF: Record<string, ToolCardCopy> = {
     description: "Guaranteed income and maturity value compared term by term and against a lifetime annuity on December 2026 rates — the model printed, no invented rate table.",
     audience: "Compare income, maturity value and term together, never the income alone.",
     linkText: "Open the fixed term annuity comparison →",
+  },
+  "/hr-software-for-accountants": {
+    title: "HR Software for Accountants UK",
+    description: "Practice HR and client bureau software kept apart — Sage HR, Breathe and PeopleHR for your own team; BrightPay, IRIS and Moneysoft for client payroll, with dated UK prices.",
+    audience: "Two shortlists, because the two jobs need different tools.",
+    linkText: "Open the accountants HR software guide →",
   },
   "/annuity-rate-table": {
     title: "Annuity Rate Table UK",
