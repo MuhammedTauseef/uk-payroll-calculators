@@ -98,6 +98,7 @@ export const AppConfig = {
     { href: "/fixed-term-annuity-calculator", label: "Fixed Term Annuity Calculator", icon: "⏳", flag: "🇬🇧" },
     { href: "/fixed-term-annuity-comparison", label: "Fixed Term Annuity Comparison", icon: "⚖️", flag: "🇬🇧" },
     { href: "/annuity-rate-table", label: "Annuity Rate Table", icon: "📋", flag: "🇬🇧" },
+    { href: "/joint-life-annuity-calculator", label: "Joint Life Annuity Calculator", icon: "👫", flag: "🇬🇧" },
     { href: "/hr-software-for-accountants", label: "HR Software for Accountants", icon: "🧑‍💼", flag: "🇬🇧" },
     { href: "/sickness-absence-management-software", label: "Sickness Absence Software", icon: "🤒", flag: "🇬🇧" },
     { href: "/labour-forecasting-calculator", label: "Labour Forecasting Calculator", icon: "📈", flag: "🇬🇧" },

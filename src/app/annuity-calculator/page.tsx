@@ -17,8 +17,8 @@ import RelatedGuides from "@/components/RelatedGuides";
 
 export const metadata: Metadata = pageMetadata(
   "/annuity-calculator",
-  "Pension Annuity Calculator UK — How Much Does £100,000 Pay?",
-  "UK pension annuity calculator with the full rate table printed: what a pot pays a year at 55–75, single or joint life, level or rising, after tax-free cash.",
+  "Lump Sum Annuity Calculator UK — Pension Annuity Rates",
+  "UK lump sum annuity calculator with the full rate table printed: what a £50,000 or £100,000 pension lump sum pays a year at 55–75, single or joint life, level or rising, after tax-free cash.",
 );
 
 const gbp = new Intl.NumberFormat("en-GB", {
@@ -143,7 +143,7 @@ const FAQS: { question: string; answer: string }[] = [
   {
     question: "Can my wife inherit my annuity?",
     answer:
-      "Only if you buy that protection at the start — it cannot be added later. A single-life annuity stops at your death, whenever that is, and your wife or partner gets nothing more from it. A joint-life annuity keeps paying a chosen share of the income to your spouse or partner for the rest of their life: on the rates used here, a 50% joint-life annuity at 65 pays about £7,533 a year per £100,000 while you are alive — about £567 a year less than the single-life rate — and half of it, about £3,767 a year, continues to your partner after your death. A guarantee period or value protection can pass something on too, but only joint life pays a partner an income for life.",
+      "Only if you buy that protection at the start — it cannot be added later. A single-life annuity stops at your death, whenever that is, and your wife or partner gets nothing more from it. A joint-life annuity keeps paying a chosen share of the income to your spouse or partner for the rest of their life: on the rates used here, a 50% joint-life annuity at 65 pays about £7,604 a year per £100,000 while you are alive — about £572 a year less than the single-life rate — and half of it, about £3,802 a year, continues to your partner after your death. A guarantee period or value protection can pass something on too, but only joint life pays a partner an income for life.",
   },
   {
     question: "What is an enhanced annuity?",
@@ -151,6 +151,25 @@ const FAQS: { question: string; answer: string }[] = [
       "An annuity that pays more because the buyer's life expectancy is shorter — for example because of a medical condition, or because they smoke or have high blood pressure. Providers ask health and lifestyle questions when they quote, and an honest, complete answer can raise the income substantially above the standard rate; published smoker tables pay up to roughly a quarter more at older ages. The rates in this calculator assume good health, so treat the result as the standard-rate estimate. Also check your pension paperwork for a guaranteed annuity rate (GAR) before you move any pot: some older pensions promise a rate well above today's market, and it is usually lost if you transfer away.",
   },
 ];
+
+const LUMP_SUM_FAQS: { question: string; answer: string }[] = [
+  {
+    question: "What is a lump sum annuity?",
+    answer:
+      "A lump sum annuity is what most people simply call an annuity: you hand an insurer one lump sum — usually your pension pot, after taking any tax-free cash — and it pays you a guaranteed income for the rest of your life. The lump sum is the purchase price, not a balance you draw from: once bought, the income is fixed by the options chosen (single or joint life, level or rising, guarantee period) and cannot normally be changed or cashed in. This calculator works exactly that way — enter the lump sum and it estimates the income it buys.",
+  },
+  {
+    question: "How do you calculate a lump sum annuity?",
+    answer:
+      "Divide the lump sum by £100,000 and multiply by the rate per £100,000 for your age and options. On the December 2026 rates used here, a healthy 65-year-old buying a single-life, level annuity gets about £8,176 a year per £100,000, so a £75,000 lump sum (a £100,000 pot after 25% tax-free cash) buys about £6,132 a year, and a £150,000 lump sum buys about £12,264 a year. Joint life, rising payments and guarantee periods each lower the starting rate; the rate table on this page prints the figure for every combination.",
+  },
+  {
+    question: "How much income does a £50,000 annuity pay?",
+    answer:
+      "At 65, on the rates used here, a £50,000 lump sum used in full buys about £4,088 a year — about £341 a month — as a single-life, level annuity. If the £50,000 is a pension pot and you take the usual 25% tax-free cash first, £37,500 is left to buy the annuity and the income is about £3,066 a year. Buying later pays more per pound: the same £50,000 at 75 buys about £5,350 a year on these rates, because the insurer expects to pay it for fewer years.",
+  },
+];
+FAQS.push(...LUMP_SUM_FAQS);
 
 const faqJsonLd = {
   "@context": "https://schema.org",
@@ -192,7 +211,7 @@ export default function AnnuityCalculatorPage() {
 
       <section className="space-y-3">
         <h1 className="text-3xl font-bold tracking-tight text-slate-900 dark:text-slate-50 sm:text-4xl">
-          Pension Annuity Calculator UK
+          Lump Sum Annuity Calculator UK
         </h1>
         {/* Answer-first intro (40–60 words). */}
         <p className={bodyClass}>
@@ -1032,6 +1051,101 @@ export default function AnnuityCalculatorPage() {
           models the income and maturity value trade-off and
           compares it with the lifetime income above on the same
           December 2026 rates.
+        </p>
+      </section>
+
+      <section className="space-y-3">
+        <h2 className="text-xl font-semibold text-slate-900 dark:text-slate-50">
+          Lump sum annuity calculator: what a lump sum buys at 65
+        </h2>
+        <p className={bodyClass}>
+          An annuity is bought with a lump sum, so the honest way
+          to read any rate is per lump sum handed over. The table
+          below uses this calculator&apos;s December 2026 rates for
+          a healthy 65-year-old, single life, level payments, no
+          guarantee — first with the whole lump sum used to buy the
+          annuity, then after the usual 25% tax-free cash comes
+          off a pension pot of that size. Every figure is produced
+          by the calculator above, so you can reproduce each row.
+        </p>
+        <div className={tableWrapClass}>
+          <table className="w-full text-left text-sm table-stack">
+            <thead>
+              <tr className="border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800">
+                <th className={thClass}>Lump sum</th>
+                <th className={thClass}>Income a year, whole lump sum used</th>
+                <th className={thClass}>Per month</th>
+                <th className={thClass}>
+                  Income a year after 25% tax-free cash
+                </th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+              {[50000, 75000, 100000, 150000, 200000].map((lump) => {
+                const whole = calculateAnnuity({
+                  pot: lump,
+                  taxFreePercent: 0,
+                  age: 65,
+                  jointLife: false,
+                  escalation: "level",
+                  guaranteeYears: 0,
+                });
+                const afterCash = calculateAnnuity({
+                  pot: lump,
+                  taxFreePercent: 25,
+                  age: 65,
+                  jointLife: false,
+                  escalation: "level",
+                  guaranteeYears: 0,
+                });
+                return (
+                  <tr key={lump}>
+                    <td
+                      className={`${tdClass} font-medium text-slate-900 dark:text-slate-50`}
+                    >
+                      {gbp.format(lump)}
+                    </td>
+                    <td className={tdClass}>
+                      {gbp.format(whole.annualIncome)}
+                    </td>
+                    <td className={tdClass}>
+                      {gbp.format(whole.monthlyIncome)}
+                    </td>
+                    <td className={tdClass}>
+                      {gbp.format(afterCash.annualIncome)}
+                    </td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+        <p className={bodyClass}>
+          Two warnings belong with any lump sum table. First, the
+          lump sum is gone once the annuity is bought — the income
+          is guaranteed, but the capital cannot be taken back, so
+          money you may need for something else should not be in
+          the pot you annuitise. Second, a lump sum held outside a
+          pension — savings or a house sale — buys a different
+          product: for care fees that is the{" "}
+          <Link
+            href="/immediate-needs-annuity-calculator"
+            className={linkClass}
+          >
+            immediate needs annuity
+          </Link>
+          , whose income is tax-free when paid straight to a
+          registered care provider. And if the income must continue
+          to a partner after your death, price that option properly
+          on the{" "}
+          <Link
+            href="/joint-life-annuity-calculator"
+            className={linkClass}
+          >
+            joint life annuity calculator
+          </Link>{" "}
+          — 50%, 66% or 100% to the survivor, each costed against
+          the single-life rate.
         </p>
       </section>
 

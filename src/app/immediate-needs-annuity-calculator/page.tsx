@@ -84,6 +84,21 @@ const FAQS: { question: string; answer: string }[] = [
       "The income stops at death, and without capital protection the lump sum is gone — that is the central risk of the product, and why the optional capital-protection clause (which returns part of the lump sum on early death, for a higher price) exists. There is usually a cooling-off period of around 30 days after purchase to change your mind; after that the plan normally cannot be cancelled. If care ends and the person no longer needs it, the income can be paid to them instead of the provider, but it then loses its tax-free status.",
   },
   {
+    question: "What are the disadvantages of an immediate needs annuity?",
+    answer:
+      "The lump sum is committed for good: apart from a cooling-off period of usually around 30 days, the plan cannot be cancelled and the money cannot be taken back if circumstances change. If the person dies soon after buying, the plan may pay out far less than the lump sum paid in, unless capital protection was bought at extra cost. A level income also stays fixed while care fees tend to rise, so a shortfall covered today can reopen within a few years. Set against that, the income cannot run out and cannot fall with the stock market — the disadvantage and the advantage are the same feature, certainty bought with the lump sum.",
+  },
+  {
+    question: "How is an immediate needs annuity calculated?",
+    answer:
+      "The price is worked out backwards from the income needed. On the published example prices used here, £20,000 a year of level income cost £81,762 at age 85 — about £4.09 of lump sum for every £1 of yearly income. Divide a lump sum by that multiple to estimate the income it buys, or multiply the yearly shortfall by it to estimate the lump sum full cover needs. A real quote is then priced on the individual after a medical assessment: poorer health usually lowers the price, because the insurer expects to pay for a shorter time. The calculator at the top of this page does this arithmetic for your own figures.",
+  },
+  {
+    question: "How long does an immediate needs annuity last?",
+    answer:
+      "For the rest of the person's life — that is the point of the product. There is no term and no pot that runs out: the insurer keeps paying the agreed income, level or rising as chosen, for as long as care is needed and the person is alive, whether that is six months or twenty years. The payments stop at death, which is why the plan is insurance against care lasting longer than the money, rather than a savings account that returns what is left.",
+  },
+  {
     question:
       "What is the difference between an immediate needs annuity and a pension annuity?",
     answer:
@@ -535,6 +550,58 @@ export default function ImmediateNeedsAnnuityCalculatorPage() {
           funding, and the family&apos;s wider position, which is
           why the specialist-advice recommendation above is part of
           the method, not a disclaimer.
+        </p>
+      </section>
+
+      <section className="space-y-3">
+        <h2 className="text-xl font-semibold text-slate-900 dark:text-slate-50">
+          How is an immediate needs annuity calculated — and how
+          long does it last?
+        </h2>
+        <p className={bodyClass}>
+          The calculation runs backwards from the income. Start
+          with the monthly shortfall — care fees minus the pensions
+          and benefits already coming in — multiply it by twelve
+          for the yearly income needed, then multiply by the price
+          per £1 of income at the person&apos;s age. On the
+          published examples printed above, that price at 85 is
+          about £4.09 of lump sum per £1 a year of level income, so
+          covering a £2,700 monthly shortfall (£32,400 a year)
+          takes a lump sum of roughly £132,000 — the worked example
+          above shows the exact figure the calculator produces.
+          The same arithmetic in reverse turns any lump sum into
+          the income it buys: divide by the multiple.
+        </p>
+        <p className={bodyClass}>
+          And it lasts for life. There is no fixed term and no
+          balance that empties: the insurer pays the agreed income
+          for as long as the person lives and needs care, which is
+          precisely the risk a family cannot budget for on its own.
+          If you are comparing this with the retirement products,
+          the{" "}
+          <Link href="/annuity-rate-table" className={linkClass}>
+            annuity rate table
+          </Link>{" "}
+          prints current pension annuity rates by age, the{" "}
+          <Link
+            href="/joint-life-annuity-calculator"
+            className={linkClass}
+          >
+            joint life annuity calculator
+          </Link>{" "}
+          prices an income that continues to a partner, the{" "}
+          <Link
+            href="/fixed-term-annuity-comparison"
+            className={linkClass}
+          >
+            fixed term annuity comparison
+          </Link>{" "}
+          covers guaranteed income for a set number of years, and
+          the{" "}
+          <Link href="/annuity-quote-calculator" className={linkClass}>
+            annuity quote calculator
+          </Link>{" "}
+          estimates a pension annuity quote after tax.
         </p>
       </section>
 

@@ -1,6 +1,7 @@
 "use client";
 
 import PrintButton from "@/components/PrintButton";
+import { SaveResultButtons } from "@/components/SaveResultButtons";
 import StickyResultBar from "@/components/StickyResultBar";
 
 import { useMemo, useState } from "react";
@@ -305,6 +306,18 @@ export default function ImmediateNeedsAnnuityCalculator() {
           </p>
         </div>
 
+        <SaveResultButtons
+          title="Immediate needs annuity estimate"
+          filename="immediate-needs-annuity-estimate"
+          lines={[
+            `Estimated income: ${gbp.format(result.monthlyIncome)} a month (${gbp.format(result.annualIncome)} a year), paid for life`,
+            `Age ${ageNumber}, lump sum ${gbp.format(lumpSumNumber)}, care fees ${gbp.format(careCostNumber)} a month, other income ${gbp.format(otherIncomeNumber)} a month, ${escalation === "level" ? "level income" : "income rising 5% a year"}`,
+            `Monthly shortfall: ${gbp.format(result.monthlyGap)}`,
+            `Lump sum needed to cover the whole shortfall for life: ${gbp.format(result.lumpSumNeeded)}`,
+            `Price used: £${result.multiple.toFixed(2)} of lump sum per £1 a year of income (published provider example prices, April 2025)`,
+            "Estimate only, not a quote — a real plan is priced after a medical assessment. Paid directly to a registered care provider, the income is tax-free.",
+          ]}
+        />
         <PrintButton />
       </div>
       <StickyResultBar

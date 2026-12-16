@@ -45,9 +45,10 @@
  *  - Three options have NO published cell, and each is derived from
  *    the table's own differentials and LABELLED an estimate
  *    wherever it is used:
- *      · 100% joint life — no provider publishes it in the table.
- *        Derived by doubling the percentage cost of the published
- *        50% joint-life step at the same age.
+ *      · 66% and 100% joint life — no provider publishes them in
+ *        the table. Derived by scaling the percentage cost of the
+ *        published 50% joint-life step at the same age by
+ *        survivor/50 (100% doubles it; 66% applies 1.32x it).
  *      · 10-year guarantee — only the 5-year cost is published.
  *        Derived by doubling the 5-year guarantee's percentage
  *        cost at the same age.
@@ -84,7 +85,7 @@ export const ANNUITY_QUOTE_RATES_SOURCE =
 export type AnnuityLifeType = "single" | "joint";
 export type AnnuityEscalationType = "level" | "esc3" | "rpi";
 export type AnnuityGuaranteeYears = 0 | 5 | 10;
-export type SurvivorPercent = 50 | 100;
+export type SurvivorPercent = 50 | 66 | 100;
 
 export const ANNUITY_TABLE_AGES = [55, 60, 65, 70, 75] as const;
 
@@ -307,10 +308,13 @@ function rateForOptions(input: {
   // derived by doubling the 50% step (see header).
   if (input.lifeType === "joint") {
     const jointFactor50 = tableRateAt("joint50-level-0", a) / base;
-    if (survivor === 100) {
-      rate *= 1 - 2 * (1 - jointFactor50);
+    if (survivor !== 50) {
+      // 66% and 100% have no published row: scale the published
+      // 50% step's percentage cost by survivor/50 (100% doubles
+      // it, exactly as before; 66% applies 1.32x it).
+      rate *= 1 - (survivor / 50) * (1 - jointFactor50);
       notes.push(
-        "The 100% survivor option is priced by doubling the published 50% joint-life step at this age — an estimate, as providers do not publish a 100% joint-life row in the table.",
+        `The ${survivor}% survivor option is priced by scaling the published 50% joint-life step at this age — an estimate, as providers do not publish a ${survivor}% joint-life row in the table.`,
       );
       if (input.escalation === "esc3") {
         rate *= tableRateAt("single-esc3-5", a) / level5;

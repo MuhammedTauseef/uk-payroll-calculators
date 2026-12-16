@@ -1,6 +1,7 @@
 "use client";
 
 import PrintButton from "@/components/PrintButton";
+import { SaveResultButtons } from "@/components/SaveResultButtons";
 import StickyResultBar from "@/components/StickyResultBar";
 
 import { useMemo, useState } from "react";
@@ -261,6 +262,18 @@ export default function AnnuityCalculator({
           </p>
         </div>
 
+        {embedded ? null : (
+          <SaveResultButtons
+            title="Lump sum annuity estimate"
+            filename="lump-sum-annuity-estimate"
+            lines={[
+              `Estimated annuity income: ${gbp.format(result.annualIncome)} a year (${gbp.format(result.monthlyIncome)} a month)`,
+              `Pot ${gbp.format(potNumber)}, ${taxFreePercent}% tax-free cash (${gbp.format(result.taxFreeCash)}), ${gbp.format(result.annuitisedPot)} used to buy the annuity, bought at ${ageNumber}, ${life === "joint" ? "joint life (50% to a partner)" : "single life"}, ${escalation === "level" ? "level payments" : escalation === "fixed3" ? "payments rising 3% a year" : "payments rising with RPI"}, ${guaranteeYears === 0 ? "no guarantee period" : `${guaranteeYears}-year guarantee`}`,
+              `Rate used: ${gbp.format(result.ratePer100k)} a year per £100,000 (typical December 2026 market rates, good health)`,
+              "Estimate only, not a quote — a real quote depends on the provider, your health and postcode. Annuity income is taxed as income.",
+            ]}
+          />
+        )}
         {embedded ? null : <PrintButton />}
       </div>
       {embedded ? null : (

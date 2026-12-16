@@ -150,6 +150,7 @@ export const CATEGORY_BY_HREF: Record<string, string> = {
   "/fixed-term-annuity-calculator": "Money & Finance",
   "/fixed-term-annuity-comparison": "Money & Finance",
   "/annuity-rate-table": "Money & Finance",
+  "/joint-life-annuity-calculator": "Money & Finance",
   "/hr-software-for-accountants": "Business Tools",
   "/sickness-absence-management-software": "Business Tools",
   "/labour-forecasting-calculator": "Business Tools",
@@ -604,6 +605,7 @@ export const RELATED_BY_HREF: Record<string, string[]> = {
     "/free-invoice-generator-uk",
   ],
   "/annuity-calculator": [
+    "/joint-life-annuity-calculator",
     "/annuity-rate-table",
     "/fixed-term-annuity-comparison",
     "/fixed-term-annuity-calculator",
@@ -704,7 +706,17 @@ export const RELATED_BY_HREF: Record<string, string[]> = {
   ],
   "/immediate-needs-annuity-calculator": [
     "/annuity-calculator",
+    "/joint-life-annuity-calculator",
     "/annuity-quote-calculator",
+    "/annuity-rate-table",
+    "/pension-drawdown-calculator",
+  ],
+  "/joint-life-annuity-calculator": [
+    "/annuity-calculator",
+    "/annuity-quote-calculator",
+    "/annuity-rate-table",
+    "/fixed-term-annuity-comparison",
+    "/immediate-needs-annuity-calculator",
     "/pension-drawdown-calculator",
   ],
   "/fixed-term-annuity-calculator": [
@@ -1035,7 +1047,8 @@ const KEYWORDS_BY_HREF: Record<string, string> = {
   "/income-tax-bands": "income tax bands uk which tax band am i in 60% tax trap personal allowance taper scotland bands higher rate",
   "/small-employers-relief-calculator": "small employers relief calculator 45000 test 109% reclaim statutory maternity pay smp claim back eps advance funding",
   "/pension-drawdown-calculator": "pension drawdown flexi access income",
-  "/annuity-quote-calculator": "annuity quote calculator annuity rates calculator joint annuity calculator joint life annuity calculator annuity quotes best annuity rates uk pension annuity quote",
+  "/annuity-quote-calculator": "annuity quote calculator annuity rates calculator annuity quotes best annuity rates uk pension annuity quote",
+  "/joint-life-annuity-calculator": "joint life annuity calculator uk joint annuity calculator spouse pension annuity survivor income 50% 66% 100% joint life annuity rates couples annuity",
   "/fixed-term-annuity-calculator": "fixed term annuity calculator fixed term annuity comparison short term annuity rates fixed term annuity calculator uk maturity value guaranteed income term annuity bridge annuity",
   "/fixed-term-annuity-comparison": "fixed term annuity comparison compare fixed term annuities fixed term annuity rates short term annuity comparison maturity value comparison",
   "/annuity-rate-table": "annuity rate table annuity rates table best annuity rates uk annuity rates by age pension annuity rates december 2026",
@@ -1471,6 +1484,12 @@ export const CARD_COPY_BY_HREF: Record<string, ToolCardCopy> = {
     description: "Sickness absence software compared for UK employers — Bradford Factor triggers, fit notes, SSP tracking and return-to-work workflow, with free Bradford and SSP calculators.",
     audience: "Record spells properly, spot patterns early, pay SSP correctly.",
     linkText: "Open the sickness absence software guide →",
+  },
+  "/joint-life-annuity-calculator": {
+    title: "Joint Life Annuity Calculator UK",
+    description: "What a pension pot pays while you are alive and what 50%, 66% or 100% survivor income continues to your partner — priced from dated published best-buy rates, single-life cost shown alongside.",
+    audience: "The published 50% rate printed in full; 66% and 100% labelled estimates from the same table.",
+    linkText: "Open the joint life annuity calculator →",
   },
   "/annuity-rate-table": {
     title: "Annuity Rate Table UK",
