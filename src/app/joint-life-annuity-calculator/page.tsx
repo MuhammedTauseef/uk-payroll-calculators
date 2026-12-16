@@ -85,6 +85,16 @@ const FAQS: { question: string; answer: string }[] = [
       "A single-life annuity pays you, and only you: the highest starting income, and it stops at your death whenever that comes. A joint-life annuity pays a lower income while you are alive and then continues a chosen share — 50%, 66% or 100% — to your partner for the rest of their life. On £100,000 at 65 in the published table used here, single life pays £8,177 a year and joint life with 50% to a partner pays £7,617: the £560 a year difference is the price of the survivor income. Single life suits someone with no partner to protect, or a partner with enough pension of their own; joint life suits a household that would struggle on one income.",
   },
   {
+    question: "Who can be the second person on a joint life annuity?",
+    answer:
+      "Usually your spouse or civil partner, named when you buy — some providers also offer an 'any spouse' basis, covering whoever you are married to when you die, at a lower income. An unmarried partner can often be covered as a financial dependant, but they may have to prove they were financially dependent on you, and the provider's terms decide. A child can sometimes be named where the provider allows it, though a large age gap can make providers refuse or price it steeply. Both people's age and health feed the quote, so a partner in poor health can raise the income, not just lower it.",
+  },
+  {
+    question: "How long a guarantee period can I add to a joint life annuity?",
+    answer:
+      "This calculator offers the common 0, 5 and 10 year guarantees — payments continue for at least that long even if both of you die early. Some providers sell much longer guarantees, up to 30 years, which protect more of the pot for the family but cut the starting income further. A guarantee and a survivor share solve different problems: the guarantee pays for a fixed term whoever is alive, the survivor share pays your partner for life. Many couples price both before deciding.",
+  },
+  {
     question: "Can I add joint life to an annuity later?",
     answer:
       "No — the survivor share is set when the annuity is bought and cannot be added or increased afterwards, which is why the choice matters even for couples who feel the partner will be fine. If you already hold a single-life annuity, the options are limited to what was bought at the start, such as any guarantee period. The time to price 50%, 66% and 100% against each other is before purchase, which is what the calculator above is for.",

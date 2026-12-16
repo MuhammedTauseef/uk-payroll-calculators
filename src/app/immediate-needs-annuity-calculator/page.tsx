@@ -81,7 +81,7 @@ const FAQS: { question: string; answer: string }[] = [
   {
     question: "What happens if the person dies soon after buying, or no longer needs care?",
     answer:
-      "The income stops at death, and without capital protection the lump sum is gone — that is the central risk of the product, and why the optional capital-protection clause (which returns part of the lump sum on early death, for a higher price) exists. There is usually a cooling-off period of around 30 days after purchase to change your mind; after that the plan normally cannot be cancelled. If care ends and the person no longer needs it, the income can be paid to them instead of the provider, but it then loses its tax-free status.",
+      "The income stops at death, and without capital protection the lump sum is gone — that is the central risk of the product, and why the optional capital-protection clause (which returns a chosen share of the lump sum on early death — commonly 25%, 50% or 75% of it — for a higher price) exists. There is usually a cooling-off period of around 30 days after purchase to change your mind; after that the plan normally cannot be cancelled. If care ends and the person no longer needs it, the income can be paid to them instead of the provider, but it then loses its tax-free status.",
   },
   {
     question: "What are the disadvantages of an immediate needs annuity?",
@@ -97,6 +97,17 @@ const FAQS: { question: string; answer: string }[] = [
     question: "How long does an immediate needs annuity last?",
     answer:
       "For the rest of the person's life — that is the point of the product. There is no term and no pot that runs out: the insurer keeps paying the agreed income, level or rising as chosen, for as long as care is needed and the person is alive, whether that is six months or twenty years. The payments stop at death, which is why the plan is insurance against care lasting longer than the money, rather than a savings account that returns what is left.",
+  },
+  {
+    question:
+      "Will an immediate needs annuity affect benefits or council care funding?",
+    answer:
+      "It can, so check before buying. In England, care funding is means-tested on capital: above £23,250 you normally pay in full, between £14,250 and £23,250 the council contributes with a tariff charge, and below £14,250 capital is ignored (2026/27 limits). Buying a plan spends capital in one go, which changes that assessment, and a large plan income can affect means-tested benefits — MoneyHelper warns to check the benefit position first. Attendance Allowance and NHS Continuing Healthcare are not means-tested, so those are not reduced by the plan. A regulated later-life adviser should run the benefits and funding check as part of the recommendation.",
+  },
+  {
+    question: "What happens if the insurer behind the plan goes bust?",
+    answer:
+      "Annuities from UK-regulated insurers are protected by the Financial Services Compensation Scheme (FSCS) at 100% of the claim with no upper limit, where the policy qualifies as a contract of long-term insurance — the FSCS gives an annuity as its standard example. So the income does not depend on one insurer staying in business for decades; the protection is deliberately stronger than the £85,000 cap that applies to savings and investments.",
   },
   {
     question:

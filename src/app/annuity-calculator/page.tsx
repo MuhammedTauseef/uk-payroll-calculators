@@ -168,6 +168,16 @@ const LUMP_SUM_FAQS: { question: string; answer: string }[] = [
     answer:
       "At 65, on the rates used here, a £50,000 lump sum used in full buys about £4,088 a year — about £341 a month — as a single-life, level annuity. If the £50,000 is a pension pot and you take the usual 25% tax-free cash first, £37,500 is left to buy the annuity and the income is about £3,066 a year. Buying later pays more per pound: the same £50,000 at 75 buys about £5,350 a year on these rates, because the insurer expects to pay it for fewer years.",
   },
+  {
+    question: "Does a lump sum annuity run out, and what if I die early?",
+    answer:
+      "The income never runs out — it is paid for life, however long that is, which is the difference from drawdown, where the pot can be emptied. The other side of the bargain is dying early: a plain single-life annuity with no guarantee stops at death, so the insurer keeps whatever of the lump sum has not been paid back. On the rates used here, £100,000 at 65 paying about £8,176 a year takes roughly 12 years of payments to return the lump sum in cash terms — live well past that and the annuity pays back more than was put in; die well before it and it pays back less. A guarantee period, joint life cover or value protection each soften the early-death side, at the cost of a lower starting income.",
+  },
+  {
+    question: "What happens to my annuity if the insurer goes bust?",
+    answer:
+      "An annuity from a UK-regulated insurer is protected by the Financial Services Compensation Scheme (FSCS) at 100% of the claim with no upper limit, where it qualifies as a contract of long-term insurance — an annuity is the FSCS's own standard example. That is stronger protection than the £85,000 cap on savings and investments, and it is why an annuity income does not stand or fall with one company's fortunes over a 30-year retirement.",
+  },
 ];
 FAQS.push(...LUMP_SUM_FAQS);
 
