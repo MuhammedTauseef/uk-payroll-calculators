@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState, useState, type ChangeEvent } from "react";
+import { useActionState, useRef, useState, type ChangeEvent } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { saveBlogPostAction } from "@/lib/admin/actions";
@@ -85,6 +85,8 @@ export function BlogPostForm({ post }: { post: AdminBlogPostRow | null }) {
   const [slugEdited, setSlugEdited] = useState(post !== null);
   const [description, setDescription] = useState(post?.description ?? "");
   const [status, setStatus] = useState<"draft" | "published">(post?.status ?? "draft");
+  const [body, setBody] = useState(post?.body ?? "");
+  const bodyRef = useRef<HTMLTextAreaElement | null>(null);
   const [coverUrl, setCoverUrl] = useState(post?.cover_image_url ?? "");
   const [uploading, setUploading] = useState(false);
   const [uploadError, setUploadError] = useState<string | null>(null);
@@ -151,6 +153,51 @@ export function BlogPostForm({ post }: { post: AdminBlogPostRow | null }) {
     setCoverUrl("");
     setUploadError(null);
     if (previousUrl) void deleteCoverObject(previousUrl);
+  };
+
+  // Bold / align toolbar (owner order 16 Dec 2026, WordPress-style):
+  // the buttons write the same markup the renderer reads — **text**
+  // for bold, :::center / :::right … ::: around paragraphs for
+  // alignment — so what is saved stays plain, escaped text.
+  const restoreSelection = (start: number, end: number) => {
+    requestAnimationFrame(() => {
+      const textarea = bodyRef.current;
+      if (!textarea) return;
+      textarea.focus();
+      textarea.setSelectionRange(start, end);
+    });
+  };
+
+  const onBold = () => {
+    const textarea = bodyRef.current;
+    if (!textarea) return;
+    const start = textarea.selectionStart;
+    const end = textarea.selectionEnd;
+    const selected = body.slice(start, end);
+    if (selected === "") {
+      setBody(`${body.slice(0, start)}****${body.slice(end)}`);
+      restoreSelection(start + 2, start + 2);
+      return;
+    }
+    setBody(`${body.slice(0, start)}**${selected}**${body.slice(end)}`);
+    restoreSelection(start + 2, end + 2);
+  };
+
+  const onAlign = (align: "center" | "right") => {
+    const textarea = bodyRef.current;
+    if (!textarea) return;
+    let start = textarea.selectionStart;
+    let end = textarea.selectionEnd;
+    if (start === end) {
+      // No selection: align the whole paragraph the cursor is in.
+      start = Math.max(0, body.lastIndexOf("\n\n", start - 1) + 2);
+      const nextBreak = body.indexOf("\n\n", end);
+      end = nextBreak === -1 ? body.length : nextBreak;
+    }
+    const selected = body.slice(start, end);
+    const wrapped = `:::${align}\n${selected}\n:::`;
+    setBody(`${body.slice(0, start)}${wrapped}${body.slice(end)}`);
+    restoreSelection(start, start + wrapped.length);
   };
 
   return (
@@ -262,19 +309,45 @@ export function BlogPostForm({ post }: { post: AdminBlogPostRow | null }) {
         <label className={labelClass} htmlFor="blog-body">
           Body
         </label>
+        <div className="mt-2 flex flex-wrap gap-2">
+          <button type="button" className={outlineButtonClass} onClick={onBold} disabled={pending}>
+            <strong>B</strong>&nbsp;Bold
+          </button>
+          <button
+            type="button"
+            className={outlineButtonClass}
+            onClick={() => onAlign("center")}
+            disabled={pending}
+          >
+            Align centre
+          </button>
+          <button
+            type="button"
+            className={outlineButtonClass}
+            onClick={() => onAlign("right")}
+            disabled={pending}
+          >
+            Align right
+          </button>
+        </div>
         <textarea
           id="blog-body"
           name="body"
           rows={22}
-          defaultValue={post?.body ?? ""}
+          ref={bodyRef}
+          value={body}
+          onChange={(event) => setBody(event.target.value)}
           disabled={pending}
           className={`${inputClass} font-mono text-[13px] leading-6`}
         />
         <span className={hintClass}>
           Simple markup only — everything is shown as plain text, never raw HTML. Start a line
           with <strong>## </strong> for a section heading, with <strong>- </strong> for a bullet
-          list, and leave a blank line between paragraphs. There is no bold or italic —{" "}
-          <strong>**stars**</strong> would show as plain stars. Link like this: [the words to
+          list, and leave a blank line between paragraphs. For <strong>bold</strong>, select the
+          words and press the Bold button, or type <strong>**words**</strong> yourself. To centre
+          or right-align a paragraph, select it (or just click inside it) and press Align centre /
+          Align right — that puts <strong>:::center</strong> before it and <strong>:::</strong>{" "}
+          after it. Link like this: [the words to
           show](/ssp-calculator) for pages on this site, or [the words](https://example.com) for
           outside sites (they open in a new tab). Anything else that looks like a link shows as
           plain text. An image goes on a line of its own, like this:{" "}

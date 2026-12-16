@@ -18,35 +18,50 @@ const LINK_CLASS = "font-semibold text-brand-700 dark:text-brand-300 underline d
 function Segments({ segments }: { segments: BlogTextSegment[] }) {
   return (
     <>
-      {segments.map((segment, index) =>
-        segment.kind === "link" ? (
-          segment.external ? (
-            <a
-              key={index}
-              className={LINK_CLASS}
-              href={segment.href}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              {segment.text}
-            </a>
+      {segments.map((segment, index) => {
+        const inner =
+          segment.kind === "link" ? (
+            segment.external ? (
+              <a
+                className={LINK_CLASS}
+                href={segment.href}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {segment.text}
+              </a>
+            ) : (
+              <Link className={LINK_CLASS} href={segment.href}>
+                {segment.text}
+              </Link>
+            )
           ) : (
-            <Link key={index} className={LINK_CLASS} href={segment.href}>
-              {segment.text}
-            </Link>
-          )
+            <span>{segment.text}</span>
+          );
+        return segment.bold ? (
+          <strong key={index} className="font-bold text-slate-900 dark:text-slate-50">
+            {inner}
+          </strong>
         ) : (
-          <span key={index}>{segment.text}</span>
-        ),
-      )}
+          <span key={index}>{inner}</span>
+        );
+      })}
     </>
   );
+}
+
+function alignClass(align: "center" | "right" | undefined): string {
+  if (align === "center") return " text-center";
+  if (align === "right") return " text-right";
+  return "";
 }
 
 function Block({ block }: { block: BlogBodyBlock }) {
   if (block.kind === "heading") {
     return (
-      <h2 className="mt-10 text-xl font-semibold text-slate-900 dark:text-slate-50">
+      <h2
+        className={`mt-10 text-xl font-semibold text-slate-900 dark:text-slate-50${alignClass(block.align)}`}
+      >
         <Segments segments={block.segments} />
       </h2>
     );
@@ -148,7 +163,9 @@ function Block({ block }: { block: BlogBodyBlock }) {
   }
   if (block.kind === "list") {
     return (
-      <ul className="mt-4 list-disc space-y-2 pl-6 text-base leading-relaxed break-words text-slate-700 dark:text-slate-300">
+      <ul
+        className={`mt-4 list-disc space-y-2 pl-6 text-base leading-relaxed break-words text-slate-700 dark:text-slate-300${alignClass(block.align)}${block.align ? " list-inside" : ""}`}
+      >
         {block.items.map((item, index) => (
           <li key={index}>
             <Segments segments={item} />
@@ -158,7 +175,9 @@ function Block({ block }: { block: BlogBodyBlock }) {
     );
   }
   return (
-    <p className="mt-4 text-base leading-relaxed break-words text-slate-700 dark:text-slate-300">
+    <p
+      className={`mt-4 text-base leading-relaxed break-words text-slate-700 dark:text-slate-300${alignClass(block.align)}`}
+    >
       <Segments segments={block.segments} />
     </p>
   );

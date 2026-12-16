@@ -14,8 +14,17 @@
 //     one data row per line                  -> one real <table>
 //   * any other non-empty lines            -> a paragraph; a blank line
 //     ends the paragraph (soft line breaks join with a space)
-// Inside paragraphs, list items and table cells, an inline link is
-// recognised in the form [text](target) where the target has no
+//   * a line that is exactly ":::center" or ":::right" starts an
+//     aligned section and a line that is exactly ":::" ends it;
+//     paragraphs, headings and lists inside render centre/right
+//     aligned (tables and images keep their own layout)
+// Inside paragraphs, headings, list items and table cells, bold is
+// recognised in the form **text** (owner order 16 Dec 2026 — the
+// editor's Bold button writes exactly this). The text inside must
+// not start or end with a space, so ordinary multiplication like
+// "2 ** 3" never turns bold, and an unmatched "**" stays plain text.
+// An inline link is recognised in the form [text](target) where the
+// target has no
 // spaces and is either:
 //   * an internal path — starts with "/" (but NOT "//"), or
 //   * an external URL — starts with "http://" or "https://".
@@ -29,13 +38,15 @@
 // so an older post can never change meaning by accident.
 
 export type BlogTextSegment =
-  | { kind: "text"; text: string }
-  | { kind: "link"; text: string; href: string; external?: boolean };
+  | { kind: "text"; text: string; bold?: boolean }
+  | { kind: "link"; text: string; href: string; external?: boolean; bold?: boolean };
+
+export type BlogAlign = "center" | "right";
 
 export type BlogBodyBlock =
-  | { kind: "heading"; segments: BlogTextSegment[] }
-  | { kind: "paragraph"; segments: BlogTextSegment[] }
-  | { kind: "list"; items: BlogTextSegment[][] }
+  | { kind: "heading"; segments: BlogTextSegment[]; align?: BlogAlign }
+  | { kind: "paragraph"; segments: BlogTextSegment[]; align?: BlogAlign }
+  | { kind: "list"; items: BlogTextSegment[][]; align?: BlogAlign }
   | { kind: "image"; alt: string; src: string; caption: string | null }
   | {
       kind: "table";
@@ -43,7 +54,12 @@ export type BlogBodyBlock =
       rows: BlogTextSegment[][][];
     };
 
-const LINK_PATTERN = /\[([^\]\n]+)\]\(([^)\s]+)\)/g;
+// One combined scan: **bold** (inner text may itself contain a
+// link) or a [text](target) link (whose text may be **bold**).
+const INLINE_PATTERN =
+  /\*\*(\S(?:[^*\n]*\S)?)\*\*|\[([^\]\n]+)\]\(([^)\s]+)\)/g;
+
+const BOLD_IN_LINK_TEXT = /\*\*(\S(?:[^*\n]*\S)?)\*\*/g;
 
 const IMAGE_PATTERN = /^!\[([^\]\n]*)\]\(([^)\s]+)(?:\s+"([^"\n]*)")?\)$/;
 
@@ -57,22 +73,41 @@ function classifyHref(target: string): "internal" | "external" | null {
   return null;
 }
 
-/** Split one line of post text into plain-text and link parts. */
+/**
+ * Split one line of post text into plain-text, bold and link parts.
+ * Everything stays data — bold is a flag on a segment, rendered as
+ * a React <strong> around escaped text, never as raw HTML.
+ */
 export function parseInlineLinks(text: string): BlogTextSegment[] {
   const segments: BlogTextSegment[] = [];
   let lastIndex = 0;
-  for (const match of text.matchAll(LINK_PATTERN)) {
-    const kind = classifyHref(match[2]);
-    if (kind === null) continue; // not a link: leave the raw text in place
+  for (const match of text.matchAll(INLINE_PATTERN)) {
     const index = match.index ?? 0;
+    if (match[1] !== undefined) {
+      // **bold** — the inside may contain a link; parse it and mark
+      // every part bold.
+      if (index > lastIndex) {
+        segments.push({ kind: "text", text: text.slice(lastIndex, index) });
+      }
+      for (const inner of parseInlineLinks(match[1])) {
+        segments.push({ ...inner, bold: true });
+      }
+      lastIndex = index + match[0].length;
+      continue;
+    }
+    const kind = classifyHref(match[3]);
+    if (kind === null) continue; // not a link: leave the raw text in place
     if (index > lastIndex) {
       segments.push({ kind: "text", text: text.slice(lastIndex, index) });
     }
+    // [**bold words**](/path) — strip the markers, keep the bold.
+    const linkText = match[2].replace(BOLD_IN_LINK_TEXT, "$1");
     segments.push({
       kind: "link",
-      text: match[1],
-      href: match[2],
+      text: linkText,
+      href: match[3],
       ...(kind === "external" ? { external: true } : {}),
+      ...(linkText !== match[2] ? { bold: true } : {}),
     });
     lastIndex = index + match[0].length;
   }
@@ -149,16 +184,25 @@ export function parseBlogBody(body: string): BlogBodyBlock[] {
   const blocks: BlogBodyBlock[] = [];
   let paragraphLines: string[] = [];
   let listItems: string[] = [];
+  let align: BlogAlign | null = null;
 
   const flushParagraph = () => {
     if (paragraphLines.length > 0) {
-      blocks.push({ kind: "paragraph", segments: parseInlineLinks(paragraphLines.join(" ")) });
+      blocks.push({
+        kind: "paragraph",
+        segments: parseInlineLinks(paragraphLines.join(" ")),
+        ...(align !== null ? { align } : {}),
+      });
       paragraphLines = [];
     }
   };
   const flushList = () => {
     if (listItems.length > 0) {
-      blocks.push({ kind: "list", items: listItems.map((item) => parseInlineLinks(item)) });
+      blocks.push({
+        kind: "list",
+        items: listItems.map((item) => parseInlineLinks(item)),
+        ...(align !== null ? { align } : {}),
+      });
       listItems = [];
     }
   };
@@ -166,10 +210,20 @@ export function parseBlogBody(body: string): BlogBodyBlock[] {
   const lines = body.split(/\r?\n/);
   for (let index = 0; index < lines.length; index += 1) {
     const line = lines[index].trim();
+    if (line === ":::center" || line === ":::right" || line === ":::") {
+      flushParagraph();
+      flushList();
+      align = line === ":::" ? null : (line.slice(3) as BlogAlign);
+      continue;
+    }
     if (line.startsWith("## ")) {
       flushParagraph();
       flushList();
-      blocks.push({ kind: "heading", segments: parseInlineLinks(line.slice(3).trim()) });
+      blocks.push({
+        kind: "heading",
+        segments: parseInlineLinks(line.slice(3).trim()),
+        ...(align !== null ? { align } : {}),
+      });
       continue;
     }
     const image = parseImageLine(line);
