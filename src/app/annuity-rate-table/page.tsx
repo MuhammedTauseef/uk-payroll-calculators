@@ -252,6 +252,151 @@ export default function AnnuityRateTablePage() {
 
       <section className="space-y-3">
         <h2 className="text-xl font-semibold text-slate-900 dark:text-slate-50">
+          Annuity rate history: how the best rate has moved
+        </h2>
+        <p className={bodyClass}>
+          Annuity rates are not fixed prices; they move with gilt
+          yields, sometimes week to week. This is the dated record
+          behind the table above — every figure is the yearly
+          income per £100,000 for a healthy 65-year-old, single
+          life and level, from the named published table on the
+          named date. Keep the sources apart: each row is only
+          comparable with rows from the same source, because
+          payment timing and postcode basis differ.
+        </p>
+        <h3 className="text-lg font-semibold text-slate-900 dark:text-slate-50">
+          Hargreaves Lansdown best-buy examples (paid monthly in
+          advance)
+        </h3>
+        <div className={tableWrapClass}>
+          <div className="overflow-x-auto">
+            <table className="w-full min-w-[560px] text-left text-sm">
+              <thead>
+                <tr className="border-b border-slate-200 dark:border-slate-800">
+                  <th className={thClass}>Date generated</th>
+                  <th className={thClass}>
+                    Best income per £100,000 at 65
+                  </th>
+                  <th className={thClass}>Move since previous row</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+                <tr>
+                  <td className={tdClass}>10 September 2026</td>
+                  <td className={tdClass}>£8,081</td>
+                  <td className={tdClass}>—</td>
+                </tr>
+                <tr>
+                  <td className={tdClass}>5 November 2026</td>
+                  <td className={tdClass}>£8,209</td>
+                  <td className={tdClass}>Up £128</td>
+                </tr>
+                <tr>
+                  <td className={tdClass}>19 November 2026</td>
+                  <td className={tdClass}>£8,167</td>
+                  <td className={tdClass}>Down £42</td>
+                </tr>
+                <tr>
+                  <td className={tdClass}>10 December 2026</td>
+                  <td className={tdClass}>£8,176</td>
+                  <td className={tdClass}>Up £9</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <h3 className="text-lg font-semibold text-slate-900 dark:text-slate-50">
+          MoneyHelper provider range via Which? (CB23 postcode, paid
+          annually in arrears)
+        </h3>
+        <div className={tableWrapClass}>
+          <div className="overflow-x-auto">
+            <table className="w-full min-w-[560px] text-left text-sm">
+              <thead>
+                <tr className="border-b border-slate-200 dark:border-slate-800">
+                  <th className={thClass}>Data correct at</th>
+                  <th className={thClass}>Lowest quote at 65</th>
+                  <th className={thClass}>Best quote at 65</th>
+                  <th className={thClass}>Spread</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+                <tr>
+                  <td className={tdClass}>24 November 2026</td>
+                  <td className={tdClass}>£6,704</td>
+                  <td className={tdClass}>£8,151</td>
+                  <td className={tdClass}>£1,447</td>
+                </tr>
+                <tr>
+                  <td className={tdClass}>7 December 2026</td>
+                  <td className={tdClass}>£6,723</td>
+                  <td className={tdClass}>£8,187</td>
+                  <td className={tdClass}>£1,464</td>
+                </tr>
+                <tr>
+                  <td className={tdClass}>14 December 2026</td>
+                  <td className={tdClass}>£6,751</td>
+                  <td className={tdClass}>£8,187</td>
+                  <td className={tdClass}>£1,436</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <h3 className="text-lg font-semibold text-slate-900 dark:text-slate-50">
+          Retirement Line best standard rate at 65 (broker search,
+          separate basis)
+        </h3>
+        <div className={tableWrapClass}>
+          <div className="overflow-x-auto">
+            <table className="w-full min-w-[560px] text-left text-sm">
+              <thead>
+                <tr className="border-b border-slate-200 dark:border-slate-800">
+                  <th className={thClass}>Date</th>
+                  <th className={thClass}>
+                    Best income per £100,000 at 65
+                  </th>
+                  <th className={thClass}>Move since previous row</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+                <tr>
+                  <td className={tdClass}>12 November 2026</td>
+                  <td className={tdClass}>£8,520</td>
+                  <td className={tdClass}>—</td>
+                </tr>
+                <tr>
+                  <td className={tdClass}>1 December 2026</td>
+                  <td className={tdClass}>£8,560</td>
+                  <td className={tdClass}>Up £40</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <p className={bodyClass}>
+          What the record says, plainly: rates climbed into early
+          November, peaked around £8,200 on the Hargreaves Lansdown
+          line, and have sat broadly flat since — the best
+          MoneyHelper quote has held at £8,187 across the 7 and 14
+          December snapshots while the lowest quote edged up, so
+          the reward for shopping around is still over £1,400 a
+          year but no longer widening. Retirement Line&apos;s broker
+          best sits above the MoneyHelper range on both its dates;
+          that is a different search on a different basis, not proof
+          the range above is wrong, and the two should not be
+          averaged.
+        </p>
+        <p className={bodyClass}>
+          Cite this page as: UK Payroll Calculators, “Annuity Rate
+          Table UK — December 2026”,
+          payrollcalc.co.uk/annuity-rate-table, rates as dated in
+          the tables above. History last updated 16 December 2026.
+        </p>
+      </section>
+
+      <section className="space-y-3">
+        <h2 className="text-xl font-semibold text-slate-900 dark:text-slate-50">
           Reading the table without fooling yourself
         </h2>
         <p className={bodyClass}>
