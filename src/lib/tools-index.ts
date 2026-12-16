@@ -154,6 +154,7 @@ export const CATEGORY_BY_HREF: Record<string, string> = {
   "/sickness-absence-management-software": "Business Tools",
   "/labour-forecasting-calculator": "Business Tools",
   "/sent-home-pay-checker": "Pay & Salary",
+  "/enhanced-maternity-pay-repayment-calculator": "Family & Baby",
   "/cms-calculator": "Family & Baby",
   "/stone-to-kg-converter": "Converters",
   "/kg-to-stone-converter": "Converters",
@@ -370,6 +371,7 @@ export const RELATED_BY_HREF: Record<string, string[]> = {
     "/small-employers-relief-calculator",
   ],
   "/maternity-pay-calculator": [
+    "/enhanced-maternity-pay-repayment-calculator",
     "/paternity-pay-calculator",
     "/shared-parental-leave-calculator",
     "/nhs-maternity-pay-calculator",
@@ -734,6 +736,13 @@ export const RELATED_BY_HREF: Record<string, string[]> = {
     "/auto-enrolment-calculator",
     "/payroll-cut-off-date-calculator",
   ],
+  "/enhanced-maternity-pay-repayment-calculator": [
+    "/maternity-pay-calculator",
+    "/nhs-maternity-pay-calculator",
+    "/annual-leave-calculator",
+    "/shared-parental-leave-calculator",
+    "/childcare-calculator",
+  ],
   "/sent-home-pay-checker": [
     "/ssp-calculator",
     "/how-much-is-statutory-sick-pay",
@@ -1031,6 +1040,7 @@ const KEYWORDS_BY_HREF: Record<string, string> = {
   "/fixed-term-annuity-comparison": "fixed term annuity comparison compare fixed term annuities fixed term annuity rates short term annuity comparison maturity value comparison",
   "/annuity-rate-table": "annuity rate table annuity rates table best annuity rates uk annuity rates by age pension annuity rates december 2026",
   "/hr-software-for-accountants": "hr software for accountants payroll software for accountants bureau payroll software accountants hr software uk practice management",
+  "/enhanced-maternity-pay-repayment-calculator": "enhanced maternity pay repayment calculator pay back maternity pay clawback return to work clause annual leave count occupational maternity pay repay uk",
   "/sent-home-pay-checker": "do i get paid if i am sent home from work sent home early pay sent home without pay guarantee pay lay off pay suspended pay uk",
   "/labour-forecasting-calculator": "labour forecasting software labour forecasting calculator forecast labour demand labour cost percentage sales per labour hour staffing forecast uk",
   "/sickness-absence-management-software": "sickness absence management software absence management tool sickness management software bradford factor calculator ssp tracking fit note return to work",
