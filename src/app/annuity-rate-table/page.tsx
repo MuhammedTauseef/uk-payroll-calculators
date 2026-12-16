@@ -15,7 +15,7 @@ import RelatedGuides from "@/components/RelatedGuides";
 export const metadata: Metadata = pageMetadata(
   "/annuity-rate-table",
   "Annuity Rate Table UK — December 2026 Rates by Age",
-  "UK annuity rate table for December 2026: income per £100,000 at 55 to 75, single and joint life, level, rising and RPI-linked, from dated published best-buy tables.",
+  "Annuity rates comparison UK, December 2026: comparing annuities by age, income per £100,000 at 55 to 75, single and joint life, from dated published best-buy tables.",
 );
 
 const gbp = new Intl.NumberFormat("en-GB", {
@@ -104,6 +104,26 @@ const FAQS: { question: string; answer: string }[] = [
     question: "How often do annuity rates change?",
     answer:
       "Constantly, because they are priced from gilt yields. The 15-year gilt yield was about 5.6% in late October 2026, which is why rates sit near their best levels in over a decade. A table like this one is a dated snapshot — December 2026, sources named — and a real quote is only fixed when a provider issues it, usually guaranteed for a limited window. This page is re-checked against published best-buy tables and re-anchored when it drifts.",
+  },
+  {
+    question: "What is the best way to compare annuities?",
+    answer:
+      "Compare like-for-like, then compare the spread. Fix the shape first — same age, same pot after tax-free cash, single or joint life, level or rising, guarantee period, payment timing — because changing any one changes the income. Then collect open-market quotes for that exact shape and judge them against a dated benchmark: in December 2026 the MoneyHelper provider range at 65 was £6,751 to £8,187 a year per £100,000, correct at 14 December 2026. A quote near the bottom of that range is not a bad product, it is a bad price for the same product.",
+  },
+  {
+    question: "Is it better to have one annuity or multiple annuities?",
+    answer:
+      "Often a split beats a single purchase. One annuity covering essential spending, with the rest in drawdown or a fixed term, keeps flexibility while guaranteeing the bills. Buying in stages also spreads timing risk: rates move with gilt yields, and a second purchase at an older age pays a higher rate and may qualify for an enhanced rate if health changes. The costs are complexity and smaller pots per purchase — some providers set minimums — so the split should match a real plan, not just a feeling of safety.",
+  },
+  {
+    question: "What is the best annuity to buy right now?",
+    answer:
+      "There is no single best annuity, only a best quote for your shape. On dated December 2026 figures, the highest published standard rate at 65 was Retirement Line's £8,560 a year per £100,000 on 1 December 2026, with Hargreaves Lansdown best-buy examples at £8,176 generated 10 December. Enhanced annuities pay more for health conditions and smoking. The best buy for you is the highest like-for-like quote after disclosing health honestly — which is why the comparison matters more than any single name.",
+  },
+  {
+    question: "How do you compare annuities in the UK?",
+    answer:
+      "Through the open market, not your pension provider's own offer. FCA data for 2024-25, reported by Which? in November 2025, shows 62% of buyers shopped around and bought from a new company, while 38% stayed with their provider. Use a comparison service or collect quotes directly, disclose health and lifestyle in full, keep the shape identical across quotes, and check what each service's panel includes — some comparison services do not quote fixed-term annuities at all. Postcode also moves quotes, so use your real one.",
   },
 ];
 
@@ -247,6 +267,65 @@ export default function AnnuityRateTablePage() {
             annuity quote calculator
           </Link>{" "}
           estimates your quote after tax, including a health uplift.
+        </p>
+      </section>
+
+
+      <section className="space-y-3">
+        <h2 className="text-xl font-semibold text-slate-900 dark:text-slate-50">
+          Comparing annuities: annuity rates comparison in one place
+        </h2>
+        <p className={bodyClass}>
+          This page is our annuity rates comparison hub — the one
+          place comparative annuity rates are gathered, dated and
+          kept apart by source, so “comparing annuities” starts
+          from checkable numbers rather than a sales headline.
+          Three different figures get confused in almost every
+          comparison. An <strong>average</strong> rate — Legal
+          &amp; General put the average at 7.45% on 14 December
+          2026, on an average premium of £70,000 at average age
+          65 — describes what buyers actually got, across every
+          shape of annuity. A <strong>best-buy</strong> rate —
+          £8,176 a year per £100,000 at 65 on Hargreaves Lansdown
+          examples generated 10 December 2026, £8,560 from
+          Retirement Line on 1 December — is the top of the
+          standard market for one exact shape. An{" "}
+          <strong>enhanced</strong> rate pays more again for
+          health conditions and smoking; Which? quotes in June
+          2025 found enhanced annuities paying 6% to 15% more
+          than standard. Comparing an average against a best-buy
+          against an enhanced quote is how buyers mislead
+          themselves.
+        </p>
+        <p className={bodyClass}>
+          The like-for-like checklist, before any rate: age and
+          pot after tax-free cash; single or joint life, and the
+          survivor percentage; level, fixed-rising or RPI-linked;
+          guarantee period or value protection; payment timing;
+          health and lifestyle disclosed in full; real postcode —
+          providers price by postcode, and published comparisons
+          show several percent between areas. Hold all of that
+          still and the provider spread is pure price: £6,751 to
+          £8,187 a year per £100,000 at 65 in the MoneyHelper
+          range correct at 14 December 2026, over £1,400 a year
+          for the identical product. Our{" "}
+          <Link
+            href="/blog/pension-annuity-comparison-uk"
+            className={linkClass}
+          >
+            pension annuity comparison guide
+          </Link>{" "}
+          is the step-by-step companion to this hub, the{" "}
+          <Link href="/fixed-term-annuity-comparison" className={linkClass}>
+            fixed term annuity comparison
+          </Link>{" "}
+          covers guaranteed income for a set term with money back,
+          and the{" "}
+          <Link href="/joint-life-annuity-calculator" className={linkClass}>
+            joint life annuity calculator
+          </Link>{" "}
+          prices the survivor options in the table above on your
+          own pot.
         </p>
       </section>
 

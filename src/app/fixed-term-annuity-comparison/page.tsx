@@ -91,6 +91,26 @@ const FAQS: { question: string; answer: string }[] = [
     answer:
       "Not from a published table, because none exists in the UK: MoneyHelper, Standard Life, Legal & General and Age Partnership describe fixed-term annuities but publish no comparison rates, checked in December 2026. Anyone showing a precise fixed-term rate table without a quote is inventing it. The honest route is a transparent model for the shape of the answer — income against maturity value against term — followed by open-market quotes, where health, postcode and death-benefit choices move the real figure.",
   },
+  {
+    question: "What is a 5 year fixed term annuity?",
+    answer:
+      "A fixed term annuity that pays a guaranteed income for five years, then returns a guaranteed maturity value you choose again with. Five years suits bridging to State Pension age or to a planned lifetime decision. A reported Standard Life example in October 2026 — age 65, £100,000 pot — paid £13,800 a year for 5 years with £50,000 back at the end; that is a dated reported example, not a current quote, and the income looks high precisely because half the pot comes back after only five years. Total back on that example is £119,000 over the term, before tax on the income.",
+  },
+  {
+    question: "Can you get a 10 year fixed term annuity?",
+    answer:
+      "Yes — 10 years is the most common fixed term, inside the 3 to 25 year range providers such as Standard Life offer. The same reported Standard Life example from October 2026, age 65 with a £100,000 pot, paid £9,100 a year for 10 years with £50,000 maturity value: £141,000 back in total before tax, spread over twice as long. Compare that shape, not just the yearly income, against the 5-year version and against lifetime income on the annuity rate table.",
+  },
+  {
+    question: "What happens at the end of a fixed term annuity?",
+    answer:
+      "The income stops and the guaranteed maturity value is paid back into your pension. You then choose again with it: buy a lifetime annuity at an older age, when rates are higher and a health change may qualify you for an enhanced rate; move it to drawdown; or take it as taxable pension income. There is no second round of tax-free cash on the maturity value — the usual 25% was taken at the start — and nothing happens automatically, so the decision date needs planning before the term ends. If rates have fallen by then, the maturity value buys less income than it would have at the start: that is the risk the flexibility carries.",
+  },
+  {
+    question: "What happens if I die during a fixed term annuity?",
+    answer:
+      "It depends entirely on the death benefits you chose at the start, and this is where fixed-term quotes quietly differ. With no protection, income stops and no maturity value is paid. With value protection or a guarantee, some or all of the remaining value can pass to a nominated beneficiary. Protection costs income or maturity value, so two quotes with the same headline income can be very different products — always compare the death benefit alongside the income, term and maturity value.",
+  },
 ];
 
 const faqJsonLd = {
@@ -322,6 +342,101 @@ export default function FixedTermAnnuityComparisonPage() {
             income tax bands guide
           </Link>{" "}
           shows where annuity income lands once it starts.
+        </p>
+      </section>
+
+
+      <section className="space-y-3">
+        <h2 className="text-xl font-semibold text-slate-900 dark:text-slate-50">
+          Fixed term annuity comparison by provider: who offers what
+        </h2>
+        <p className={bodyClass}>
+          No provider publishes fixed-term comparison rates, checked
+          in December 2026 — every figure sits behind a personal
+          quote. What can be compared openly is the shape of each
+          offer: term range, minimum pot, and how you reach a real
+          figure. Terms run from 3 to 25 years at providers such as
+          Standard Life (minimum £10,000, ages 55 to 85, usually
+          through an adviser), while MoneyHelper describes terms of
+          1 to 40 years with 5 to 10 most common, and comparison
+          services such as Age Partnership compare maturity values
+          like-for-like by phone. Annuity Ready, a whole-market
+          comparison service, states plainly that it does not quote
+          fixed-term annuities at all — a fixed-term buyer who
+          starts there reaches a dead end.
+        </p>
+        <div className={tableWrapClass}>
+          <div className="overflow-x-auto">
+            <table className="w-full min-w-[620px] text-left text-sm">
+              <thead>
+                <tr className="border-b border-slate-200 dark:border-slate-800">
+                  <th className={thClass}>Route</th>
+                  <th className={thClass}>Terms described</th>
+                  <th className={thClass}>Published rate table?</th>
+                  <th className={thClass}>How you get a figure</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+                <tr>
+                  <td className={tdClass}>Standard Life</td>
+                  <td className={tdClass}>3–25 years, £10,000 minimum</td>
+                  <td className={tdClass}>No</td>
+                  <td className={tdClass}>Personal quote, usually via adviser</td>
+                </tr>
+                <tr>
+                  <td className={tdClass}>Legal &amp; General, Aviva, LV=</td>
+                  <td className={tdClass}>Fixed-term options described</td>
+                  <td className={tdClass}>No</td>
+                  <td className={tdClass}>Personal quote; LV= has a calculator form</td>
+                </tr>
+                <tr>
+                  <td className={tdClass}>Age Partnership</td>
+                  <td className={tdClass}>Comparison service</td>
+                  <td className={tdClass}>No</td>
+                  <td className={tdClass}>Phone comparison of maturity values</td>
+                </tr>
+                <tr>
+                  <td className={tdClass}>MoneyHelper</td>
+                  <td className={tdClass}>Guidance: 1–40 years, 5–10 common</td>
+                  <td className={tdClass}>No fixed-term table</td>
+                  <td className={tdClass}>Guidance only, then shop around</td>
+                </tr>
+                <tr>
+                  <td className={tdClass}>This page</td>
+                  <td className={tdClass}>3–25 years modelled openly</td>
+                  <td className={tdClass}>Model printed, dated</td>
+                  <td className={tdClass}>Calculator below, then real quotes</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <p className={bodyClass}>
+          One dated real-world anchor exists. A Standard Life
+          example reported in October 2026 — age 65, £100,000 pot —
+          paid £13,800 a year for 5 years with £50,000 maturity
+          value, or £9,100 a year for 10 years with the same
+          £50,000 back. That is a reported example from October
+          2026, not a December quote, and its shape matches this
+          page&apos;s model: halve the term and the income jumps,
+          because the same maturity value is returned sooner. When
+          you collect quotes, compare like-for-like — same term,
+          same maturity value, same death benefit, same escalation,
+          same payment timing — or the numbers cannot be compared
+          at all. A fixed term is also the wrong product for some
+          buyers: a health condition may make an enhanced lifetime
+          annuity pay far more, and a Defined Benefit pension or a
+          Guaranteed Annuity Rate should never be given up for a
+          fixed term without advice. The lifetime side of that
+          choice is priced on the{" "}
+          <Link href="/annuity-rate-table" className={linkClass}>
+            annuity rate table
+          </Link>
+          , and joint-life lifetime income on the{" "}
+          <Link href="/joint-life-annuity-calculator" className={linkClass}>
+            joint life annuity calculator
+          </Link>
+          .
         </p>
       </section>
 
