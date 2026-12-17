@@ -301,6 +301,10 @@ export default function TakeHomePayCalculatorPage() {
           <Link href="/40k-after-tax-uk" className={linkClass}>
             £40k after tax page
           </Link>
+          , and the £35,000 case is on the{" "}
+          <Link href="/take-home-salary-35000" className={linkClass}>
+            take home salary on £35,000 page
+          </Link>
           .
         </p>
       </section>
