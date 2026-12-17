@@ -2,6 +2,7 @@
 
 import PrintButton from "@/components/PrintButton";
 import StickyResultBar from "@/components/StickyResultBar";
+import { SaveResultButtons } from "@/components/SaveResultButtons";
 
 import { useMemo, useState } from "react";
 import {
@@ -38,8 +39,14 @@ const FREQUENCY_MULTIPLIER: Record<Frequency, number> = {
   hour: 52, // times hours per week, applied separately
 };
 
-export default function SalaryAfterTax30000Calculator() {
-  const [amount, setAmount] = useState("30000");
+export default function SalaryAfterTax30000Calculator({
+  defaultAmount = "30000",
+  salaryLabel = "£30,000",
+}: {
+  defaultAmount?: string;
+  salaryLabel?: string;
+} = {}) {
+  const [amount, setAmount] = useState(defaultAmount);
   const [frequency, setFrequency] = useState<Frequency>("year");
   const [hoursPerWeek, setHoursPerWeek] = useState("37.5");
   const [region, setRegion] = useState<TaxRegion>("rest-uk");
@@ -137,7 +144,7 @@ export default function SalaryAfterTax30000Calculator() {
             className={inputClass}
           />
           <p className={helperClass}>
-            Pre-filled at £30,000 a year — the salary this page is
+            Pre-filled at {salaryLabel} a year — the salary this page is
             about. Change it to model your own payslip.
           </p>
         </div>
@@ -565,6 +572,18 @@ export default function SalaryAfterTax30000Calculator() {
           </p>
         </div>
 
+        <SaveResultButtons
+          title={`Take-home pay on ${gbp.format(result.grossAnnual)}`}
+          filename="take-home-pay-result"
+          lines={[
+            `Take-home pay: ${gbp.format(result.takeHomeMonthly)} a month (${gbp.format(result.takeHomeAnnual)} a year)`,
+            `Gross salary: ${gbp.format(result.grossAnnual)} a year`,
+            `Income Tax: ${gbp.format(result.incomeTax)} a year`,
+            `National Insurance: ${gbp.format(result.nationalInsurance)} a year`,
+            `Take-home a week: ${gbp.format(result.takeHomeWeekly)}`,
+            "2026/27 rates, standard tax code unless changed above.",
+          ]}
+        />
         <PrintButton />
       </div>
       <StickyResultBar
