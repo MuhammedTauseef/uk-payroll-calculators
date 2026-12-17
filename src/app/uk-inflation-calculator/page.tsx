@@ -15,8 +15,8 @@ import RelatedGuides from "@/components/RelatedGuides";
 
 export const metadata: Metadata = pageMetadata(
   "/uk-inflation-calculator",
-  "UK Inflation Calculator — What Money Is Worth Today (ONS CPI)",
-  "Free UK inflation calculator using official ONS CPI data from 1988: what any amount is worth today, total price change, and the pay rise needed since then just to keep up.",
+  "UK Inflation Calculator | Bank of England CPI Method",
+  "UK inflation calculator using the Bank of England method and official ONS CPI data from 1988: what money is worth today and the pay rise needed to keep up.",
 );
 
 const gbp = new Intl.NumberFormat("en-GB", {
@@ -73,12 +73,12 @@ const FAQS: { question: string; answer: string }[] = [
   {
     question: "What pay rise do I need to keep up with inflation?",
     answer:
-      "Your salary has to rise by the same percentage prices rose over the period. A £30,000 salary in 2019 needs to be about £40,325 in 2026 to buy the same things — a rise of about 34.4% in total, because CPI rose 9.1% in 2022 and 7.3% in 2023 on calendar-year averages. Anything less than the inflation figure for your period is a real-terms pay cut, however it is presented. The calculator above does this for your own salary and start year; the pay rise calculator then shows what a given rise does to take-home pay after tax and National Insurance.",
+      "Your salary has to rise by the same percentage prices rose over the period. A £30,000 salary in 2019 needs to be about £40,213 in 2026 to buy the same things — a rise of about 34.0% in total, because CPI rose 9.1% in 2022 and 7.3% in 2023 on calendar-year averages. Anything less than the inflation figure for your period is a real-terms pay cut, however it is presented. The calculator above does this for your own salary and start year; the pay rise calculator then shows what a given rise does to take-home pay after tax and National Insurance.",
   },
   {
     question: "What is £100 from 2000 worth today?",
     answer:
-      "About £199 in 2026 money. The ONS CPI index averaged 72.7 in 2000 and reached 144.9 in October 2026, so prices have roughly doubled in 26 years — an average of about 2.7% a year. Put the other way round, £100 today buys roughly what £50 bought in 2000. Cash kept under the mattress since 2000 has lost about half its buying power, which is why savings returns are always quoted against inflation.",
+      "About £199 in 2026 money. The ONS CPI index averaged 72.7 in 2000 and stood at 144.5 in November 2026, so prices have roughly doubled in 26 years — an average of about 2.7% a year. Put the other way round, £100 today buys roughly what £50 bought in 2000. Cash kept under the mattress since 2000 has lost about half its buying power, which is why savings returns are always quoted against inflation.",
   },
   {
     question: "What is the difference between CPI, CPIH and RPI?",
@@ -93,7 +93,7 @@ const FAQS: { question: string; answer: string }[] = [
   {
     question: "Is the UK inflation calculator accurate?",
     answer:
-      "It is accurate to the ONS CPI series it uses, from 1988 to October 2026, with November 2026 CPI due on 16 December 2026. It measures average prices, so your own inflation can differ, and years before 1988 need the Bank of England calculator instead.",
+      "It is accurate to the ONS CPI series it uses, from 1988 to November 2026 (published 16 December 2026; the next ONS release is 20 January 2027). It measures average prices, so your own inflation can differ, and years before 1988 need the Bank of England calculator instead.",
   },
   {
     question: "Who benefits from inflation?",
@@ -101,9 +101,19 @@ const FAQS: { question: string; answer: string }[] = [
       "Borrowers with fixed-rate debts benefit most, because they repay in pounds worth less than they borrowed. Cash savers and workers whose pay rises lag behind prices lose purchasing power.",
   },
   {
+    question: "Is this the Bank of England inflation calculator?",
+    answer:
+      "No — this is PayrollCalc's own calculator, not an official Bank of England tool. It uses the same method and the same data for 1988 onwards: ONS Consumer Prices Index figures, calendar-year averages for past years and the latest monthly index for the current year, with the amount scaled by the ratio of the two index values. The Bank of England's own calculator goes much further back, using modelled CPI estimates before 1988, the ONS Composite Price Index to 1750 and older cost-of-living estimates before that. For amounts from 1988 onwards the two give the same answer; before 1988, use the Bank's calculator.",
+  },
+  {
+    question: "What is the current UK inflation rate?",
+    answer:
+      "CPI inflation was 3.6% in the 12 months to November 2026, unchanged from October (ONS, published 16 December 2026). That is above the Bank of England's 2% target, which is set by the Government for CPI. The 3.6% is a 12-month change, not a monthly one — prices actually fell slightly in November itself. The next ONS release, for December 2026, is due on 20 January 2027.",
+  },
+  {
     question: "What will £1 million be worth in 30 years?",
     answer:
-      "Illustratively, about £552,000 in today's money if inflation averages 2% a year, and about £346,000 if it averages 3.6%, the October 2026 CPI rate. Future inflation is unknown, so treat both as scenarios, not forecasts.",
+      "Illustratively, about £552,000 in today's money if inflation averages 2% a year, and about £346,000 if it averages 3.6%, the November 2026 CPI rate. Future inflation is unknown, so treat both as scenarios, not forecasts.",
   },
 ];
 
@@ -147,16 +157,19 @@ export default function UkInflationCalculatorPage() {
 
       <section className="space-y-3">
         <h1 className="text-3xl font-bold tracking-tight text-slate-900 dark:text-slate-50 sm:text-4xl">
-          UK Inflation Calculator
+          UK Inflation Calculator — Bank of England Method
         </h1>
         {/* Answer-first intro (40–60 words). */}
         <p className={bodyClass}>
           £100 in 2000 is worth about {gbp.format(HUNDRED_2000.equivalent)}{" "}
           in 2026 — prices have roughly doubled. This UK inflation
-          calculator uses official ONS CPI data back to 1988, and
-          answers the pay question too: a £30,000 salary in 2019
-          needs {gbp.format(SALARY_2019.equivalent)} today just to
-          stand still.
+          calculator works the same way as the Bank of England
+          inflation calculator, on official ONS CPI data back to
+          1988, and answers the pay question too: a £30,000 salary
+          in 2019 needs {gbp.format(SALARY_2019.equivalent)} today
+          just to stand still. It is not an official Bank of
+          England tool — the data and method are the Bank&apos;s,
+          the pay and savings worked examples are ours.
         </p>
         <p className={bodyClass}>
           PayrollCalc — UK Payroll Calculators — is a free library of
@@ -167,8 +180,8 @@ export default function UkInflationCalculatorPage() {
         </p>
         <p className="text-sm text-slate-500 dark:text-slate-400">
           By Muhammad Tauseef, CEO, PayrollCalc · ONS CPI data checked
-          10 December 2026 (latest release: October 2026, published
-          18 November 2026).
+          17 December 2026 (latest release: November 2026, published
+          16 December 2026).
         </p>
       </section>
 
@@ -287,7 +300,7 @@ export default function UkInflationCalculatorPage() {
           The test is the real return: divide one plus the interest
           rate you actually keep, after any tax on the interest, by
           one plus inflation, then subtract one. At the latest CPI
-          rate of 3.6% in the 12 months to October 2026, an account
+          rate of 3.6% in the 12 months to November 2026, an account
           paying 4% tax-free has a real return of about 0.39% a
           year — £10,000 becomes £10,400, but that buys only about
           £10,039 worth of goods in today&apos;s money. An account
@@ -336,9 +349,10 @@ export default function UkInflationCalculatorPage() {
           figure this one uses: the ONS Consumer Prices Index
           (series D7BT, 2015 = 100) as calendar-year averages, with
           the published annual rate (series D7G7) beside it. 2026 is
-          the latest monthly index, October 2026, because the 2026
+          the latest monthly index, November 2026, because the 2026
           annual average does not exist until early 2027; CPI rose
-          3.6% in the 12 months to October 2026.
+          3.6% in the 12 months to November 2026, unchanged from
+          October.
         </p>
         <div className={tableWrapClass}>
           <table className="w-full text-left text-sm table-stack">
@@ -347,6 +361,7 @@ export default function UkInflationCalculatorPage() {
                 <th className={thClass}>Year</th>
                 <th className={thClass}>CPI index (2015 = 100)</th>
                 <th className={thClass}>Annual inflation rate</th>
+                <th className={thClass}>£100 then, in 2026 money</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
@@ -356,13 +371,22 @@ export default function UkInflationCalculatorPage() {
                     className={`${tdClass} font-medium text-slate-900 dark:text-slate-50`}
                   >
                     {row.year}
-                    {row.year === 2026 ? " (Oct, latest month)" : ""}
+                    {row.year === 2026 ? " (Nov, latest month)" : ""}
                   </td>
                   <td className={tdClass}>{row.index.toFixed(1)}</td>
                   <td className={tdClass}>
                     {row.annualRate === null
                       ? "—"
                       : `${row.annualRate.toFixed(1)}%`}
+                  </td>
+                  <td className={tdClass}>
+                    {gbp.format(
+                      calculateUkInflation({
+                        amount: 100,
+                        startYear: row.year,
+                        endYear: 2026,
+                      }).equivalent,
+                    )}
                   </td>
                 </tr>
               ))}
@@ -372,7 +396,7 @@ export default function UkInflationCalculatorPage() {
         <p className="text-sm text-slate-500 dark:text-slate-400">
           Source: Office for National Statistics, Consumer price
           inflation time series D7BT and D7G7 (dataset MM23), read
-          10 December 2026; last published 18 November 2026. Annual
+          17 December 2026; last published 16 December 2026. Annual
           figures are calendar-year averages, not December to
           December. ONS publishes to one decimal place, so a rate
           recomputed from the rounded index can differ from the
@@ -386,10 +410,10 @@ export default function UkInflationCalculatorPage() {
           Money before 1988, purchasing power and who benefits from inflation
         </h2>
         <p className={bodyClass}>
-          This calculator uses ONS CPI data from 1988, so it answers questions like what £100 in 1990 is worth today — £259.21 in 2026 on the table above — but it cannot price £50 in 1980, six shillings, or £10,000 in 1850. Those need the Bank of England inflation calculator, which stitches together older price series; mixing the two without saying so would give a false sense of precision. The same care applies to a historical salary: put the salary and its year into the calculator, then compare the result with pay today to see whether that job paid more or less in purchasing power, not just in pounds.
+          This calculator uses ONS CPI data from 1988, so it answers questions like what £100 in 1990 is worth today — £258.50 in 2026 on the table above — but it cannot price £50 in 1980, six shillings, or £10,000 in 1850. Those need the Bank of England inflation calculator, which stitches together older price series; mixing the two without saying so would give a false sense of precision. The same care applies to a historical salary: put the salary and its year into the calculator, then compare the result with pay today to see whether that job paid more or less in purchasing power, in buying power.
         </p>
         <p className={bodyClass}>
-          Inflation quietly transfers purchasing power. Borrowers with fixed-rate debts benefit, because they repay in pounds worth less than the pounds they borrowed; savers holding cash and workers whose pay rises lag prices lose. Looking forward is only ever illustrative: £1 million in 30 years would be worth about £552,000 in today&apos;s money if inflation averaged the Bank of England 2% target, and about £346,000 if it averaged 3.6%, the October 2026 CPI rate. That gap is why pension and savings decisions are judged against inflation, and why our <Link href="/pay-rise-calculator" className={linkClass}>pay rise calculator</Link> compares your rise with prices rather than with zero.
+          Inflation quietly transfers purchasing power. Borrowers with fixed-rate debts benefit, because they repay in pounds worth less than the pounds they borrowed; savers holding cash and workers whose pay rises lag prices lose. Looking forward is only ever illustrative: £1 million in 30 years would be worth about £552,000 in today&apos;s money if inflation averaged the Bank of England 2% target, and about £346,000 if it averaged 3.6%, the November 2026 CPI rate. That gap is why pension and savings decisions are judged against inflation, and why our <Link href="/pay-rise-calculator" className={linkClass}>pay rise calculator</Link> compares your rise with prices rather than with zero.
         </p>
       </section>
 
@@ -444,6 +468,22 @@ export default function UkInflationCalculatorPage() {
             </div>
           ))}
         </div>
+      </section>
+
+      <section className="space-y-3">
+        <h2 className="text-xl font-semibold text-slate-900 dark:text-slate-50">
+          Your next step
+        </h2>
+        <p className={bodyClass}>
+          Run your salary and its start year through the calculator
+          above, then take that figure to the{" "}
+          <Link href="/pay-rise-calculator" className={linkClass}>
+            pay rise calculator
+          </Link>{" "}
+          — it shows what a rise that matches inflation does to
+          your monthly take-home pay after tax and National
+          Insurance.
+        </p>
       </section>
 
       <RelatedCalculators href="/uk-inflation-calculator" />

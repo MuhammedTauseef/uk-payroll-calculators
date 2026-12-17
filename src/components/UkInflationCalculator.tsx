@@ -1,6 +1,7 @@
 "use client";
 
 import PrintButton from "@/components/PrintButton";
+import { SaveResultButtons } from "@/components/SaveResultButtons";
 import StickyResultBar from "@/components/StickyResultBar";
 
 import { useMemo, useState } from "react";
@@ -102,13 +103,13 @@ export default function UkInflationCalculator() {
             {CPI_YEARS.map((y) => (
               <option key={y.year} value={y.year}>
                 {y.year}
-                {y.year === CPI_LAST_YEAR ? " (latest, Oct 2026)" : ""}
+                {y.year === CPI_LAST_YEAR ? " (latest, Nov 2026)" : ""}
               </option>
             ))}
           </select>
           <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
             {CPI_LAST_YEAR} uses the latest monthly CPI index
-            (October 2026) — the annual average does not exist yet.
+            (November 2026) — the annual average does not exist yet.
           </p>
         </div>
       </div>
@@ -195,6 +196,15 @@ export default function UkInflationCalculator() {
           </p>
         </div>
 
+        <SaveResultButtons
+          title="UK Inflation Calculator"
+          filename="uk-inflation-calculator"
+          lines={[
+            `${gbp.format(result.amount)} in ${result.startYear} had the same buying power as ${gbp.format(result.equivalent)} in ${result.endYear}.`,
+            `Total price change: ${result.totalChangePercent.toFixed(1)}%. Average inflation: ${result.averageAnnualPercent.toFixed(2)}% a year.`,
+            `ONS CPI index (2015 = 100): ${result.startIndex} (${result.startYear}) to ${result.endIndex} (${result.endYear}). Bank of England method; November 2026 CPI checked 17 December 2026.`,
+          ]}
+        />
         <PrintButton />
       </div>
       <StickyResultBar

@@ -4,11 +4,11 @@
  * Data: ONS series D7BT (CPI index, 2015 = 100, calendar-year
  * averages) and D7G7 (CPI annual rate, calendar-year average %),
  * dataset MM23, read from the ONS time-series data files on
- * 10 December 2026. Both series were last published 18 November
- * 2026 (October 2026 bulletin); the next release is 16 December
- * 2026. 2026 has no annual average yet, so the current-year value
- * is the latest monthly index — 144.9 in October 2026, when CPI
- * rose 3.6% in the 12 months to October 2026.
+ * 17 December 2026. Both series were last published 16 December
+ * 2026 (November 2026 bulletin); the next release is 20 January
+ * 2027. 2026 has no annual average yet, so the current-year value
+ * is the latest monthly index — 144.5 in November 2026, when CPI
+ * rose 3.6% in the 12 months to November 2026.
  *
  * Method: the same index-ratio method the Bank of England's
  * inflation calculator uses — amount in year B = amount in year A
@@ -67,9 +67,9 @@ export const CPI_YEARS: CpiYear[] = [
   { year: 2023, index: 130.5, annualRate: 7.3 },
   { year: 2024, index: 133.9, annualRate: 2.5 },
   { year: 2025, index: 138.4, annualRate: 3.4 },
-  // Current year: latest monthly index, October 2026 (ONS,
-  // released 18 November 2026). No 2026 annual average exists yet.
-  { year: 2026, index: 144.9, annualRate: 3.6 },
+  // Current year: latest monthly index, November 2026 (ONS,
+  // released 16 December 2026). No 2026 annual average exists yet.
+  { year: 2026, index: 144.5, annualRate: 3.6 },
 ];
 
 export const CPI_FIRST_YEAR = CPI_YEARS[0].year;
