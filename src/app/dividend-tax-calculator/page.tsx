@@ -670,6 +670,17 @@ export default function DividendTaxCalculatorPage() {
         </div>
       </section>
 
+      <section className="space-y-3">
+        <p className="max-w-2xl text-base leading-relaxed text-slate-700 dark:text-slate-300">
+          Dividend tax is settled through Self Assessment, so a bill of £1,000
+          or more usually brings advance instalments with it. The{" "}
+          <Link href="/payment-on-account-calculator" className="font-semibold text-brand-700 dark:text-brand-300 underline decoration-brand-300 underline-offset-2">
+            payment on account calculator
+          </Link>{" "}
+          works out both instalments and the exemptions.
+        </p>
+      </section>
+
       <RelatedCalculators href="/dividend-tax-calculator" />
       <div className="print:hidden">
         <ShareButtons />
