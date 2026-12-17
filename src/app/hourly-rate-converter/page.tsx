@@ -329,7 +329,12 @@ export default function HourlyRateConverterPage() {
           matter more than it sounds. Second, the gap between the gross
           and take-home columns widens as pay rises — at £60,000 the
           tax and National Insurance take a noticeably bigger share
-          than at £25,000.
+          than at £25,000. A rate that stays flat loses value each
+          year; the{" "}
+          <Link href="/uk-inflation-calculator" className={linkClass}>
+            UK inflation calculator
+          </Link>{" "}
+          shows what your pay needs to be to stand still.
         </p>
       </section>
 

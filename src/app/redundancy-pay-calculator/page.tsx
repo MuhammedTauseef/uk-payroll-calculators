@@ -380,7 +380,11 @@ export default function RedundancyPayCalculatorPage() {
             take-home pay calculator
           </Link>{" "}
           shows what the taxable slice would leave you after Income Tax
-          and National Insurance.
+          and National Insurance. Run your own pot through the{" "}
+          <Link href="/annuity-calculator" className={linkClass}>
+            annuity calculator
+          </Link>{" "}
+          to see the monthly income it could buy.
         </p>
       </section>
 
@@ -424,7 +428,17 @@ export default function RedundancyPayCalculatorPage() {
           <Link href="/pension-drawdown-calculator" className={linkClass}>
             pension drawdown calculator
           </Link>{" "}
-          shows how long a pot lasts once work stops.
+          shows how long a pot lasts once work stops. If you are close
+          to pension age, compare what your pot could pay as guaranteed
+          income in our{" "}
+          <Link href="/blog/pension-annuity-comparison-uk" className={linkClass}>
+            pension annuity comparison
+          </Link>{" "}
+          before deciding, and a{" "}
+          <Link href="/fixed-term-annuity-comparison" className={linkClass}>
+            fixed term annuity comparison
+          </Link>{" "}
+          shows income for a set term with money back at the end.
         </p>
       </section>
 
