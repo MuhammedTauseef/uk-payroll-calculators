@@ -239,6 +239,7 @@ export const AppConfig = {
     { href: "/gift-aid-calculator", label: "Gift Aid Calculator", icon: "🎁", flag: "🇬🇧" },
     { href: "/attachment-of-earnings-calculator", label: "Attachment of Earnings Calculator", icon: "🧾", flag: "🇬🇧" },
     { href: "/salary-after-tax-30000", label: "£30,000 After Tax", icon: "💰", flag: "🇬🇧" },
+    { href: "/take-home-salary-35000", label: "£35,000 Take-Home Salary", icon: "💰", flag: "🇬🇧" },
     { href: "/auto-enrolment-calculator", label: "Auto Enrolment Calculator", icon: "🐷", flag: "🇬🇧" },
     { href: "/hmrc-tax-code-checker", label: "Tax Code Checker", icon: "🏷️", flag: "🇬🇧" },
     {
