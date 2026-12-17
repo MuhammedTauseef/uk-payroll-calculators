@@ -305,6 +305,18 @@ export default function SelfEmployedTaxCalculatorPage() {
         </p>
       </section>
 
+      <section className="space-y-3">
+        <p className="max-w-2xl text-base leading-relaxed text-slate-700 dark:text-slate-300">
+          Once the bill is worked out, January also carries the first
+          advance instalment towards next year. The{" "}
+          <Link href="/payment-on-account-calculator" className="font-semibold text-brand-700 dark:text-brand-300 underline decoration-brand-300 underline-offset-2">
+            payment on account calculator
+          </Link>{" "}
+          shows both instalments, the £1,000 and 80% exemptions, and the
+          reduction you can claim if income falls.
+        </p>
+      </section>
+
       <RelatedCalculators href="/self-employed-tax-calculator" />
       <ShareButtons />
       <ReviewCard />
