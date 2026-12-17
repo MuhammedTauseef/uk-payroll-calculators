@@ -628,6 +628,18 @@ export default function SideHustleTaxCalculatorUkPage() {
         </div>
       </section>
 
+      <section className="space-y-3">
+        <p className="max-w-2xl text-base leading-relaxed text-slate-700 dark:text-slate-300">
+          If the extra income pushes your Self Assessment bill to £1,000 or
+          more, HMRC will also ask for advance instalments towards next year.
+          The{" "}
+          <Link href="/payment-on-account-calculator" className="font-semibold text-brand-700 dark:text-brand-300 underline decoration-brand-300 underline-offset-2">
+            payment on account calculator
+          </Link>{" "}
+          shows what January and July will ask for.
+        </p>
+      </section>
+
       <RelatedCalculators href="/side-hustle-tax-calculator-uk" />
       <div className="print:hidden">
         <ShareButtons />
