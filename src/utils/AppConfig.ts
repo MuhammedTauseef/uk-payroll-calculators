@@ -87,6 +87,7 @@ export const AppConfig = {
     { href: "/child-benefit-calculator", label: "Child Benefit Calculator", icon: "👶", flag: "🇬🇧" },
     { href: "/p11d-calculator", label: "P11D Calculator", icon: "🚗", flag: "🇬🇧" },
     { href: "/minimum-wage-calculator", label: "Minimum Wage Calculator", icon: "⚖️", flag: "🇬🇧" },
+    { href: "/sleep-in-shift-minimum-wage-checker", label: "Sleep-In Shift Checker", icon: "🌙", flag: "🇬🇧" },
     { href: "/self-employed-tax-calculator", label: "Self Employed Tax Calculator", icon: "🧾", flag: "🇬🇧" },
     { href: "/payment-on-account-calculator", label: "Payment on Account Calculator", icon: "🧾", flag: "🇬🇧" },
     { href: "/income-tax-bands", label: "Income Tax Bands", icon: "📊", flag: "🇬🇧" },

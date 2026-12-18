@@ -139,6 +139,8 @@ export const CATEGORY_BY_HREF: Record<string, string> = {
   "/child-benefit-calculator": "Family & Baby",
   "/p11d-calculator": "Business Tools",
   "/minimum-wage-calculator": "Pay & Salary",
+  "/sleep-in-shift-minimum-wage-checker": "sleep-in shift minimum wage checker sleep in shift pay sleep in shift calculator care worker flat rate awake time mencap tomlinson-blake uk",
+  "/sleep-in-shift-minimum-wage-checker": "Pay & Salary",
   "/self-employed-tax-calculator": "Tax & HMRC",
   "/payment-on-account-calculator": "Tax & HMRC",
   "/income-tax-bands": "Tax & HMRC",
@@ -651,6 +653,15 @@ export const RELATED_BY_HREF: Record<string, string[]> = {
     "/salary-sacrifice-calculator",
     "/employer-cost-calculator",
     "/payslip-calculator",
+    "/sleep-in-shift-minimum-wage-checker",
+  ],
+  "/sleep-in-shift-minimum-wage-checker": [
+    "/minimum-wage-calculator",
+    "/hourly-rate-converter",
+    "/overtime-calculator",
+    "/payslip-calculator",
+    "/sent-home-pay-checker",
+    "/salary-calculator-scotland",
   ],
   "/child-benefit-calculator": [
     "/adjusted-net-income-calculator",
@@ -1500,6 +1511,12 @@ export const CARD_COPY_BY_HREF: Record<string, ToolCardCopy> = {
     description: "Leaving a job and facing a training bill? Work out the pro-rata amount, check what a deduction does to your final pay against minimum wage, and see when a clause can be challenged.",
     audience: "For anyone whose employer wants training costs back from final pay — the owed figure, the NMW floor and the ACAS route in one place.",
     linkText: "Open the training repayment calculator →",
+  },
+  "/sleep-in-shift-minimum-wage-checker": {
+    title: "Sleep-In Shift Minimum Wage Checker",
+    description: "Paid a flat £40 to £120 for a sleep-in? Check it against minimum wage for the time you were awake and working, and see the shortfall in pounds if there is one.",
+    audience: "For care and support workers on sleep-in shifts — the Mencap rule in plain figures, England and Scotland covered.",
+    linkText: "Open the sleep-in shift checker →",
   },
   "/labour-forecasting-calculator": {
     title: "Labour Forecasting Calculator UK",
