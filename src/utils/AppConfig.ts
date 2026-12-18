@@ -160,6 +160,12 @@ export const AppConfig = {
       flag: "🇬🇧",
     },
     {
+      href: "/training-repayment-calculator",
+      label: "Training Repayment Calculator",
+      icon: "🎓",
+      flag: "🇬🇧",
+    },
+    {
       href: "/paid-twice-in-one-month-tax-calculator",
       label: "Paid Twice in One Month Tax",
       icon: "✌️",

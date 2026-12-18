@@ -156,6 +156,7 @@ export const CATEGORY_BY_HREF: Record<string, string> = {
   "/sickness-absence-management-software": "Business Tools",
   "/labour-forecasting-calculator": "Business Tools",
   "/sent-home-pay-checker": "Pay & Salary",
+  "/training-repayment-calculator": "training repayment calculator repay training costs employer deduct training costs final pay training repayment clause clawback pro rata leaving job uk",
   "/enhanced-maternity-pay-repayment-calculator": "Family & Baby",
   "/cms-calculator": "Family & Baby",
   "/stone-to-kg-converter": "Converters",
@@ -174,6 +175,7 @@ export const CATEGORY_BY_HREF: Record<string, string> = {
   "/auto-enrolment-calculator": "Pay & Salary",
   "/52-week-holiday-pay-calculator": "Pay & Salary",
   "/salary-overpayment-repayment-calculator": "Pay & Salary",
+  "/training-repayment-calculator": "Pay & Salary",
   "/paid-twice-in-one-month-tax-calculator": "Tax & HMRC",
   "/week-53-payroll-calculator": "Business Tools",
 };
@@ -197,7 +199,8 @@ export const RELATED_BY_HREF: Record<string, string[]> = {
   "/take-home-salary-35000": ["/take-home-pay-calculator", "/salary-after-tax-30000", "/40k-after-tax-uk", "/auto-enrolment-calculator", "/student-loan-repayment-calculator"],
   "/auto-enrolment-calculator": ["/salary-after-tax-30000", "/salary-sacrifice-calculator", "/employer-cost-calculator", "/pension-drawdown-calculator", "/take-home-pay-calculator"],
   "/52-week-holiday-pay-calculator": ["/holiday-pay-calculator", "/annual-leave-calculator", "/pro-rata-holiday-calculator", "/term-time-pay-calculator", "/overtime-calculator"],
-  "/salary-overpayment-repayment-calculator": ["/payslip-calculator", "/take-home-pay-calculator", "/student-loan-repayment-calculator", "/salary-sacrifice-calculator", "/minimum-wage-calculator"],
+  "/salary-overpayment-repayment-calculator": ["/payslip-calculator", "/take-home-pay-calculator", "/student-loan-repayment-calculator", "/salary-sacrifice-calculator", "/minimum-wage-calculator", "/training-repayment-calculator"],
+  "/training-repayment-calculator": ["/salary-overpayment-repayment-calculator", "/minimum-wage-calculator", "/payslip-calculator", "/notice-period-calculator", "/settlement-agreement-calculator", "/enhanced-maternity-pay-repayment-calculator"],
   "/paid-twice-in-one-month-tax-calculator": ["/payslip-calculator", "/take-home-pay-calculator", "/hmrc-tax-code-checker", "/second-job-tax-calculator", "/student-loan-repayment-calculator"],
   "/week-53-payroll-calculator": ["/payroll-cut-off-date-calculator", "/employer-national-insurance-calculator", "/payslip-generator", "/take-home-pay-calculator", "/student-loan-repayment-calculator"],
   "/salary-sacrifice-car-calculator": [
@@ -1491,6 +1494,12 @@ export const CARD_COPY_BY_HREF: Record<string, ToolCardCopy> = {
     description: "Sent home early, sick, or because it was quiet? Check whether you should be paid, by contract type and reason, with SSP figures.",
     audience: "Know where you stand before the payslip arrives.",
     linkText: "Open the sent home pay checker →",
+  },
+  "/training-repayment-calculator": {
+    title: "Training Repayment Calculator",
+    description: "Leaving a job and facing a training bill? Work out the pro-rata amount, check what a deduction does to your final pay against minimum wage, and see when a clause can be challenged.",
+    audience: "For anyone whose employer wants training costs back from final pay — the owed figure, the NMW floor and the ACAS route in one place.",
+    linkText: "Open the training repayment calculator →",
   },
   "/labour-forecasting-calculator": {
     title: "Labour Forecasting Calculator UK",
