@@ -406,6 +406,16 @@ export default function OvertimeCalculatorPage() {
           Both answers are in the contract wording, not in the law,
           and a payslip that quietly uses a lower base than the
           contract names is wrong however neatly it is calculated.
+          Timing causes the other common dispute: overtime approved
+          after the payroll cut-off usually lands in the next pay
+          run, and our{" "}
+          <Link
+            href="/payroll-cut-off-date-calculator"
+            className={linkClass}
+          >
+            payroll cut-off date calculator
+          </Link>{" "}
+          shows which payday a given approval date falls into.
         </p>
       </section>
 

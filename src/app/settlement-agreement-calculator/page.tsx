@@ -739,7 +739,12 @@ export default function SettlementAgreementCalculatorPage() {
           them and annual allowance permits, are another structuring
           route your adviser may raise; they are not taxed as
           earnings, but they lock money away, which may or may not
-          suit you.
+          suit you. Where part of a package goes into a pension
+          close to retirement, the{" "}
+          <Link href="/annuity-rate-table" className={linkClass}>
+            current annuity rates
+          </Link>{" "}
+          show the guaranteed income that pot could buy.
         </p>
       </section>
 

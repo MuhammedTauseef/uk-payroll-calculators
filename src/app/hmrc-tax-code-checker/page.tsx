@@ -445,7 +445,12 @@ export default function TaxCodeCheckerPage() {
           — the letter HMRC sends when your code changes. And if you have
           more than one job or pension, remember each one has its own
           code: check them all, because the allowance can only sit on
-          one.
+          one. While you are looking at the payslip, check the name
+          printed beside the code as well — a{" "}
+          <Link href="/blog/payslip-wrong-name" className={linkClass}>
+            wrong name on your payslip
+          </Link>{" "}
+          is worth fixing before it affects your tax record.
         </p>
       </section>
 

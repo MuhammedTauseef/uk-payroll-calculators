@@ -628,7 +628,12 @@ export default function DirectorSalaryCalculatorPage() {
           <Link href="/blog/pension-annuity-comparison-uk" className={linkClass}>
             guide to what an annuity pays for each £100,000 of pot
           </Link>{" "}
-          shows the rates providers are quoting now.
+          shows the rates providers are quoting now. To turn a
+          specific pot into an income figure, run it through the{" "}
+          <Link href="/annuity-calculator" className={linkClass}>
+            lump sum annuity calculator
+          </Link>
+          .
         </p>
       </section>
 

@@ -316,7 +316,13 @@ export default function MinimumWageCalculatorPage() {
           pay offer that starts after April — should run the 2027
           setting rather than the current one, because a rate that is
           legal in March can be an underpayment in April without
-          anyone&apos;s pay changing.
+          anyone&apos;s pay changing. Whether the rise keeps up with
+          prices is a separate question — the{" "}
+          <Link href="/uk-inflation-calculator" className={linkClass}>
+            UK inflation calculator
+          </Link>{" "}
+          shows what a wage from an earlier year needs to be today
+          to buy the same things.
         </p>
       </section>
 

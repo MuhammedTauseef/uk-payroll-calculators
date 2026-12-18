@@ -311,7 +311,15 @@ export default function BonusTaxCalculatorPage() {
           decodes it), and remember that a bonus is taxed when it is
           paid, so a payment date either side of 5 April puts it in
           different tax years — a conversation worth having with an
-          employer only where the timing is genuinely flexible. For
+          employer only where the timing is genuinely flexible.
+          Which pay run a bonus lands in also depends on the{" "}
+          <Link
+            href="/payroll-cut-off-date-calculator"
+            className={linkClass}
+          >
+            payroll cut-off dates
+          </Link>{" "}
+          for that month. For
           the full-year picture with the bonus included, our{" "}
           <Link href="/payslip-calculator" className={linkClass}>
             payslip calculator

@@ -335,7 +335,13 @@ export default function PayslipCalculatorPage() {
           </a>{" "}
           keeps employment costs in the same accounts as the rest of
           the business, so the payroll totals in the books match what
-          staff were actually paid.
+          staff were actually paid. The name on the payslip matters
+          as much as the figures: if it does not match the employee,
+          our guide to{" "}
+          <Link href="/blog/payslip-wrong-name" className={linkClass}>
+            what to do if your payslip shows the wrong name
+          </Link>{" "}
+          explains how to get the record corrected.
         </p>
         <p className={bodyClass}>
           One payslip confuses people every year: the term-time

@@ -496,7 +496,13 @@ export default function PensionDrawdownCalculatorPage() {
           <Link href="/blog/pension-annuity-comparison-uk" className={linkClass}>
             pension annuity comparison UK guide
           </Link>{" "}
-          for the side-by-side detail. If you die with money still in
+          for the side-by-side detail. The rates behind that table
+          move with gilt yields, so check the{" "}
+          <Link href="/annuity-rate-table" className={linkClass}>
+            current annuity rate table
+          </Link>{" "}
+          before treating any figure here as today&apos;s quote. If
+          you die with money still in
           drawdown, it can normally pass to your beneficiaries — but
           from 6 April 2027 most unused pension funds count towards
           your estate for inheritance tax, which makes the

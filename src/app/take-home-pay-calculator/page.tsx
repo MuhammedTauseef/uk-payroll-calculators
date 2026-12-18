@@ -305,6 +305,19 @@ export default function TakeHomePayCalculatorPage() {
           <Link href="/take-home-salary-35000" className={linkClass}>
             take home salary on £35,000 page
           </Link>
+          . Two checks sit behind the monthly figure itself: whether
+          pay rises are keeping up with prices, which the{" "}
+          <Link href="/uk-inflation-calculator" className={linkClass}>
+            inflation calculator
+          </Link>{" "}
+          measures, and what happens to a monthly payday that falls
+          on the 31st when February arrives, covered in our{" "}
+          <Link
+            href="/blog/paid-on-31st-what-happens-in-february"
+            className={linkClass}
+          >
+            paid on the 31st guide
+          </Link>
           .
         </p>
       </section>

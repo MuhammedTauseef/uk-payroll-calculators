@@ -299,6 +299,15 @@ export default function PayslipGeneratorPage() {
             payroll cut-off calculator
           </Link>{" "}
           sets the deadline for hours and changes to reach that run.
+          One detail worth checking on any real payslip is the name
+          itself — a{" "}
+          <Link
+            href="/blog/payslip-wrong-name"
+            className="font-semibold text-brand-700 dark:text-brand-300 underline decoration-brand-300 underline-offset-2 hover:text-brand-800 dark:hover:text-brand-300"
+          >
+            wrong name on a payslip
+          </Link>{" "}
+          can point to a mismatched HMRC record.
         </p>
       </section>
 

@@ -444,7 +444,16 @@ export default function HourlyRateConverterPage() {
             pro-rata salary calculator
           </Link>{" "}
           works out the part-time annual, monthly and weekly pay from
-          the full-time figure.
+          the full-time figure. For hourly-paid staff there is a
+          timing question behind the rate as well: hours submitted
+          after the{" "}
+          <Link
+            href="/payroll-cut-off-date-calculator"
+            className={linkClass}
+          >
+            payroll cut-off date
+          </Link>{" "}
+          are normally paid in the following run.
         </p>
       </section>
 
