@@ -15,7 +15,7 @@ import RelatedCalculators from "@/components/RelatedCalculators";
 
 export const metadata: Metadata = pageMetadata(
   "/payroll-cut-off-date-calculator",
-  "Payroll Cut Off Date Calculator UK 2026/27 — Cut-Off, BACS & Pay Dates",
+  "Payroll Cut Off Date Calculator UK 2026/27 — Plan 12 Pay Runs Ahead",
   "Free UK payroll cut-off calculator: enter your pay date and rule to get cut-off, BACS and pay dates for your next 12 runs — and check if overtime submitted today makes next pay.",
 );
 
