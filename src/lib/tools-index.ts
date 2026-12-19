@@ -140,6 +140,7 @@ export const CATEGORY_BY_HREF: Record<string, string> = {
   "/p11d-calculator": "Business Tools",
   "/minimum-wage-calculator": "Pay & Salary",
   "/sleep-in-shift-minimum-wage-checker": "Pay & Salary",
+  "/night-shift-sleep-calculator": "Pay & Salary",
   "/self-employed-tax-calculator": "Tax & HMRC",
   "/payment-on-account-calculator": "Tax & HMRC",
   "/income-tax-bands": "Tax & HMRC",
@@ -572,7 +573,16 @@ export const RELATED_BY_HREF: Record<string, string[]> = {
     "/pro-rata-holiday-calculator",
     "/annual-leave-calculator",
   ],
+  "/night-shift-sleep-calculator": [
+    "/overtime-calculator",
+    "/sleep-in-shift-minimum-wage-checker",
+    "/nhs-pay-calculator",
+    "/hourly-rate-converter",
+    "/annual-leave-calculator",
+    "/nhs-annual-leave-calculator",
+  ],
   "/overtime-calculator": [
+    "/night-shift-sleep-calculator",
     "/hourly-rate-converter",
     "/holiday-pay-calculator",
     "/pay-rise-calculator",
@@ -654,6 +664,7 @@ export const RELATED_BY_HREF: Record<string, string[]> = {
     "/sleep-in-shift-minimum-wage-checker",
   ],
   "/sleep-in-shift-minimum-wage-checker": [
+    "/night-shift-sleep-calculator",
     "/minimum-wage-calculator",
     "/hourly-rate-converter",
     "/overtime-calculator",
@@ -1046,6 +1057,7 @@ const KEYWORDS_BY_HREF: Record<string, string> = {
   "/pro-rata-holiday-calculator": "pro rata holiday entitlement part time leave",
   "/term-time-pay-calculator": "term time only pay school staff tto",
   "/overtime-calculator": "overtime pay rate extra hours",
+  "/night-shift-sleep-calculator": "night shift sleep calculator uk sleep calculator for night shift workers when to sleep before night shift night shift sleep schedule 11pm to 7am 7pm to 7am 4 on 4 off rota nap caffeine anchor sleep days off",
   "/hourly-rate-converter": "hourly rate to salary salary to hourly wage",
   "/day-rate-calculator": "day rate contractor daily rate salary equivalent freelance interim",
   "/free-invoice-generator-uk": "invoice generator free uk invoice maker vat cis sole trader freelancer pdf bill",
@@ -1511,6 +1523,12 @@ export const CARD_COPY_BY_HREF: Record<string, ToolCardCopy> = {
     description: "Leaving a job and facing a training bill? Work out the pro-rata amount, check what a deduction does to your final pay against minimum wage, and see when a clause can be challenged.",
     audience: "For anyone whose employer wants training costs back from final pay — the owed figure, the NMW floor and the ACAS route in one place.",
     linkText: "Open the training repayment calculator →",
+  },
+  "/night-shift-sleep-calculator": {
+    title: "Night Shift Sleep Calculator",
+    description: "Enter your shift, rota and commute for a full sleep plan: first night, main sleep, nap, caffeine cut-off, last-night flip back and days off.",
+    audience: "For NHS, care, warehouse, security and factory night workers on UK rotas.",
+    linkText: "Open the night shift sleep calculator →",
   },
   "/sleep-in-shift-minimum-wage-checker": {
     title: "Sleep-In Shift Minimum Wage Checker",
