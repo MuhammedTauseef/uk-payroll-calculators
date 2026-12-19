@@ -102,7 +102,14 @@ export default function NightShiftSleepCalculatorPage() {
           caffeine times, the last-night flip back to days, and what to
           do on days off. Built for UK rotas — permanent nights,
           4 on 4 off, and 7pm to 7am shifts included. Free, with a
-          printable plan and nothing to sign up for.
+          printable plan and nothing to sign up for. If the nights also
+          carry a pay premium, check it with our{" "}
+          <Link href="/overtime-calculator" className={linkClass}>overtime calculator</Link>{" "}
+          once your sleep plan is set.
+        </p>
+        <p className="text-sm text-slate-500 dark:text-slate-400">
+          By Muhammad Tauseef, CEO, PayrollCalc · method and UK examples
+          checked 19 December 2026 against HSE shift-work guidance.
         </p>
       </section>
 
@@ -255,6 +262,234 @@ export default function NightShiftSleepCalculatorPage() {
           a health condition or take regular medication, talk to your
           GP or occupational health team. UK night workers can ask
           their employer about a free health assessment.
+        </p>
+      </section>
+
+      
+      <section className="space-y-3">
+        <h2 className={h2}>How this calculator works out your sleep plan</h2>
+        <p className={p}>
+          The method is open, so you can check every time by hand. Your
+          main sleep starts 45 minutes after you get home: shift end,
+          plus your commute, plus a short wind-down for food, a shower
+          and changing out of work clothes. It never starts before you
+          arrive home — a fault we found in a competing UK tool, where
+          the wind-down began while the shift was still running. The
+          main sleep then runs for the total you selected, or for that
+          total minus a 90-minute nap in split mode, or as a fixed
+          4-hour anchor block with the rest as a top-up. The nap ends
+          one hour before you leave home, so grogginess clears before
+          you travel. Last caffeine is set 6 hours before the main
+          sleep starts. The first night uses a normal night of sleep
+          plus an afternoon nap; the last night uses a short morning
+          sleep of about 3.5 hours, daylight, and a normal evening
+          bedtime. Days off use a compromise window that overlaps your
+          work-day sleep, because that overlap is what makes the next
+          block of nights start from a steadier body clock.
+        </p>
+        <ul className="max-w-2xl list-disc space-y-1 pl-5 text-base leading-relaxed text-slate-700 dark:text-slate-300">
+          <li>Main sleep start = shift end + commute + 45-minute wind-down.</li>
+          <li>Nap ends 60 minutes before you leave home for the next shift.</li>
+          <li>Last caffeine = 6 hours before the main sleep starts.</li>
+          <li>First night = normal sleep the night before + 90-minute afternoon nap.</li>
+          <li>Last night = about 3.5 hours of morning sleep, then daylight and a 10:30pm bedtime.</li>
+          <li>Days off = compromise sleep about 3am to 12pm, keeping an anchor overlap.</li>
+        </ul>
+      </section>
+
+      <section className="space-y-3">
+        <h2 className={h2}>One main sleep, split sleep or anchor sleep: which fits you?</h2>
+        <p className={p}>
+          All three patterns can reach the same total. The right one is
+          the one your household, commute and rota can repeat. One main
+          sleep is simplest and suits permanent nights and quiet homes.
+          Split sleep suits parents and anyone whose daytime sleep
+          breaks after five or six hours: sleep after the shift, be
+          awake for the school run and family time, then take the long
+          nap before work. Anchor sleep suits rotating rotas and days
+          off that must look partly normal: the same 4 hours are asleep
+          every day, and the rest moves around them.
+        </p>
+        <div className="overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm">
+          <table className="w-full text-left text-sm table-stack">
+            <thead><tr className="border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800">
+              <th className="px-4 py-2 font-semibold text-slate-700 dark:text-slate-300">Pattern</th>
+              <th className="px-4 py-2 font-semibold text-slate-700 dark:text-slate-300">11pm to 7am example</th>
+              <th className="px-4 py-2 font-semibold text-slate-700 dark:text-slate-300">Best for</th>
+              <th className="px-4 py-2 font-semibold text-slate-700 dark:text-slate-300">Watch out for</th>
+            </tr></thead>
+            <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+              <tr><td className="px-4 py-2 font-semibold text-slate-900 dark:text-slate-50">One main sleep</td><td className="px-4 py-2">8:15am to 4:15pm</td><td className="px-4 py-2">Permanent nights, quiet home</td><td className="px-4 py-2">Family time squeezed into the evening</td></tr>
+              <tr><td className="px-4 py-2 font-semibold text-slate-900 dark:text-slate-50">Split sleep</td><td className="px-4 py-2">8:15am to 2:45pm + 8:15pm to 9:45pm nap</td><td className="px-4 py-2">Childcare, school run, broken daytime sleep</td><td className="px-4 py-2">Nap must be protected like a shift</td></tr>
+              <tr><td className="px-4 py-2 font-semibold text-slate-900 dark:text-slate-50">Anchor sleep</td><td className="px-4 py-2">8:15am to 12:15pm fixed + top-up before work</td><td className="px-4 py-2">Rotating rotas, normal-looking days off</td><td className="px-4 py-2">Top-up is easy to skip and then the total falls short</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section className="space-y-3">
+        <h2 className={h2}>A full week on 4 on, 4 off: worked example</h2>
+        <p className={p}>
+          Take a warehouse rota of four 7pm to 7am nights, then four
+          days off, with a 30-minute commute. The night before the
+          block, sleep normally. On day one, nap about 3:30pm to 5pm,
+          leave at about 6:15pm, and keep caffeine to the first half
+          of the shift. After nights one to three, sleep about 8:15am
+          to 3:15pm and nap again before leaving. After the fourth
+          night, sleep only about 8:15am to 11:45am, get outside in
+          daylight, eat at normal times, and go to bed at about
+          10:30pm. On the remaining days off, sleep about 3am to 12pm:
+          late enough to keep the anchor overlap, early enough to have
+          evenings with family. The day before the next block, keep
+          that late sleep and repeat the afternoon nap. Select 4 on,
+          4 off in the calculator and the 7-day table prints this
+          shape with your own times.
+        </p>
+        <p className={p}>
+          Three 12-hour NHS-style nights work the same way with one
+          fewer repeat: first-night nap, two full daytime sleeps, then
+          the short flip sleep after the third morning. The mistake to
+          avoid is treating the morning after the last night as a full
+          sleep day and then wondering why the first day off feels
+          lost and the next block starts badly.
+        </p>
+      </section>
+
+      <section className="space-y-3">
+        <h2 className={h2}>Childcare, family time and a partner on days</h2>
+        <p className={p}>
+          Most sleep plans fail at home, not at work. If children need
+          you at 3pm, a main sleep ending at 4:15pm will be broken
+          every day, and a broken plan is worse than a split plan you
+          can keep. Enter the time you must be awake in the calculator:
+          if it falls inside the main window, the plan tells you to
+          switch to split sleep. Agree the sleep hours with your
+          partner or housemates, put a sign on the door, silence the
+          phone, and treat callers, deliveries and chores as things
+          that wait until you wake. Keep one shared meal or family
+          window in the evening where you can; night workers who see
+          nobody at home tend to steal the time back from sleep.
+        </p>
+      </section>
+
+      <section className="space-y-3">
+        <h2 className={h2}>Light, food and caffeine across the shift</h2>
+        <p className={p}>
+          Use bright light in the first half of the shift and dimmer
+          light later where your workplace allows it. On the way home,
+          reduce bright morning light if you are not driving; if you
+          are driving, safety comes first and sunglasses must not
+          reduce your vision. Eat your main meal before the shift or
+          early in it, keep later food light, and do not go to bed
+          hungry or after a heavy meal. Keep caffeine early: this
+          calculator sets the cut-off 6 hours before your main sleep,
+          which for most night shifts means the first half of the
+          shift only. Energy drinks count as caffeine. Alcohol may
+          feel like it helps you drop off, but it lowers sleep quality
+          and is a poor trade before another night.
+        </p>
+      </section>
+
+      <section className="space-y-3">
+        <h2 className={h2}>Making daytime sleep actually happen</h2>
+        <ul className="max-w-2xl list-disc space-y-1 pl-5 text-base leading-relaxed text-slate-700 dark:text-slate-300">
+          <li>Blackout curtains or blinds, eye mask if light still gets in.</li>
+          <li>Cool, quiet room; earplugs or steady background sound for traffic and neighbours.</li>
+          <li>Phone on Do Not Disturb, with only true emergencies allowed through.</li>
+          <li>Same wind-down every morning: light snack if hungry, shower, dark room, bed.</li>
+          <li>Tell family and housemates the exact hours and ask them to guard them.</li>
+          <li>If you wake after a few hours, stay in the dark and rest rather than starting chores.</li>
+        </ul>
+        <p className={p}>
+          The Health and Safety Executive publishes practical hints
+          for shift workers covering sleep schedules, the sleep
+          environment, diet and driving; see{" "}
+          <a href="https://www.hse.gov.uk/Humanfactors/topics/shift-workers.htm" className={linkClass} target="_blank" rel="noreferrer">
+            HSE hints and tips for shift-workers
+          </a>
+          . Our timings follow the same plain principles: a short
+          sleep before the first night, a short sleep when coming off
+          nights, and a regular window in between.
+        </p>
+      </section>
+
+      <section className="space-y-3">
+        <h2 className={h2}>Driving home after nights</h2>
+        <p className={p}>
+          The journey home is part of the plan, not an afterthought.
+          If you feel sleepy, do not drive on willpower: take a short
+          nap first, use public transport or a taxi, or get a lift.
+          A longer commute also changes the sleep maths, because every
+          extra 30 minutes travelling is 30 minutes later into bed and
+          30 minutes earlier out of it. Enter the real door-to-door
+          time in the calculator, including parking and walking, not
+          the optimistic version.
+        </p>
+      </section>
+
+      <section className="space-y-3">
+        <h2 className={h2}>Common mistakes that wreck a night shift sleep schedule</h2>
+        <ul className="max-w-2xl list-disc space-y-1 pl-5 text-base leading-relaxed text-slate-700 dark:text-slate-300">
+          <li>Staying up all day before the first night to get tired.</li>
+          <li>Doing chores, shopping and appointments before the main sleep.</li>
+          <li>Caffeine in the second half of the shift, then blaming the bedroom.</li>
+          <li>Flipping fully to days on every day off, then flipping back.</li>
+          <li>Sleeping the full daytime block after the last night.</li>
+          <li>Counting 4 hours as the whole total instead of an anchor plus top-up.</li>
+          <li>Copying someone else&apos;s times without your commute and rota.</li>
+        </ul>
+        <p className={p}>
+          If two or three of these sound familiar, change one at a
+          time for a full block of nights and judge it on the whole
+          block, not on one morning. Sleep after nights is usually
+          lighter than night sleep, so the plan protects the total
+          with naps and steady timing rather than promising perfect
+          sleep every day.
+        </p>
+      </section>
+
+      <section className="space-y-3">
+        <h2 className={h2}>When to get help with night shift sleep</h2>
+        <p className={p}>
+          Get advice if you regularly cannot sleep in the day, fall
+          asleep at work or while driving, snore heavily with pauses
+          in breathing, or feel low or unsafe because of tiredness.
+          Start with your GP or occupational health team, and ask your
+          employer about the free health assessment UK night workers
+          can request. A calculator can plan the hours; it cannot
+          diagnose a sleep disorder or replace medical advice. If
+          tiredness is affecting safety at work, raise it with your
+          manager or safety representative as well — fatigue is a
+          workplace risk, not a personal failing.
+        </p>
+        <p className={p}>
+          Next, put the money side beside the sleep side: check what
+          the nights pay with our{" "}
+          <Link href="/overtime-calculator" className={linkClass}>overtime calculator</Link>,
+          then save or print the plan above and keep it where the
+          household can see it.
+        </p>
+      </section>
+
+
+      <section className="space-y-3">
+        <h2 className={h2}>Does age change how much sleep night workers need?</h2>
+        <p className={p}>
+          The total changes less with age than most people expect.
+          Younger adults often need the upper end of the 7 to 9 hour
+          range, and many older workers find daytime sleep lighter and
+          more broken, which makes the nap and the anchor overlap more
+          important, not less. Use the sleep-hours selector honestly:
+          if you wake unrefreshed on 7 hours, plan 8 or 8.5 for a full
+          block and compare how you feel at the end of it. What does
+          not work at any age is borrowing from sleep every night and
+          repaying it in one long lie-in, because the next block starts
+          before the debt is cleared. If you use a sleep app, treat its
+          stages as rough feedback and judge the plan by how alert you
+          feel at work, on the drive home and on days off. This
+          calculator is free in the browser, needs no account, and the
+          Save image, Save PDF and print options put the plan on your
+          phone or fridge where the household can follow it with you.
         </p>
       </section>
 
