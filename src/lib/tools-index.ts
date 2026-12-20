@@ -730,12 +730,17 @@ export const RELATED_BY_HREF: Record<string, string[]> = {
   "/pension-drawdown-calculator": [
     "/annuity-quote-calculator",
     "/annuity-calculator",
+    "/annuity-rate-table",
+    "/fixed-term-annuity-comparison",
+    "/fixed-term-annuity-calculator",
     "/salary-sacrifice-calculator",
     "/capital-gains-tax-calculator",
   ],
   "/annuity-quote-calculator": [
     "/pension-drawdown-calculator",
     "/annuity-calculator",
+    "/annuity-rate-table",
+    "/fixed-term-annuity-calculator",
     "/immediate-needs-annuity-calculator",
     "/salary-sacrifice-calculator",
   ],
