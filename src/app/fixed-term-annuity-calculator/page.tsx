@@ -417,6 +417,84 @@ export default function FixedTermAnnuityCalculatorPage() {
 
       <section className="space-y-4">
         <h2 className="text-xl font-semibold text-slate-900 dark:text-slate-50">
+          How sensitive is the estimate to the assumed rate?
+        </h2>
+        <p className={bodyClass}>
+          Because no UK provider publishes a fixed-term rate table, the
+          assumed interest rate is the dial that decides how honest this
+          calculator is. On the worked example — £75,000 used at 65, a
+          10-year term, 50% maturity value — the model pays about £5,822
+          a year at an assumed 3.5%, about £6,427 a year at 4.5%, and
+          about £7,038 a year at 5.5%. That spread, over £1,200 a year
+          between the cautious and optimistic assumptions, is the real
+          shape of the answer before a provider quotes your own case:
+          health, postcode, death benefits and provider margin all sit
+          inside it. Use the calculator to choose the shape — term,
+          maturity value, bridge date — then test that exact shape on
+          the open market. A quote far below the 3.5% line deserves a
+          second quote; a quote near the 5.5% line deserves a careful
+          check that the death benefit and escalation basis really
+          match what you asked for. The{" "}
+          <Link href="/fixed-term-annuity-comparison" className={linkClass}>
+            fixed term annuity comparison
+          </Link>{" "}
+          lays the same trade out term by term and maturity value by
+          maturity value.
+        </p>
+        <h2 className="text-xl font-semibold text-slate-900 dark:text-slate-50">
+          Death benefits, joint life and rising income: what this
+          calculator does not price
+        </h2>
+        <p className={bodyClass}>
+          This calculator prices one shape only: a level income for a
+          fixed term plus a guaranteed maturity value. Three common
+          options sit outside it, and each one lowers the starting
+          income in a real quote. A death benefit decides what your
+          family receives if you die during the term — remaining income,
+          the maturity value, a lump sum, or a combination — so two
+          quotes with different death benefits are different products,
+          however close their incomes look. Joint-life cover continues
+          income to a partner and is priced on both lives. Rising
+          income starts lower and climbs, which only repays the early
+          gap over a long term. None of that makes the options wrong; it
+          makes like-for-like comparison essential. Price the lifetime
+          side of those choices in the{" "}
+          <Link href="/joint-life-annuity-calculator" className={linkClass}>
+            joint life annuity calculator
+          </Link>{" "}
+          and the{" "}
+          <Link href="/annuity-quote-calculator" className={linkClass}>
+            annuity quote calculator
+          </Link>
+          , and check the dated lifetime rates behind them on the{" "}
+          <Link href="/annuity-rate-table" className={linkClass}>
+            annuity rate table
+          </Link>
+          .
+        </p>
+        <p className={bodyClass}>
+          Two final checks before buying anything this calculator
+          models. Never give up a Defined Benefit pension or a
+          Guaranteed Annuity Rate written into an old policy for a
+          fixed-term plan without regulated advice — those guarantees
+          can be worth far more than any modelled figure. And match the
+          term to a real date in your life: State Pension age, a planned
+          lifetime purchase at an older age, or a health change that may
+          qualify you for an enhanced rate. A term chosen only because
+          its income column looked highest usually ends with the
+          maturity value spent and the income stopped. Kept as a bridge
+          with a job to do, a fixed term is a clean tool; used as the
+          whole retirement plan, it leaves the longest risk — living a
+          long time — entirely with you. The{" "}
+          <Link href="/pension-drawdown-calculator" className={linkClass}>
+            pension drawdown calculator
+          </Link>{" "}
+          shows the flexible alternative many buyers run alongside it.
+        </p>
+      </section>
+
+      <section className="space-y-4">
+        <h2 className="text-xl font-semibold text-slate-900 dark:text-slate-50">
           Frequently asked questions
         </h2>
         <div className="space-y-4">
