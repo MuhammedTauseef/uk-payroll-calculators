@@ -580,6 +580,57 @@ export default function AnnuityRateTablePage() {
 
       <section className="space-y-4">
         <h2 className="text-xl font-semibold text-slate-900 dark:text-slate-50">
+          What happens if you die soon after buying an annuity?
+        </h2>
+        <p className={bodyClass}>
+          With a plain single-life annuity and no guarantee, payments stop
+          when you die and nothing is returned — that is the trade behind
+          the highest starting income in the table above. A guaranteed
+          period, commonly 5 or 10 years, keeps payments going to your
+          estate or a nominated person until that period ends. Value
+          protection goes further and returns the difference if you die
+          before receiving back the amount used to buy the annuity, less
+          any tax due. Both features are bought out of starting income, so
+          the honest test is three quotes on the same basis: no guarantee,
+          a 10-year guarantee, and value protection. If the guarantee
+          costs only a small slice of income, many buyers take it for
+          peace of mind; if it costs a large slice, ask who the money is
+          really for. A partner who depends on the income usually needs
+          joint-life cover more than a guarantee period, because joint
+          life protects a person while a guarantee protects an estate.
+          Our{" "}
+          <Link href="/joint-life-annuity-calculator" className={linkClass}>
+            joint life annuity calculator
+          </Link>{" "}
+          shows what 50%, 66% and 100% partner cover do to the starting
+          income before you pay for both protections together.
+        </p>
+        <p className={bodyClass}>
+          Two warnings sit above every rate on this page. First, never
+          give up a Defined Benefit pension or a Guaranteed Annuity Rate
+          inside an old pension policy for a rate in this table without
+          regulated advice — a guaranteed rate written into a policy from
+          decades ago can pay far more than any December 2026 best-buy
+          figure. Second, a table rate is not a quote: a provider quote
+          is only fixed when issued, usually guaranteed for a limited
+          window, and it moves with your postcode, health answers and the
+          exact options chosen. Collect quotes on one fixed basis, check
+          the guarantee expiry date on each, and judge them against the
+          dated range above rather than against a headline. The{" "}
+          <Link href="/annuity-quote-calculator" className={linkClass}>
+            annuity quote calculator
+          </Link>{" "}
+          estimates your own figure after tax, and the{" "}
+          <Link href="/fixed-term-annuity-calculator" className={linkClass}>
+            fixed term annuity calculator
+          </Link>{" "}
+          shows the route that keeps a second decision open instead of
+          locking in for life today.
+        </p>
+      </section>
+
+      <section className="space-y-4">
+        <h2 className="text-xl font-semibold text-slate-900 dark:text-slate-50">
           Frequently asked questions
         </h2>
         <div className="space-y-4">
