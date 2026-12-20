@@ -533,6 +533,55 @@ export default function FixedTermAnnuityComparisonPage() {
 
       <section className="space-y-4">
         <h2 className="text-xl font-semibold text-slate-900 dark:text-slate-50">
+          What happens if you die during the fixed term?
+        </h2>
+        <p className={bodyClass}>
+          This is the question to ask before the income figure, because
+          fixed-term plans do not all answer it the same way. Depending
+          on the death benefit chosen at the start, your family may
+          receive the remaining guaranteed income, the maturity value, a
+          lump sum, or a combination — and every stronger promise lowers
+          the income while you live, exactly as a higher maturity value
+          does. A quote with no death benefit will always look cheaper
+          than a quote that protects a partner, so comparing the two on
+          income alone repeats the mistake this page exists to prevent.
+          Fix the death benefit first, in writing, then compare income
+          and maturity value on that basis. If a partner depends on the
+          money, compare against joint-life lifetime income as well: the{" "}
+          <Link href="/joint-life-annuity-calculator" className={linkClass}>
+            joint life annuity calculator
+          </Link>{" "}
+          prices 50%, 66% and 100% partner cover, and the{" "}
+          <Link href="/annuity-rate-table" className={linkClass}>
+            annuity rate table
+          </Link>{" "}
+          shows the lifetime rates those options start from.
+        </p>
+        <p className={bodyClass}>
+          Escalation needs the same discipline. Most fixed-term income is
+          level, so a 15- or 20-year term hands inflation two decades to
+          shrink it; where a plan offers rising income, it starts lower
+          by design and only wins if you live long enough into the term
+          for the rises to repay the early gap. Short bridge terms of 3
+          to 5 years suffer far less from this than long terms, which is
+          one reason the term should match a real date — State Pension
+          age, a planned lifetime purchase, a known change in health or
+          work — rather than simply the highest income column. Run the
+          level figure through the{" "}
+          <Link href="/uk-inflation-calculator" className={linkClass}>
+            UK inflation calculator
+          </Link>{" "}
+          before choosing a long term, and model your own term and
+          maturity value in the{" "}
+          <Link href="/fixed-term-annuity-calculator" className={linkClass}>
+            fixed term annuity calculator
+          </Link>{" "}
+          before asking any provider for a quote.
+        </p>
+      </section>
+
+      <section className="space-y-4">
+        <h2 className="text-xl font-semibold text-slate-900 dark:text-slate-50">
           Frequently asked questions
         </h2>
         <div className="space-y-4">
