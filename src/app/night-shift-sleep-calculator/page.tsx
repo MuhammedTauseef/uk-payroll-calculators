@@ -55,6 +55,16 @@ const FAQS: { question: string; answer: string }[] = [
     answer:
       "A practical rule used by this calculator is 6 hours before your main sleep. For an 8:15am main sleep after 11pm to 7am, that means last caffeine at about 2:15am — early in the shift, not on the way home.",
   },
+  {
+    question: "Is 9:30 to 4:30 enough sleep?",
+    answer:
+      "9:30 to 4:30 is 7 hours, which is enough for most adults if it is consistent and you wake feeling rested. On night shift that usually means 9:30am to 4:30pm after a 7pm to 7am shift. If you wake unrefreshed, extend the window or add a nap rather than borrowing sleep across the block. This is general information, not medical advice.",
+  },
+  {
+    question: "What is the 10 3 2 1 0 rule?",
+    answer:
+      "The 10 3 2 1 0 rule is: no caffeine 10 hours before bed, no food 3 hours before, no work 2 hours before, no screens 1 hour before, and 0 snoozes when the alarm goes. It was written for people who sleep at night, so night workers have to adapt it honestly around shift end, commute and wind-down time.",
+  },
 ];
 
 const faqJsonLd = {
@@ -234,6 +244,73 @@ export default function NightShiftSleepCalculatorPage() {
           7 to 9 hours. Anchor sleep suits people whose days off must
           look partly normal. Choose anchor sleep above and the plan
           shows the fixed block and the top-up separately.
+        </p>
+      </section>
+
+      <section className="space-y-3">
+        <h2 className={h2}>Is 9:30 to 4:30 enough sleep?</h2>
+        <p className={p}>
+          Yes, for most adults — 9:30 to 4:30 is 7 hours, inside the
+          usual 7 to 9 hour range, as long as it is consistent and you
+          wake feeling rested. On night shift that normally means
+          9:30am to 4:30pm in the daytime, not 9:30pm to 4:30am, which
+          would flip your body clock back to days between shifts.
+        </p>
+        <p className={p}>
+          Worked example: on a 7pm to 7am shift with a 45-minute
+          commute, you are home at about 7:45am. Sleeping 9:30am to
+          4:30pm gives the full 7 hours and leaves the evening free,
+          but the start is later than this calculator would choose —
+          it puts main sleep about 45 minutes after you get home,
+          roughly 8:30am to 3:30pm for the same 7 hours. The later
+          9:30am start means more morning light, chores and phone
+          calls can eat into the window, so protect it like a shift:
+          dark room, phone on Do Not Disturb, and the same anchor time
+          every day of the block.
+        </p>
+        <p className={p}>
+          Seven hours is a floor for many people, not a target for
+          everyone. If you regularly wake unrefreshed, feel sleepy
+          driving home, or need long lie-ins on days off to recover,
+          extend the window towards 8 or 8.5 hours or add a nap before
+          the next shift instead of borrowing sleep across the block.
+          Care workers who are paid to sleep at work are in a different
+          position again — check the{" "}
+          <Link href="/sleep-in-shift-minimum-wage-checker" className={linkClass}>sleep-in shift minimum wage checker</Link>{" "}
+          for the pay side. This is general information, not medical
+          advice; if tiredness affects safety, talk to your GP or
+          occupational health team.
+        </p>
+      </section>
+
+      <section className="space-y-3">
+        <h2 className={h2}>What is the 10 3 2 1 0 rule?</h2>
+        <p className={p}>
+          The 10 3 2 1 0 rule is a wind-down checklist: no caffeine
+          10 hours before bed, no food 3 hours before, no work 2 hours
+          before, no screens 1 hour before, and 0 snoozes when the
+          alarm goes. It was written for people who sleep at night, so
+          on night shift it only works if you adapt it honestly around
+          your shift end and commute instead of copying the clock
+          times.
+        </p>
+        <p className={p}>
+          Worked example: a 7pm to 7am shift, home at about 7:45am
+          after a 45-minute commute, main sleep 8:30am to 3:30pm.
+          Counting back from 8:30am, the rule would mean last caffeine
+          at 10:30pm the night before, last food at 5:30am, no work
+          from 6:30am, screens off from 7:30am, and up at 3:30pm with
+          no snooze. Two parts clash with real nights: you are still
+          at work at 6:30am, and a 10-hour caffeine cut-off is stricter
+          than the 6-hour cut-off this calculator uses (about 2:30am
+          for an 8:30am sleep). The honest night-shift version is:
+          caffeine in the first half of the shift only, a light meal
+          early in the shift rather than a heavy one near the end, a
+          short wind-down when you get home instead of chores, dim
+          screens during that wind-down, and one alarm you actually
+          get up to. If your daytime sleep is broken, moving caffeine
+          earlier towards the full 10 hours is the first lever to try
+          for a full block of nights.
         </p>
       </section>
 
