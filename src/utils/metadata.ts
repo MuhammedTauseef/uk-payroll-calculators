@@ -23,9 +23,10 @@ export function pageMetadata(
   path: string,
   title: string,
   description: string,
+  absoluteTitle = false,
 ): Metadata {
   return {
-    title: path === "/" ? { absolute: title } : title,
+    title: path === "/" || absoluteTitle ? { absolute: title } : title,
     description,
     alternates: { canonical: path },
     openGraph: {

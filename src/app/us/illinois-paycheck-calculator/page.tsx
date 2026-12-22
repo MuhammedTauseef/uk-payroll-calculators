@@ -20,8 +20,9 @@ import RelatedGuides from "@/components/RelatedGuides";
 
 export const metadata: Metadata = pageMetadata(
   "/us/illinois-paycheck-calculator",
-  "Illinois Paycheck Calculator — 2026 Net Pay at the Flat 4.95% Tax",
-  "Free Illinois paycheck calculator for 2026: federal tax and FICA plus Illinois's flat 4.95% income tax after the $2,925 personal exemption, line by line — no Chicago city tax, and worked examples at every pay frequency.",
+  "Free Illinois Paycheck Calculator 2026 | 4.95% Tax",
+  "Illinois tax is a flat 4.95% in 2026 after the $2,925 exemption. Free calculator shows $100,000 salary take-home pay, no Chicago city tax. See every line.",
+  true,
 );
 
 const usd = new Intl.NumberFormat("en-US", {

@@ -10,8 +10,9 @@ import RelatedCalculators from "@/components/RelatedCalculators";
 
 export const metadata: Metadata = pageMetadata(
   "/can-employer-withhold-bonus-if-you-quit",
-  "Can Employer Withhold Bonus If You Quit? Checker",
-  "Quit before the bonus payout date? Check whether your employer can withhold the bonus, work out the pro-rata amount, and get a letter to HR from your dates.",
+  "Can Employer Withhold Bonus If You Quit? 2026 Checker",
+  "Quit before the bonus payout date in 2026? Check if your employer can withhold it, work out pro-rata pay and get an HR letter. Free checker, no sign-up.",
+  true,
 );
 
 const bodyClass =

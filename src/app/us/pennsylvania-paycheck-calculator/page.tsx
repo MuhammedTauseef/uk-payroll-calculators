@@ -22,8 +22,9 @@ import RelatedGuides from "@/components/RelatedGuides";
 
 export const metadata: Metadata = pageMetadata(
   "/us/pennsylvania-paycheck-calculator",
-  "Pennsylvania Paycheck Calculator — 2026 Net Pay With Local EIT",
-  "Free PA paycheck calculator for 2026: federal tax and FICA plus Pennsylvania's 3.07% state tax, your local earned income tax, the Philadelphia wage tax and the 0.07% employee UC — every line, including the 401(k) rule rivals get wrong.",
+  "Free Pennsylvania Paycheck Calculator 2026 | 3.07% Tax",
+  "Pennsylvania state tax is 3.07% in 2026, plus local EIT and 0.07% UC. Free calculator shows $100,000 salary take-home pay, every line. See every line.",
+  true,
 );
 
 const usd = new Intl.NumberFormat("en-US", {

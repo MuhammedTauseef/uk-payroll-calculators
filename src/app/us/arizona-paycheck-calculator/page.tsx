@@ -21,8 +21,9 @@ import RelatedGuides from "@/components/RelatedGuides";
 
 export const metadata: Metadata = pageMetadata(
   "/us/arizona-paycheck-calculator",
-  "Arizona Paycheck Calculator — 2026 Net Pay at the Flat 2.5% Tax",
-  "Free Arizona paycheck calculator for 2026: federal income tax and FICA plus Arizona's flat 2.5% income tax, line by line — with the Form A-4 withholding election explained and worked examples at every pay frequency.",
+  "Free Arizona Paycheck Calculator 2026 | 2.5% Tax",
+  "Arizona tax is a flat 2.5% in 2026. Free calculator shows federal tax, FICA, Form A-4 withholding and $100,000 salary take-home pay. See every line. Free.",
+  true,
 );
 
 const usd = new Intl.NumberFormat("en-US", {

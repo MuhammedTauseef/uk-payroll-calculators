@@ -59,8 +59,9 @@ import RelatedGuides from "@/components/RelatedGuides";
 
 export const metadata: Metadata = pageMetadata(
   "/us/new-jersey-paycheck-calculator",
-  "New Jersey Paycheck Calculator — 2026 Net Pay With UI, TDI & FLI",
-  "Free NJ paycheck calculator for 2026: federal tax and FICA plus New Jersey's graduated income tax and the three worker contributions — UI, TDI and FLI — at the official 2026 rates and caps, line by line.",
+  "Free New Jersey Paycheck Calculator 2026 | UI, TDI, FLI",
+  "New Jersey 2026 paycheck: graduated state tax plus UI, TDI and FLI at official rates and caps. Free calculator with $100,000 take-home pay. See every line.",
+  true,
 );
 
 const usd = new Intl.NumberFormat("en-US", {

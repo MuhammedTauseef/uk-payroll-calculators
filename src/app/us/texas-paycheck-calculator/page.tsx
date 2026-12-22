@@ -22,8 +22,9 @@ import RelatedGuides from "@/components/RelatedGuides";
 
 export const metadata: Metadata = pageMetadata(
   "/us/texas-paycheck-calculator",
-  "Texas Paycheck Calculator — 2026 Net Pay, No State Income Tax",
-  "Free Texas paycheck calculator for 2026: federal income tax and FICA (Social Security and Medicare) on any salary or hourly pay, with a Texas state income tax line of exactly $0 — worked examples at every pay frequency.",
+  "Free Texas Paycheck Calculator 2026 | $0 State Tax",
+  "Texas state income tax is $0 in 2026. Free calculator shows federal tax, FICA and take-home pay on a $100,000 salary, every pay frequency. See every line.",
+  true,
 );
 
 const usd = new Intl.NumberFormat("en-US", {

@@ -20,8 +20,9 @@ import RelatedGuides from "@/components/RelatedGuides";
 
 export const metadata: Metadata = pageMetadata(
   "/us/florida-paycheck-calculator",
-  "Florida Paycheck Calculator — 2026 Net Pay, No State Income Tax",
-  "Free Florida paycheck calculator for 2026: federal income tax and FICA on any salary or hourly pay, with a Florida state income tax line of exactly $0 — worked examples, the tipped-wage rules and every pay frequency.",
+  "Free Florida Paycheck Calculator 2026 | $0 State Tax",
+  "Florida state income tax is $0 in 2026. Free calculator shows federal tax, FICA, tipped-wage rules and $100,000 salary take-home pay. See every line. Free.",
+  true,
 );
 
 const usd = new Intl.NumberFormat("en-US", {

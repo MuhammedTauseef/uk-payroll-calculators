@@ -26,8 +26,9 @@ import RelatedGuides from "@/components/RelatedGuides";
 
 export const metadata: Metadata = pageMetadata(
   "/us/ohio-paycheck-calculator",
-  "Ohio Paycheck Calculator — 2026 Net Pay With State, City & School Tax",
-  "Free Ohio paycheck calculator for 2026: federal tax and FICA plus the Ohio HB 96 flat tax, your city income tax and school district tax, on any salary or hourly pay — worked examples at every pay frequency.",
+  "Free Ohio Paycheck Calculator 2026 | City + School Tax",
+  "Ohio's 2026 flat tax plus city and school district tax, line by line. Free calculator with $100,000 salary take-home pay at every pay frequency. Try free.",
+  true,
 );
 
 const usd = new Intl.NumberFormat("en-US", {

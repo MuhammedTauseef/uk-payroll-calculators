@@ -19,8 +19,9 @@ import RelatedGuides from "@/components/RelatedGuides";
 
 export const metadata: Metadata = pageMetadata(
   "/us/colorado-paycheck-calculator",
-  "Colorado Paycheck Calculator — 2026 Net Pay, 4.4% Tax + FAMLI",
-  "Free Colorado paycheck calculator for 2026: federal tax and FICA, Colorado's flat 4.4% income tax and the 0.44% FAMLI premium, line by line — plus Denver's occupational privilege tax and worked examples.",
+  "Free Colorado Paycheck Calculator 2026 | 4.4% Tax",
+  "Colorado tax is a flat 4.4% in 2026, plus 0.44% FAMLI. Free calculator shows federal tax, FICA and $100,000 salary take-home pay, line by line. Try free.",
+  true,
 );
 
 const usd = new Intl.NumberFormat("en-US", {

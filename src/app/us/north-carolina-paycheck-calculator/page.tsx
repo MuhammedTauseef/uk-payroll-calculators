@@ -20,8 +20,9 @@ import RelatedGuides from "@/components/RelatedGuides";
 
 export const metadata: Metadata = pageMetadata(
   "/us/north-carolina-paycheck-calculator",
-  "North Carolina Paycheck Calculator — 2026 Net Pay at 3.99%",
-  "Free NC paycheck calculator for 2026: federal tax and FICA plus North Carolina's flat 3.99% tax after the NC standard deduction and the child deduction no rival models — worked examples at every pay frequency.",
+  "Free North Carolina Paycheck Calculator 2026 | 3.99%",
+  "North Carolina tax is a flat 3.99% in 2026 after the standard deduction. Free calculator shows $100,000 salary take-home pay, line by line. See every line.",
+  true,
 );
 
 const usd = new Intl.NumberFormat("en-US", {

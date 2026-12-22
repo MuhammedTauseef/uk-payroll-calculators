@@ -46,8 +46,9 @@ import RelatedGuides from "@/components/RelatedGuides";
 
 export const metadata: Metadata = pageMetadata(
   "/us/oregon-paycheck-calculator",
-  "Oregon Paycheck Calculator — 2026 Net Pay With the Federal Subtraction",
-  "Free Oregon paycheck calculator for 2026: federal tax and FICA plus Oregon income tax with the federal tax subtraction rivals skip, the 0.1% statewide transit tax and 0.6% Paid Leave Oregon — line by line.",
+  "Free Oregon Paycheck Calculator 2026 | Take-Home Pay",
+  "Oregon 2026 paycheck with the federal tax subtraction, 0.1% transit tax and 0.6% Paid Leave. Free calculator, $100,000 take-home pay. See every line. Free.",
+  true,
 );
 
 const usd = new Intl.NumberFormat("en-US", {
