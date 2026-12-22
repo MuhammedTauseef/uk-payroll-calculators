@@ -419,6 +419,7 @@ export const RELATED_BY_HREF: Record<string, string[]> = {
     "/employer-cost-calculator",
   ],
   "/bonus-tax-calculator": [
+    "/can-employer-withhold-bonus-if-you-quit",
     "/payslip-calculator",
     "/40k-after-tax-uk",
     "/salary-sacrifice-calculator",
@@ -887,6 +888,7 @@ export const RELATED_BY_HREF: Record<string, string[]> = {
     "/salary-calculator-switzerland",
   ],
   "/us/illinois-paycheck-calculator": [
+    "/can-employer-withhold-bonus-if-you-quit",
     "/us/ohio-paycheck-calculator",
     "/40k-after-tax-uk",
     "/au/tax-rate-calculator",
@@ -915,6 +917,14 @@ export const RELATED_BY_HREF: Record<string, string[]> = {
     "/40k-after-tax-uk",
     "/au/tax-rate-calculator",
     "/salary-calculator-switzerland",
+  ],
+  "/can-employer-withhold-bonus-if-you-quit": [
+    "/bonus-tax-calculator",
+    "/pro-rata-salary-calculator",
+    "/notice-period-calculator",
+    "/us/illinois-paycheck-calculator",
+    "/us/texas-paycheck-calculator",
+    "/training-repayment-calculator",
   ],
   "/au/tax-rate-calculator": [
     "/40k-after-tax-uk",
@@ -1119,6 +1129,7 @@ const KEYWORDS_BY_HREF: Record<string, string> = {
   "/us/pennsylvania-paycheck-calculator": "pennsylvania pa paycheck take home salary philadelphia eit us",
   "/us/new-jersey-paycheck-calculator": "new jersey nj paycheck take home salary us",
   "/us/oregon-paycheck-calculator": "oregon paycheck take home salary portland paid leave us",
+  "/can-employer-withhold-bonus-if-you-quit": "can employer withhold bonus if you quit bonus not paid quit before payout date do you get bonus if you quit before payout pro rated bonus calculator pro rated bonus after resigning annual bonus quit before payout bonus after resigning us",
   "/au/tax-rate-calculator": "australia tax rate ato take home",
   "/salary-calculator-switzerland":
     "switzerland salary net gross tax canton zurich zug",
@@ -1773,6 +1784,12 @@ export const CARD_COPY_BY_HREF: Record<string, ToolCardCopy> = {
     description: "Net pay on an Oregon salary under the 2026 rules: federal tax and FICA, Oregon income tax with the federal tax subtraction, the 0.1% statewide transit tax and 0.6% Paid Leave Oregon.",
     audience: "The federal subtraction most calculators skip — worth about $678 a year at $75,000.",
     linkText: "Open the Oregon paycheck calculator →",
+  },
+  "/can-employer-withhold-bonus-if-you-quit": {
+    title: "Can Employer Withhold Bonus If You Quit?",
+    description: "Quit before the bonus payout date? Check the must-be-employed clause against your dates and state, work out the pro-rata amount, and get a letter to HR.",
+    audience: "California, New York and Illinois rules in plain words, with the four bonus dates separated.",
+    linkText: "Open the bonus withheld checker →",
   },
   "/au/tax-rate-calculator": {
     title: "Australia Tax Rate Calculator",

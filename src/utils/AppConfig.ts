@@ -424,6 +424,12 @@ export const AppConfig = {
       flag: "🇺🇸",
     },
     {
+      href: "/can-employer-withhold-bonus-if-you-quit",
+      label: "Bonus Withheld If You Quit",
+      icon: "🎁",
+      flag: "🇺🇸",
+    },
+    {
       href: "/au/tax-rate-calculator",
       label: "AU Tax Rate",
       icon: "🦘",
