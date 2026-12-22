@@ -34,7 +34,7 @@ const FAQS: { question: string; answer: string }[] = [
   {
     question: "What is the formula for calculating tronc?",
     answer:
-      "Divide the total tips pot by the total points, or by total points multiplied by hours worked, to get the value of one point or one point-hour. Then multiply each worker's points, or points times hours, by that value. Example: a £4,200 pot shared over 932 point-hours makes one point-hour worth about £4.51, so a server on 10 points who worked 38 hours receives 380 point-hours, which is £1,712.45 before tax. For example, at 20% basic-rate tax that server keeps £1,369.96 through an independent tronc, and our analysis of the £4,200 example reconciles to the full pot with nothing retained.",
+      "Divide the total tips pot by the total points, or by total points multiplied by hours worked, to get the value of one point or one point-hour. Then multiply each worker's points, or points times hours, by that value. Example: a £4,200 pot shared over 932 point-hours makes one point-hour worth about £4.51, so a server on 10 points who worked 38 hours receives 380 point-hours, which is £1,712.45 before tax. For example, at 20% basic-rate tax that server keeps £1,369.96 through an independent tronc, and our analysis of the £4,200 example reconciles to the full pot with nothing retained. A tronc formula is a division of the total pot by total weight, followed by one multiplication for every worker.",
   },
   {
     question: "How does tronc work in UK?",
@@ -202,6 +202,11 @@ export default function Page() {
           is what stops a worker who did 16 hours taking the same tronc as a
           colleague on the same points who did 40, and it is how joiners and
           leavers get a proportionate share instead of nothing or everything.
+          According to the GOV.UK Code of Practice in force from 1 October
+          2024, 100% of qualifying tips must be allocated fairly. First,
+          points reflect role. Second, hours reflect attendance. Third, the
+          combined weight prices every share in pounds. For example, our
+          analysis gives a 5-point porter 21.5% of the £4,200 pot.
         </p>
         <h3 className="text-lg font-semibold text-slate-900 dark:text-slate-50">
           How much is one point-hour worth in the £4,200 example?
@@ -301,7 +306,12 @@ export default function Page() {
           you can send. If you still keep the Excel file for payroll, use
           this calculator to audit it: same inputs should produce the same
           shares to within rounding, and any bigger gap is a formula error or
-          a different pot than the one declared.
+          a different pot than the one declared. According to HMRC guidance
+          E24, checked in December 2026, tax applies to tronc payments and
+          National Insurance depends on allocation control. For example, our
+          analysis shows a £400 share keeping £320 at 20% tax through an
+          independent tronc, against £288 where 8% National Insurance also
+          applies.
         </p>
       </section>
 
@@ -526,7 +536,11 @@ export default function Page() {
           keep the three years of records. Done badly, with the employer
           really deciding, the scheme saves nothing and creates a backdated
           National Insurance bill. Done properly, the same pot simply reaches
-          workers larger.
+          workers larger. According to HMRC guidance E24, checked on 22
+          December 2026, a mandatory service charge always carries National
+          Insurance. For example, our analysis of a £1,000 share shows £800
+          kept at 20% tax through an independent tronc, against £720 where
+          8% employee National Insurance also applies.
         </p>
       </section>
 
