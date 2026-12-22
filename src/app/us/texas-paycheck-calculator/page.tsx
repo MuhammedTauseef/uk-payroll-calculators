@@ -25,6 +25,7 @@ export const metadata: Metadata = pageMetadata(
   "Free Texas Paycheck Calculator 2026 | $0 State Tax",
   "Texas state income tax is $0 in 2026. Free calculator shows federal tax, FICA and take-home pay on a $100,000 salary, every pay frequency. See every line.",
   true,
+  "en_US",
 );
 
 const usd = new Intl.NumberFormat("en-US", {

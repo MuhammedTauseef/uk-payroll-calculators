@@ -24,6 +24,7 @@ export const metadata: Metadata = pageMetadata(
   "Free Arizona Paycheck Calculator 2026 | 2.5% Tax",
   "Arizona tax is a flat 2.5% in 2026. Free calculator shows federal tax, FICA, Form A-4 withholding and $100,000 salary take-home pay. See every line. Free.",
   true,
+  "en_US",
 );
 
 const usd = new Intl.NumberFormat("en-US", {

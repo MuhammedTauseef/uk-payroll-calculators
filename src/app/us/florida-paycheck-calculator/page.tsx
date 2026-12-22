@@ -23,6 +23,7 @@ export const metadata: Metadata = pageMetadata(
   "Free Florida Paycheck Calculator 2026 | $0 State Tax",
   "Florida state income tax is $0 in 2026. Free calculator shows federal tax, FICA, tipped-wage rules and $100,000 salary take-home pay. See every line. Free.",
   true,
+  "en_US",
 );
 
 const usd = new Intl.NumberFormat("en-US", {

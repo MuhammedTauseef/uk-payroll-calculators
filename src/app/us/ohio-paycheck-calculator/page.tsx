@@ -29,6 +29,7 @@ export const metadata: Metadata = pageMetadata(
   "Free Ohio Paycheck Calculator 2026 | City + School Tax",
   "Ohio's 2026 flat tax plus city and school district tax, line by line. Free calculator with $100,000 salary take-home pay at every pay frequency. Try free.",
   true,
+  "en_US",
 );
 
 const usd = new Intl.NumberFormat("en-US", {

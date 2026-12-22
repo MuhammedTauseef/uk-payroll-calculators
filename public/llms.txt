@@ -22,6 +22,10 @@
 - Shared parental leave calculator: https://payrollcalc.co.uk/shared-parental-leave-calculator — Shared parental leave and pay planner for 2025/26 and 2026/27: both parents' leave blocks with real dates, 8-week notice deadlines, the first-birthday cut-off, the 50-week leave and 37-week pay pools, and a mother-takes-all versus shared comparison.
 - Texas paycheck calculator: https://payrollcalc.co.uk/us/texas-paycheck-calculator — US net pay in Texas under the 2026 IRS rules: federal income tax and FICA, with $0 state income tax.
 - Ohio paycheck calculator: https://payrollcalc.co.uk/us/ohio-paycheck-calculator — US net pay in Ohio under the 2026 rules: federal tax and FICA plus the Ohio flat tax, city income tax and school district tax.
+- Arizona paycheck calculator: https://payrollcalc.co.uk/us/arizona-paycheck-calculator — US net pay in Arizona 2026: flat 2.5% state tax and Form A-4 withholding.
+- Florida paycheck calculator: https://payrollcalc.co.uk/us/florida-paycheck-calculator — US net pay in Florida 2026: federal tax and FICA, with $0 state income tax.
+- Illinois paycheck calculator: https://payrollcalc.co.uk/us/illinois-paycheck-calculator — US net pay in Illinois 2026: flat 4.95% state tax after the $2,925 exemption.
+- Oregon paycheck calculator: https://payrollcalc.co.uk/us/oregon-paycheck-calculator — US net pay in Oregon 2026: state tax with federal subtraction, transit tax and Paid Leave.
 - North Carolina paycheck calculator: https://payrollcalc.co.uk/us/north-carolina-paycheck-calculator — US net pay in North Carolina 2026: flat 3.99% state tax, NC-4 allowances, $60k/$70k/$100k take-home tables.
 - Pennsylvania paycheck calculator: https://payrollcalc.co.uk/us/pennsylvania-paycheck-calculator — US net pay in Pennsylvania 2026: 3.07% state tax, local EIT and Philadelphia wage tax.
 - Colorado paycheck calculator: https://payrollcalc.co.uk/us/colorado-paycheck-calculator — US net pay in Colorado 2026: 4.4% flat tax, FAMLI and Denver occupational tax.

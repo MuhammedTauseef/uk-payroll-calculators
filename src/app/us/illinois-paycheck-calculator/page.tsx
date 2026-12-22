@@ -23,6 +23,7 @@ export const metadata: Metadata = pageMetadata(
   "Free Illinois Paycheck Calculator 2026 | 4.95% Tax",
   "Illinois tax is a flat 4.95% in 2026 after the $2,925 exemption. Free calculator shows $100,000 salary take-home pay, no Chicago city tax. See every line.",
   true,
+  "en_US",
 );
 
 const usd = new Intl.NumberFormat("en-US", {

@@ -49,6 +49,7 @@ export const metadata: Metadata = pageMetadata(
   "Free Oregon Paycheck Calculator 2026 | Take-Home Pay",
   "Oregon 2026 paycheck with the federal tax subtraction, 0.1% transit tax and 0.6% Paid Leave. Free calculator, $100,000 take-home pay. See every line. Free.",
   true,
+  "en_US",
 );
 
 const usd = new Intl.NumberFormat("en-US", {
