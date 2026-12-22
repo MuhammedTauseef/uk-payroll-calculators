@@ -153,6 +153,21 @@ const FAQS: { question: string; answer: string }[] = [
     question: "How much is $27 an hour in Pennsylvania after tax?",
     answer: `At $27 an hour for 40 hours a week, gross pay is ${fmt(exHourly.grossAnnual)} a year. Single, paid every 2 weeks, with a 1% local earned income tax, in ${TAX_YEAR}: ${fmt(exHourly.federalAnnual)} of federal tax, ${fmt(exHourly.socialSecurityAnnual + exHourly.medicareAnnual)} of Social Security and Medicare, ${fmt(exHourly.stateAnnual)} of Pennsylvania tax at the flat 3.07%, ${fmt(exHourlyLocal.annual)} of local EIT and ${fmt(exHourlyUc.annual)} of employee unemployment contribution — leaving ${fmt(exHourly.netPerPeriod)} a paycheck, ${fmt(exHourly.netAnnual)} a year. The calculator above runs hourly pay directly: choose "An hourly rate" and it annualizes your rate and hours, overtime at 1.5 times the rate included. In Philadelphia, pick the resident or non-resident preset instead of the EIT — the wage tax replaces it.`,
   },
+  {
+    question: "I live in Pennsylvania but work in Philadelphia — do I pay both my local EIT and the Philadelphia wage tax?",
+    answer:
+      "Usually not in full. Your employer withholds Pennsylvania tax at 3.07% plus the Philadelphia non-resident wage tax, 3.425% from 1 July 2026. Under Act 511 your home municipality must credit the Philadelphia tax against your home earned income tax, so extra home tax is due only if your home rate is higher than 3.425%. Any Philadelphia tax above your home rate is not refunded.",
+  },
+  {
+    question: "What do PA SIT, EIT and PHL CITY mean on my pay stub?",
+    answer:
+      "PA SIT is Pennsylvania state income tax at the flat 3.07% rate. EIT is your local earned income tax, typically 1% combined for municipality and school district, set by your home and work address. PHL CITY is the Philadelphia wage tax: 3.735% for residents and 3.425% for non-residents from 1 July 2026. If the resident rate appears on a non-resident stub, or the old 3.74% rate appears after July 2026, ask payroll to check it.",
+  },
+  {
+    question: "I work from home outside Philadelphia — can I get the wage tax back?",
+    answer:
+      "Only if your employer required you to work outside the city. Philadelphia's requirement-of-employment rule means days worked at home for your own convenience stay taxable even with employer permission, while days your employer required you to be elsewhere can be refunded with an employer letter and dates. Philadelphia residents owe the wage tax wherever they work.",
+  },
 ];
 
 const faqJsonLd = {
@@ -790,6 +805,21 @@ export default function PennsylvaniaPaycheckCalculatorPage() {
             modelled.
           </li>
         </ul>
+      </section>
+
+      <section className="space-y-3">
+        <h2 className="text-xl font-semibold text-slate-900 dark:text-slate-50">
+          I live in Pennsylvania but work in Philadelphia — do I pay both?
+        </h2>
+        <p className="max-w-2xl text-base leading-relaxed text-slate-700 dark:text-slate-300">
+          How do I calculate local payroll taxes for an employee who lives in Pennsylvania and works in Philadelphia? Work through the lines in order. First, Pennsylvania state tax is a flat 3.07% of Pennsylvania taxable pay, with no standard deduction. Second, Philadelphia charges non-residents who work in the city a wage tax of 3.425% from 1 July 2026, after 3.43% in the first half of 2026; residents pay 3.735% wherever they work. Third, employee unemployment compensation adds 0.07%. Together the state, city and UC lines take 6.565% of a non-resident commuter's pay before federal tax and FICA.
+        </p>
+        <p className="max-w-2xl text-base leading-relaxed text-slate-700 dark:text-slate-300">
+          The home earned income tax is where people expect a second full charge, but Act 511 requires your home municipality to credit Philadelphia wage tax paid on income earned in the city against your home EIT. Because the typical combined home EIT is 1% and the Philadelphia non-resident rate is 3.425%, the credit usually wipes out the home tax completely, and the excess Philadelphia tax is not refunded. Extra home tax appears only where the home rate beats 3.425%. Philadelphia also charges no Local Services Tax, while many other Pennsylvania workplaces charge up to $52 a year, about $2.00 on a biweekly check.
+        </p>
+        <p className="max-w-2xl text-base leading-relaxed text-slate-700 dark:text-slate-300">
+          Remote days need care. Philadelphia refunds non-resident wage tax only for days your employer required you to work outside the city; working from home for your own convenience stays taxable even if your employer allowed it. Keep the employer letter and the dates if you claim. Sources: Pennsylvania Department of Revenue personal income tax rates, City of Philadelphia wage tax pages and DCED local withholding guidance, checked December 2026.
+        </p>
       </section>
 
       <section className="space-y-4">

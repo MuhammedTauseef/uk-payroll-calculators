@@ -132,6 +132,21 @@ const FAQS: { question: string; answer: string }[] = [
     answer:
       "Only partly. Members of Colorado PERA — state, school-district, local-government and judicial employees — pay a PERA contribution instead of Social Security on most PERA-covered jobs: 11% of PERA-includable salary in the State, School and DPS divisions (13% for safety officers, 9% in the Local Government division, per Colorado PERA's published member rates), taken pre-tax. Medicare at 1.45% still applies, and the federal and Colorado income-tax maths is unchanged, but this calculator models the 6.2% Social Security line, not PERA — so if your stub shows a PERA line and no Social Security line, swap those two lines mentally: your PERA contribution replaces the Social Security figure here, and it is larger.",
   },
+  {
+    question: "What is $20 an hour after taxes in Colorado?",
+    answer:
+      "$20 an hour at 40 hours a week is $41,600 a year. A single person with no pre-tax deductions takes home roughly $34,300 a year in Colorado after federal tax, FICA, the flat 4.40% state tax and the 0.44% FAMLI employee premium — about $1,319 on a biweekly check. Use the calculator in hourly mode for your exact hours and deductions.",
+  },
+  {
+    question: "Do I need to fill out Colorado form DR 0004?",
+    answer:
+      "Form DR 0004 is optional, but it can move money from a spring refund into each paycheck. Colorado withholding defaults can over-withhold by several hundred dollars a year; DR 0004 lets you claim a larger allowance — $14,000 single, $22,000 head of household or $30,000 married filing jointly with one job — so withholding sits closer to the 4.40% tax you finally owe. Filing a new federal W-4 without a new DR 0004 cancels the old one.",
+  },
+  {
+    question: "Is overtime taxed in Colorado?",
+    answer:
+      "Yes. Colorado still taxes overtime pay in full. The federal deduction for qualified overtime premium pay is added back on the Colorado return from tax year 2026, so employers keep withholding Colorado tax on overtime, while the federal tips deduction flows through. FAMLI is also charged on gross wages including overtime, tips and bonuses.",
+  },
 ];
 
 const faqJsonLd = {
@@ -597,6 +612,21 @@ export default function ColoradoPaycheckCalculatorPage() {
             from the estimate.
           </li>
         </ul>
+      </section>
+
+      <section className="space-y-3">
+        <h2 className="text-xl font-semibold text-slate-900 dark:text-slate-50">
+          What is $20 an hour after taxes in Colorado?
+        </h2>
+        <p className="max-w-2xl text-base leading-relaxed text-slate-700 dark:text-slate-300">
+          $20 an hour at 40 hours a week pays $41,600 a year, and a single Colorado worker with no pre-tax deductions keeps roughly $34,300 of it after federal tax, Social Security and Medicare, Colorado's flat 4.40% income tax and the FAMLI employee premium of up to 0.44%. That is about $1,319 on a biweekly check, or roughly $2,858 a month — what a Colorado salary actually pays you after tax, per month and per paycheck, is the number to budget on. Switch the calculator to hourly mode and enter your real hours for an exact figure.
+        </p>
+        <p className="max-w-2xl text-base leading-relaxed text-slate-700 dark:text-slate-300">
+          Two Colorado lines confuse people on the stub. FAMLI, the family and medical leave premium, is charged on gross wages including overtime, tips, bonuses and commissions, it is taken after tax so it does not reduce taxable income, and the employee share is capped at half of the 0.88% total premium for 2026 — up to 0.44%, not always exactly 0.44%, because an employer may pay some or all of your share. Denver workers also see the occupational privilege tax: $5.75 a month withheld from the employee in any month you earn at least $500 for work performed in Denver, wherever you live, while the employer's separate $4.00 a month never comes out of your pay.
+        </p>
+        <p className="max-w-2xl text-base leading-relaxed text-slate-700 dark:text-slate-300">
+          Overtime keeps its Colorado tax. The federal deduction for qualified overtime premium pay is added back on the Colorado return from tax year 2026, so Colorado taxes overtime in full and withholding continues on it, while the federal tips deduction is not added back. If your stub withholds far more state tax than the 4.40% liability this page shows, optional Form DR 0004 is the remedy: it raises your withholding allowance so less comes back as a refund and more arrives each payday. Sources: Colorado Department of Revenue withholding worksheet DR 1098 and individual income tax guide, FAMLI Division employer guidance and City of Denver tax guidance, checked December 2026.
+        </p>
       </section>
 
       <section className="space-y-4">

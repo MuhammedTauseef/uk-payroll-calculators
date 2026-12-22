@@ -132,6 +132,21 @@ const FAQS: { question: string; answer: string }[] = [
     question: "How much is $25 an hour in North Carolina after tax?",
     answer: `At $25 an hour for 40 hours a week, gross pay is ${fmt(exHourly.grossAnnual)} a year. Single and paid every 2 weeks in ${TAX_YEAR}, the tax is ${fmt(exHourly.federalAnnual)} federal, ${fmt(exHourly.socialSecurityAnnual + exHourly.medicareAnnual)} of Social Security and Medicare, and ${fmt(exHourly.stateAnnual)} of North Carolina tax at the flat 3.99% — leaving ${fmt(exHourly.netPerPeriod)} a paycheck, ${fmt(exHourly.netAnnual)} a year. Most searches for this calculator are hourly ones, so the calculator above has an hourly mode: choose "An hourly rate", and it annualizes your rate and hours and runs the same calculation, with overtime figured at 1.5 times the rate.`,
   },
+  {
+    question: "What is North Carolina's income tax rate in 2027?",
+    answer:
+      "North Carolina's flat rate falls to 3.49% for 2027 to 2029 under Session Law 2026-41, then 3.24% for 2030 to 2032 and 2.99% from 2033. On a $70,000 salary with the $12,750 standard deduction, 2027 state tax is about $1,998 instead of $2,284 in 2026 — roughly $286 a year less, before any federal changes.",
+  },
+  {
+    question: "How many allowances should I claim on Form NC-4?",
+    answer:
+      "Each NC-4 allowance shelters $2,500 of pay from withholding at the 4.09% withholding rate, worth $102.25 a year or about $3.93 on a biweekly check. Claiming more allowances raises each paycheck but can leave tax due when you file; claiming none withholds the most. If you file no NC-4, your employer withholds as single with zero allowances.",
+  },
+  {
+    question: "How much is $60,000 a year after taxes in North Carolina?",
+    answer:
+      "A single person on $60,000 with no pre-tax deductions takes home about $48,505 a year, or $1,865.56 on a biweekly check, after federal tax, FICA and North Carolina's 3.99% tax. Your employer's withholding can differ by a few dollars because North Carolina withholding uses 4.09% and rounds to the nearest dollar.",
+  },
 ];
 
 const faqJsonLd = {
@@ -618,6 +633,21 @@ export default function NorthCarolinaPaycheckCalculatorPage() {
             from the estimate.
           </li>
         </ul>
+      </section>
+
+      <section className="space-y-3">
+        <h2 className="text-xl font-semibold text-slate-900 dark:text-slate-50">
+          How many allowances should I claim on Form NC-4?
+        </h2>
+        <p className="max-w-2xl text-base leading-relaxed text-slate-700 dark:text-slate-300">
+          Form NC-4 controls how much North Carolina tax your employer takes from each paycheck, and each allowance you claim shelters $2,500 of pay from withholding. Employers withhold at 4.09% — the 3.99% tax rate plus 0.1% — after a $12,750 standard deduction for single and married filers in withholding, or $19,125 for head of household. One allowance therefore changes withholding by $102.25 a year, about $3.93 on a biweekly check. On $60,000 with zero allowances, withholding is about $74 a check; each extra allowance cuts that by roughly $3.93.
+        </p>
+        <p className="max-w-2xl text-base leading-relaxed text-slate-700 dark:text-slate-300">
+          Claiming allowances is a timing choice, not a tax saving: the tax you finally owe is worked out on your return at 3.99% for 2026. Too many allowances means a bigger paycheck now and a bill later; too few means a refund. If you never file an NC-4, your employer must withhold as single with zero allowances, the highest withholding. A $5,000 bonus shows the same withholding rate in action: North Carolina takes a flat 4.09%, which is $204.50, alongside 22% federal supplemental withholding of $1,100 plus Social Security and Medicare.
+        </p>
+        <p className="max-w-2xl text-base leading-relaxed text-slate-700 dark:text-slate-300">
+          North Carolina's rate keeps falling after 2026. Session Law 2026-41 sets 3.49% for 2027 to 2029, 3.24% for 2030 to 2032 and 2.99% from 2033, without the revenue triggers older pages still mention. On the $70,000 example used on this page, state tax falls from $2,284.28 in 2026 to about $1,998 in 2027, roughly $286 a year back in take-home pay before any federal changes. Sources: North Carolina Department of Revenue tax rate schedules and NC-30 withholding instructions, checked December 2026.
+        </p>
       </section>
 
       <section className="space-y-4">

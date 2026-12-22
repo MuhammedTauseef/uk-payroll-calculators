@@ -65,6 +65,21 @@ const FAQS: { question: string; answer: string }[] = [
     answer:
       "No. Losing an annual bonus is about money not yet paid. Sign-on repayment, or clawback, is about handing back money already in your account because you left inside a set period. The contract wording, the repayment schedule and state deduction rules decide clawback, and some states restrict it. Do not let an employer merge the two into one vague deduction.",
   },
+  {
+    question: "Should I quit before or after my bonus?",
+    answer:
+      "Do the break-even maths before you decide. Divide the bonus you would forfeit by the monthly pay rise in the new job: a $10,000 bonus against a $1,000 monthly rise takes ten months to recover, so waiting for a February payout usually wins; against a $3,000 rise it takes just over three months, so leaving and asking for sign-on cover can win. Remember the bonus is taxed, with 22% federal supplemental withholding on a separate check, so compare after-tax figures.",
+  },
+  {
+    question: "They already told me my bonus amount — can they still withhold it if I resign?",
+    answer:
+      "Often, yes. An announced amount does not by itself vest a bonus where the written plan conditions payment on being employed on the payout date; New York courts have enforced that condition even after the number was communicated. The counter-argument is a formula bonus for your own completed work, which can count as earned wages. Keep every email naming the figure either way.",
+  },
+  {
+    question: "How long does a company have to pay out a bonus, and what is the claim deadline?",
+    answer:
+      "Earned bonuses are wages, so state final-pay deadlines apply. To claim, California allows four years on a written contract and two on an oral promise; New York's Labor Department accepts claims up to three years back while a court action runs six years; Illinois requires a complaint within one year of the due date, and its labor department currently will not take purely disputed-bonus claims, leaving court as the route.",
+  },
 ];
 
 const faqJsonLd = {
@@ -441,6 +456,21 @@ export default function Page() {
           This page is general information, not legal advice. If a large sum
           is at stake, take the plan wording to an employment lawyer or your
           state labor department before deadlines pass.
+        </p>
+      </section>
+
+      <section className="space-y-3">
+        <h2 className="text-xl font-semibold text-slate-900 dark:text-slate-50">
+          Should I quit before or after my bonus? The January timing table
+        </h2>
+        <p className="max-w-2xl text-base leading-relaxed text-slate-700 dark:text-slate-300">
+          Should I quit before or after my bonus is the January question, and the answer turns on dates, not loyalty. Take a bonus period ending 31 December with payout on 15 February. Resigning on 5 January with notice ending 19 January puts the full amount at risk under a must-be-employed-on-payout clause, while the same resignation is a strong claim if the plan is silent and the bonus was a formula for your own work. Resigning on 20 January so notice runs to 17 February still forfeits under a not-serving-notice clause even though you are at your desk on payout day, while an employed-on-the-date clause alone would pay you. Resigning after the money clears, then checking any clawback window, is the safest sequence of all.
+        </p>
+        <p className="max-w-2xl text-base leading-relaxed text-slate-700 dark:text-slate-300">
+          Two traps sit inside that table. In at-will employment your employer may accept two weeks' notice effective today, moving your last day before the payout date, so get the plan wording before you hand anything in. And an announced amount does not vest the bonus where the plan conditions payment on continued employment, although a formula bonus for completed work argues the other way. Plans also define good leavers — usually redundancy, retirement, ill health and death, who keep pro-rata or full payment — against bad leavers, usually resignation and dismissal for cause. Check which side of that line your exit falls on before you negotiate.
+        </p>
+        <p className="max-w-2xl text-base leading-relaxed text-slate-700 dark:text-slate-300">
+          Use words that keep options open. To HR, before resigning: when is this cycle's bonus paid, and where is the current plan document? To a new employer: my annual bonus pays on 15 February and my plan requires me to be employed that day, so I would give notice the following Monday and start 2 March — does that work? Or ask for cover directly: starting on your date means forfeiting a bonus for a year I have completed; could a sign-on payment bridge that, and I can share the plan wording. Divide any forfeited bonus by the monthly pay rise to see how many months the new job needs to repay waiting.
         </p>
       </section>
 

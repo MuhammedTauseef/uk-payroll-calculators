@@ -183,6 +183,26 @@ const FAQS: { question: string; answer: string }[] = [
     question: "How much is $70,000 a year after tax in New Jersey?",
     answer: `On $70,000, single, in ${TAX_YEAR}: take-home is ${fmt(ex70.netAnnual)} a year. Paid every 2 weeks that is ${fmt(ex70.netPerPeriod)} a paycheck; paid weekly it is ${fmt(ex70Weekly.netPerPeriod)} a week; paid monthly, ${fmt(ex70Monthly.netPerPeriod)} a month. The deductions behind those figures are ${fmt(ex70.federalAnnual)} of federal income tax, ${fmt(ex70.socialSecurityAnnual + ex70.medicareAnnual)} of Social Security and Medicare, ${fmt(ex70.stateAnnual)} of New Jersey income tax and the capped state-plan contributions — the annual tax is the same at every frequency, only the slicing changes.`,
   },
+  {
+    question: "What is FLI on my New Jersey paycheck, and why did it stop?",
+    answer:
+      "FLI is Family Leave Insurance, paid entirely by the worker at 0.23% of the first $171,100 of wages in 2026, a maximum of $393.53 a year. It stops once your year-to-date wages pass $171,100. The same stub may show TDI or SDI for temporary disability at 0.19% on the same wage base, and UI/WF for unemployment at 0.425% on the first $44,800, which stops much earlier in the year.",
+  },
+  {
+    question: "Why is New Jersey withholding higher than the tax brackets?",
+    answer:
+      "Employers do not withhold using the statutory brackets. They use the NJ-WT percentage tables, Rate A to E from 1.5% to 11.8%, after $1,000 a year for each allowance on your Form NJ-W4. That withholding is deliberately approximate, so a $60,000 single worker can see roughly $1,950 withheld against about $1,767 of actual New Jersey tax, with the difference settled on the NJ-1040 return.",
+  },
+  {
+    question: "I have two New Jersey jobs — can I get the extra UI, TDI and FLI back?",
+    answer:
+      "Yes. Each employer withholds up to the wage caps without seeing the other job, so two jobs can over-withhold. Excess worker contributions are claimed as a credit on your New Jersey return, and Form NJ-2450 is used to claim excess unemployment, disability and family leave contributions. Keep both W-2 forms, where these deductions are reported in Box 14.",
+  },
+  {
+    question: "I live in New Jersey and work in New York — do I pay tax twice?",
+    answer:
+      "No, but you file in both states. New York taxes the wages first because there is no reciprocity agreement, then New Jersey gives a credit for tax paid to New York, capped at the New Jersey tax on the same income. Pennsylvania is different: New Jersey and Pennsylvania have reciprocity, so a Pennsylvania resident working in New Jersey files Form NJ-165 and pays only Pennsylvania tax.",
+  },
 ];
 
 const faqJsonLd = {
@@ -722,6 +742,21 @@ export default function NewJerseyPaycheckCalculatorPage() {
             deductions if you want them shown in net pay.
           </li>
         </ul>
+      </section>
+
+      <section className="space-y-3">
+        <h2 className="text-xl font-semibold text-slate-900 dark:text-slate-50">
+          What is FLI (and SDI/TDI, UI/WF) on my New Jersey pay stub?
+        </h2>
+        <p className="max-w-2xl text-base leading-relaxed text-slate-700 dark:text-slate-300">
+          Three small New Jersey lines puzzle almost every new hire. FLI is Family Leave Insurance: the worker pays all of it, 0.23% of the first $171,100 of wages in 2026, at most $393.53 a year, and it buys up to 12 weeks of bonding or caregiving leave paid at 85% of average weekly wages up to $1,119 a week. TDI, also labelled SDI or DI, is temporary disability insurance at 0.19% on the same $171,100 base, at most $325.09, shared with the employer. UI/WF is unemployment and workforce funding at 0.425% on only the first $44,800, at most $190.40, which is why that line stops early in the year while FLI and TDI run much longer. All three together can take at most $909.02 in 2026.
+        </p>
+        <p className="max-w-2xl text-base leading-relaxed text-slate-700 dark:text-slate-300">
+          On $60,000 paid biweekly, UI/WF takes about $9.81 a check until wages pass $44,800 around the twentieth check, then drops to zero; averaged over the year it looks like $7.32. Two jobs make each employer withhold to the caps separately, and the excess comes back as a credit on the New Jersey return, with Form NJ-2450 for excess UI, TDI and FLI contributions. New Jersey withholding itself uses the NJ-WT tables, Rate A to E between 1.5% and 11.8% after $1,000 per NJ-W4 allowance, which is why the state line can run higher than the statutory brackets suggest.
+        </p>
+        <p className="max-w-2xl text-base leading-relaxed text-slate-700 dark:text-slate-300">
+          Commuters split two ways. New Jersey and New York have no reciprocity, so a New Jersey resident working in New York pays New York tax first and claims a capped credit at home. New Jersey and Pennsylvania do have reciprocity: a Pennsylvania resident working in New Jersey files Form NJ-165 and pays only Pennsylvania tax. Sources: New Jersey Department of Labor rate information and MyLeaveBenefits guidance, checked December 2026.
+        </p>
       </section>
 
       <section className="space-y-4">
