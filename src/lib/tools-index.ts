@@ -97,6 +97,7 @@ export const CATEGORY_BY_HREF: Record<string, string> = {
   "/redundancy-pay-calculator": "Pay & Salary",
   "/pilon-calculator": "Pay & Salary",
   "/bonus-tax-calculator": "Pay & Salary",
+  "/tronc-calculator-uk": "Pay & Salary",
   "/holiday-pay-calculator": "Pay & Salary",
   "/40k-after-tax-uk": "Pay & Salary",
   "/take-home-pay-calculator": "Pay & Salary",
@@ -419,6 +420,7 @@ export const RELATED_BY_HREF: Record<string, string[]> = {
     "/employer-cost-calculator",
   ],
   "/bonus-tax-calculator": [
+    "/tronc-calculator-uk",
     "/can-employer-withhold-bonus-if-you-quit",
     "/payslip-calculator",
     "/40k-after-tax-uk",
@@ -464,6 +466,7 @@ export const RELATED_BY_HREF: Record<string, string[]> = {
     "/bonus-tax-calculator",
   ],
   "/payslip-calculator": [
+    "/tronc-calculator-uk",
     "/take-home-pay-calculator",
     "/payslip-generator",
     "/40k-after-tax-uk",
@@ -926,6 +929,14 @@ export const RELATED_BY_HREF: Record<string, string[]> = {
     "/us/texas-paycheck-calculator",
     "/training-repayment-calculator",
   ],
+  "/tronc-calculator-uk": [
+    "/payslip-calculator",
+    "/take-home-pay-calculator",
+    "/bonus-tax-calculator",
+    "/employer-national-insurance-calculator",
+    "/minimum-wage-calculator",
+    "/pro-rata-salary-calculator",
+  ],
   "/au/tax-rate-calculator": [
     "/40k-after-tax-uk",
     "/us/texas-paycheck-calculator",
@@ -1130,6 +1141,7 @@ const KEYWORDS_BY_HREF: Record<string, string> = {
   "/us/new-jersey-paycheck-calculator": "new jersey nj paycheck take home salary us",
   "/us/oregon-paycheck-calculator": "oregon paycheck take home salary portland paid leave us",
   "/can-employer-withhold-bonus-if-you-quit": "can employer withhold bonus if you quit bonus not paid quit before payout date do you get bonus if you quit before payout pro rated bonus calculator pro rated bonus after resigning annual bonus quit before payout bonus after resigning us",
+  "/tronc-calculator-uk": "tronc calculator uk tronc calculator excel tronc calculator points system tronc calculator online tronc scheme calculator tips split service charge troncmaster",
   "/au/tax-rate-calculator": "australia tax rate ato take home",
   "/salary-calculator-switzerland":
     "switzerland salary net gross tax canton zurich zug",
@@ -1790,6 +1802,12 @@ export const CARD_COPY_BY_HREF: Record<string, ToolCardCopy> = {
     description: "Quit before the bonus payout date? Check the must-be-employed clause against your dates and state, work out the pro-rata amount, and get a letter to HR.",
     audience: "California, New York and Illinois rules in plain words, with the four bonus dates separated.",
     linkText: "Open the bonus withheld checker →",
+  },
+  "/tronc-calculator-uk": {
+    title: "Tronc Calculator UK",
+    description: "Split a tips pot by points and hours, check what you were actually paid against your fair share, and see income tax and National Insurance on tronc under the Allocation of Tips Act.",
+    audience: "For hospitality workers checking a tronc line, and troncmasters who want the split in the open.",
+    linkText: "Open the tronc calculator →",
   },
   "/au/tax-rate-calculator": {
     title: "Australia Tax Rate Calculator",

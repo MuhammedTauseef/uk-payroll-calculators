@@ -189,6 +189,7 @@ export const AppConfig = {
     { href: "/pay-rise-calculator", label: "Pay Rise Calculator", icon: "📊", flag: "🇬🇧" },
     { href: "/uk-inflation-calculator", label: "UK Inflation Calculator", icon: "📈", flag: "🇬🇧" },
     { href: "/bonus-tax-calculator", label: "Bonus Tax Calculator", icon: "🎁", flag: "🇬🇧" },
+    { href: "/tronc-calculator-uk", label: "Tronc Calculator UK", icon: "🍽️", flag: "🇬🇧" },
     { href: "/payslip-calculator", label: "Payslip Calculator", icon: "🧮", flag: "🇬🇧" },
     { href: "/reverse-salary-calculator", label: "Required Salary Calculator", icon: "🎯", flag: "🇬🇧" },
     { href: "/salary-calculator-scotland", label: "Scotland Salary Calculator", icon: "🦄", flag: "🏴󠁧󠁢󠁳󠁣󠁴󠁿" },
