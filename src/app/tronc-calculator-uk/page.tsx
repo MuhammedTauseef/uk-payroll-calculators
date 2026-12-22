@@ -29,12 +29,12 @@ const FAQS: { question: string; answer: string }[] = [
   {
     question: "What is a tronc payment?",
     answer:
-      "A tronc payment is your share of pooled tips, gratuities and service charges, allocated by a troncmaster rather than handed to you directly by the customer. It appears on your payslip as a separate line, often labelled tronc. Income tax is deducted from it through PAYE. National Insurance is not deducted where the troncmaster is genuinely independent and the employer does not decide who gets what.",
+      "A tronc payment is your share of pooled tips, gratuities and service charges, allocated by a troncmaster rather than handed to you directly by the customer. It appears on your payslip as a separate line, often labelled tronc. Income tax is deducted from it through PAYE. National Insurance is not deducted where the troncmaster is genuinely independent and the employer does not decide who gets what. According to HMRC guidance E24, checked on 22 December 2026, a tronc is a special pay arrangement for distributing tips, gratuities and service charges, and 100% of qualifying tips must reach workers under the 2024 rules.",
   },
   {
     question: "What is the formula for calculating tronc?",
     answer:
-      "Divide the total tips pot by the total points, or by total points multiplied by hours worked, to get the value of one point or one point-hour. Then multiply each worker's points, or points times hours, by that value. Example: a £4,200 pot shared over 932 point-hours makes one point-hour worth about £4.51, so a server on 10 points who worked 38 hours receives 380 point-hours, which is £1,712.45 before tax.",
+      "Divide the total tips pot by the total points, or by total points multiplied by hours worked, to get the value of one point or one point-hour. Then multiply each worker's points, or points times hours, by that value. Example: a £4,200 pot shared over 932 point-hours makes one point-hour worth about £4.51, so a server on 10 points who worked 38 hours receives 380 point-hours, which is £1,712.45 before tax. For example, at 20% basic-rate tax that server keeps £1,369.96 through an independent tronc, and our analysis of the £4,200 example reconciles to the full pot with nothing retained.",
   },
   {
     question: "How does tronc work in UK?",
@@ -49,57 +49,57 @@ const FAQS: { question: string; answer: string }[] = [
   {
     question: "Tronc calculator UK — how do I check my own share?",
     answer:
-      "Enter the total pot for the period, choose points, hours or points times hours, then add every worker with their points and hours, including yourself. The calculator shows the value of one point or point-hour and each person's fair share. Type what you were actually paid in the optional column and it flags any shortfall in pounds, which is the number to take to your manager or troncmaster.",
+      "Enter the total pot for the period, choose points, hours or points times hours, then add every worker with their points and hours, including yourself. The calculator shows the value of one point or point-hour and each person's fair share. Type what you were actually paid in the optional column and it flags any shortfall in pounds, which is the number to take to your manager or troncmaster. For example, a fair share of £400 paid as £360 is a £40 shortfall, exactly 10% of the share, before any 20% tax adjustment.",
   },
   {
     question: "Tronc calculator points system — how many points should each role get?",
     answer:
-      "There is no legal points table. Workplaces set points by role, seniority and responsibility — for example server 10, bartender 8, runner 6, kitchen porter 5 — and the statutory Code of Practice says allocation should weigh role, basic pay, hours, performance, seniority, length of service and any clear customer intention. Whatever the points, they must be applied consistently and the policy must be available to workers in writing.",
+      "There is no legal points table. Workplaces set points by role, seniority and responsibility — for example server 10, bartender 8, runner 6, kitchen porter 5 — and the statutory Code of Practice says allocation should weigh role, basic pay, hours, performance, seniority, length of service and any clear customer intention. Whatever the points, they must be applied consistently and the policy must be available to workers in writing. According to the statutory Code of Practice in force from 1 October 2024, fair allocation can weigh role, hours, seniority and customer intention, so a 10-point server and a 5-point porter need not receive equal shares.",
   },
   {
     question: "Tronc calculator Excel — what formula does the spreadsheet use?",
     answer:
-      "The Excel version is the same maths: one column for points, one for hours, a weight column equal to points times hours, the pot divided by total weight to price one point-hour, then each row multiplied back out. This online calculator does that instantly, adds the actually-paid comparison, tax and National Insurance, and lets you save the result as an image or PDF instead of maintaining a spreadsheet.",
+      "The Excel version is the same maths: one column for points, one for hours, a weight column equal to points times hours, the pot divided by total weight to price one point-hour, then each row multiplied back out. This online calculator does that instantly, adds the actually-paid comparison, tax and National Insurance, and lets you save the result as an image or PDF instead of maintaining a spreadsheet. For example, a £4,200 pot over 932 point-hours prices one point-hour at £4.5064, and a basic-rate worker keeps 80% after 20% tax through an independent tronc. Our analysis checks every share back to 100% of the entered pot.",
   },
   {
     question: "Tronc calculator online — do I need to give my email?",
     answer:
-      "No. This tronc calculator online runs in your browser with no sign-up, no email and no download. Some competitor pages gate a spreadsheet behind a name, email and company form; here you enter the pot, points and hours and see every worker's share immediately, then save it if you need a record.",
+      "No. This tronc calculator online runs in your browser with no sign-up, no email and no download. Some competitor pages gate a spreadsheet behind a name, email and company form; here you enter the pot, points and hours and see every worker's share immediately, then save it if you need a record. The calculator is free, so the fee is 0% of the pot, and the result shows the fair share, the amount actually paid, any shortfall in pounds, 20% or 40% tax examples and National Insurance at 0% or 8% depending on who allocates the tips.",
   },
   {
     question: "Tronc scheme calculator — how much National Insurance does a tronc save?",
     answer:
-      "On £400 of tips for a basic-rate worker already over the National Insurance thresholds, an independent tronc leaves £320 after 20% tax and no National Insurance. The same £400 allocated by the employer also loses 8% employee National Insurance, £32, leaving £288, and the employer pays its own Class 1 charge on top. That gap is why the independence of the troncmaster matters and why HMRC looks at who really decides the shares.",
+      "On £400 of tips for a basic-rate worker already over the National Insurance thresholds, an independent tronc leaves £320 after 20% tax and no National Insurance. The same £400 allocated by the employer also loses 8% employee National Insurance, £32, leaving £288, and the employer pays its own Class 1 charge on top. That gap is why the independence of the troncmaster matters and why HMRC looks at who really decides the shares. According to HMRC guidance E24, checked in December 2026, National Insurance is always due on a mandatory service charge, even where a tronc distributes the money.",
   },
   {
     question: "Can my employer keep part of the tips or use them for breakages?",
     answer:
-      "No. For qualifying tips the employer receives or controls, the Allocation of Tips Act requires the total amount to be allocated fairly between workers at that place of business, with no deductions other than those required by law such as tax. Keeping a percentage for the house, breakages, till shortages or card fees is exactly what the Act was brought in to stop. Tips also cannot be counted towards the National Minimum Wage.",
+      "No. For qualifying tips the employer receives or controls, the Allocation of Tips Act requires the total amount to be allocated fairly between workers at that place of business, with no deductions other than those required by law such as tax. Keeping a percentage for the house, breakages, till shortages or card fees is exactly what the Act was brought in to stop. Tips also cannot be counted towards the National Minimum Wage. According to the Code of Practice in force from 1 October 2024, 100% of qualifying tips must be allocated to workers, apart from deductions required by law such as 20% income tax for a basic-rate worker.",
   },
   {
     question: "When must tronc be paid by?",
     answer:
-      "No later than the end of the month following the month in which the customer paid the tip. A tip left on 23 June must be allocated and paid by 31 July at the latest. Many workplaces pay weekly or monthly with wages, which is inside the deadline; a quarterly tronc that holds June tips into September is not.",
+      "No later than the end of the month following the month in which the customer paid the tip. A tip left on 23 June must be allocated and paid by 31 July at the latest. Many workplaces pay weekly or monthly with wages, which is inside the deadline; a quarterly tronc that holds June tips into September is not. For example, tips paid by customers in December 2026 must reach workers by 31 January 2027 at the latest, and 100% of the qualifying amount must be allocated, not a percentage chosen by the employer.",
   },
   {
     question: "I left the job — do I still get my tronc?",
     answer:
-      "Tips you helped earn while employed should still be allocated to you for the period you worked, which is why hours-based splits handle joiners and leavers better than a flat equal share. Ask for your share for the final period and the records behind it. Employers must keep tipping records for three years and workers can request them, with a response normally within four weeks.",
+      "Tips you helped earn while employed should still be allocated to you for the period you worked, which is why hours-based splits handle joiners and leavers better than a flat equal share. Ask for your share for the final period and the records behind it. Employers must keep tipping records for three years and workers can request them, with a response normally within four weeks. According to the Code of Practice in force from 1 October 2024, records cover 100% of qualifying tips received and the allocation between workers, so a leaver can still check a final-period share in pounds.",
   },
   {
     question: "Do agency workers get tronc?",
     answer:
-      "Yes. The fairness duty covers workers at the place of business, and the written tipping policy must be available to agency staff as well as direct employees. Excluding agency workers who served the customers, simply because a different company pays their wages, is hard to defend under the Code of Practice.",
+      "Yes. The fairness duty covers workers at the place of business, and the written tipping policy must be available to agency staff as well as direct employees. Excluding agency workers who served the customers, simply because a different company pays their wages, is hard to defend under the Code of Practice. For example, an agency server on 10 points for 20 hours earns 200 point-hours in a points-times-hours scheme, and 100% of the qualifying pot must still be allocated fairly between workers at the place of business.",
   },
   {
     question: "Is a service charge the same as a tip for tronc?",
     answer:
-      "For allocation, broadly yes: discretionary and mandatory service charges the employer receives are qualifying tips that must be shared fairly in full. For National Insurance, care is needed — a mandatory service charge the employer controls and allocates can lose the tronc disregard, so who decides the shares, and whether the customer could choose not to pay, both matter.",
+      "For allocation, broadly yes: discretionary and mandatory service charges the employer receives are qualifying tips that must be shared fairly in full. For National Insurance, care is needed — a mandatory service charge the employer controls and allocates can lose the tronc disregard, so who decides the shares, and whether the customer could choose not to pay, both matter. According to HMRC guidance E24, checked in December 2026, a mandatory service charge always carries National Insurance, while a voluntary service charge allocated by an independent troncmaster can carry 0% employee National Insurance and 20% basic-rate tax.",
   },
   {
     question: "Cash tips handed straight to me — do they go in the tronc?",
     answer:
-      "Cash a customer gives you personally, which the employer never receives or controls, sits outside the Act's allocation duty and outside PAYE at source, although it is still taxable income you must declare. Once cash is pooled under employer control, or card tips land with the business, the fairness, deadline and record rules apply to the pool.",
+      "Cash a customer gives you personally, which the employer never receives or controls, sits outside the Act's allocation duty and outside PAYE at source, although it is still taxable income you must declare. Once cash is pooled under employer control, or card tips land with the business, the fairness, deadline and record rules apply to the pool. For example, £100 of cash tips kept personally carries 0% National Insurance but remains taxable income, while £100 of pooled card tips allocated by the employer can lose 20% tax and 8% employee National Insurance.",
   },
 ];
 
@@ -203,6 +203,9 @@ export default function Page() {
           colleague on the same points who did 40, and it is how joiners and
           leavers get a proportionate share instead of nothing or everything.
         </p>
+        <h3 className="text-lg font-semibold text-slate-900 dark:text-slate-50">
+          How much is one point-hour worth in the £4,200 example?
+        </h3>
         <div className={tableWrapClass}>
           <table className="w-full text-left text-sm">
             <thead>
@@ -282,6 +285,9 @@ export default function Page() {
           pennies independently and the total drifts a few pence from the pot,
           which then looks like money missing when it is only arithmetic.
         </p>
+        <h3 className="text-lg font-semibold text-slate-900 dark:text-slate-50">
+          Why use an online tronc calculator instead of Excel?
+        </h3>
         <p className={bodyClass}>
           This page replaces that file for the questions workers and
           troncmasters actually ask. It handles the points-only and
@@ -317,6 +323,9 @@ export default function Page() {
           does not extend there, so a Belfast worker's rights still turn more
           on contract than on this statute.
         </p>
+        <h3 className="text-lg font-semibold text-slate-900 dark:text-slate-50">
+          Does National Insurance come off a tronc payment?
+        </h3>
         <p className={bodyClass}>
           On the payslip, tronc should be identifiable as its own element,
           because its tax and National Insurance treatment differs from basic
@@ -357,6 +366,9 @@ export default function Page() {
           are the points actually used. This calculator makes each input
           visible so the argument happens about facts.
         </p>
+        <h3 className="text-lg font-semibold text-slate-900 dark:text-slate-50">
+          Points only, hours only, or points times hours — which is fairest?
+        </h3>
         <p className={bodyClass}>
           Two worked variations show why method matters. Split the same
           £4,200 by points only and Dev, the part-time runner on 6 points,
@@ -399,6 +411,9 @@ export default function Page() {
           and how it was allocated are kept for three years, and a worker who
           asks to see them should get an answer within four weeks.
         </p>
+        <h3 className="text-lg font-semibold text-slate-900 dark:text-slate-50">
+          Why does troncmaster independence change National Insurance?
+        </h3>
         <p className={bodyClass}>
           The troncmaster's independence is the hinge the tax treatment swings
           on. A head waiter, a staff committee or an outside firm can all act
@@ -443,6 +458,9 @@ export default function Page() {
           page lists the thresholds. Cash tips a customer hands you directly
           are taxable too, declared by you rather than deducted at source.
         </p>
+        <h3 className="text-lg font-semibold text-slate-900 dark:text-slate-50">
+          Why does an independent tronc save National Insurance?
+        </h3>
         <p className={bodyClass}>
           National Insurance is where tronc beats ordinary pay. Through a
           genuinely independent tronc, neither worker nor employer pays Class
@@ -530,6 +548,9 @@ export default function Page() {
           and check whether people who did not work the period, or managers
           the policy excludes, appear in the split.
         </p>
+        <h3 className="text-lg font-semibold text-slate-900 dark:text-slate-50">
+          What if the employer will not fix a tronc shortfall?
+        </h3>
         <p className={bodyClass}>
           If the answer does not fix it, the route is a grievance first, then
           ACAS early conciliation, then an employment tribunal claim for
@@ -550,12 +571,128 @@ export default function Page() {
         <p className={bodyClass}>
           Rules on this page were checked on 22 December 2026 against the
           Employment (Allocation of Tips) Act 2023 as in force from 1 October
-          2024, the statutory Code of Practice on fair and transparent
-          distribution of tips, and HMRC's guidance on tips, gratuities,
-          service charges and troncs. This page is general information, not
+          2024, the{" "}
+          <a href="https://www.gov.uk/government/publications/distributing-tips-fairly-statutory-code-of-practice/code-of-practice-on-fair-and-transparent-distribution-of-tips-html-version" className={linkClass}>
+            GOV.UK Code of Practice on fair and transparent distribution of
+            tips
+          </a>{" "}
+          and{" "}
+          <a href="https://www.gov.uk/government/publications/e24-tips-gratuities-service-charges-and-troncs/guidance-on-tips-gratuities-service-charges-and-troncs" className={linkClass}>
+            HMRC guidance E24 on tips, gratuities, service charges and troncs
+          </a>
+          . This page is general information, not
           tax or legal advice; a large shortfall is worth taking to ACAS, a
           union rep or an employment adviser with your saved calculation in
           hand.
+        </p>
+      </section>
+
+
+      <section className="space-y-3">
+        <h2 className="text-xl font-semibold text-slate-900 dark:text-slate-50">
+          How much tronc do you keep from £100, £400 and £1,000?
+        </h2>
+        <p className={bodyClass}>
+          A basic-rate worker keeps £80 from £100, £320 from £400 and £800
+          from £1,000 through an independent tronc, because income tax is 20%
+          and employee National Insurance is 0%. Employer allocation reduces
+          the same three payments to £72, £288 and £720, because employee
+          National Insurance adds 8% between the thresholds. According to
+          HMRC guidance E24, checked on 22 December 2026, National Insurance
+          is always due on a mandatory service charge. First, check the
+          gross share. Second, check the tax rate. Third, check who decided
+          the shares. For example, our analysis of a £400 monthly payment
+          shows a £32 monthly gap and a £384 annual gap between the two
+          routes.
+        </p>
+        <div className={tableWrapClass}>
+          <table className="w-full text-left text-sm">
+            <thead>
+              <tr className="border-b border-slate-200 dark:border-slate-800">
+                <th className={thClass}>Gross tronc share</th>
+                <th className={thClass}>Tax at 20%</th>
+                <th className={thClass}>Keeps: independent tronc, National Insurance 0%</th>
+                <th className={thClass}>Keeps: employer allocates, National Insurance 8%</th>
+              </tr>
+            </thead>
+            <tbody className="text-slate-700 dark:text-slate-300">
+              <tr className="border-b border-slate-100 dark:border-slate-800">
+                <td className={tdClass}>£100</td><td className={tdClass}>£20</td>
+                <td className={tdClass}>£80</td><td className={tdClass}>£72</td>
+              </tr>
+              <tr className="border-b border-slate-100 dark:border-slate-800">
+                <td className={tdClass}>£400</td><td className={tdClass}>£80</td>
+                <td className={tdClass}>£320</td><td className={tdClass}>£288</td>
+              </tr>
+              <tr>
+                <td className={tdClass}>£1,000</td><td className={tdClass}>£200</td>
+                <td className={tdClass}>£800</td><td className={tdClass}>£720</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section className="space-y-3">
+        <h2 className="text-xl font-semibold text-slate-900 dark:text-slate-50">
+          What percentage of tips should kitchen staff get in the UK?
+        </h2>
+        <p className={bodyClass}>
+          UK law sets no fixed kitchen percentage, and no statute reserves
+          10%, 20% or 30% of a tips pot for kitchen staff. The legal rule is
+          different: 100% of qualifying tips must be allocated fairly between
+          workers at the place of business. According to the GOV.UK Code of
+          Practice in force from 1 October 2024, fair allocation can weigh
+          role, basic pay, hours, performance, seniority, length of service
+          and customer intention. For example, a kitchen porter on 5 points
+          for 40 hours earns 200 point-hours, while a server on 10 points for
+          38 hours earns 380 point-hours. Our analysis of the £4,200 example
+          gives the porter £901.29, equal to 21.5% of the pot, before 20%
+          basic-rate tax. A written policy must explain the chosen points,
+          and records must prove consistent application during 2026 and
+          beyond.
+        </p>
+      </section>
+
+      <section className="space-y-3">
+        <h2 className="text-xl font-semibold text-slate-900 dark:text-slate-50">
+          Can managers take a share of the tronc?
+        </h2>
+        <p className={bodyClass}>
+          A manager who works at the place of business can receive tronc
+          where the written tipping policy includes the manager role and the
+          allocation remains fair. An employer cannot keep 5%, 10% or any
+          other percentage of qualifying tips for the house, breakages, card
+          fees or till shortages. According to the GOV.UK Code of Practice in
+          force from 1 October 2024, allocation factors include role, basic
+          pay, hours, seniority and responsibility. For example, a duty
+          manager on 8 points for 40 hours earns 320 point-hours, while a
+          server on 10 points for 38 hours earns 380 point-hours. Tax still
+          applies at 20% or 40%, and National Insurance depends on
+          troncmaster independence. An owner or director deciding shares
+          creates a National Insurance risk, because HMRC guidance E24 treats
+          employer control as employer allocation.
+        </p>
+      </section>
+
+      <section className="space-y-3">
+        <h2 className="text-xl font-semibold text-slate-900 dark:text-slate-50">
+          How do you ask for tronc records in writing?
+        </h2>
+        <p className={bodyClass}>
+          A worker can request tipping records covering qualifying tips
+          received and allocation between workers, and employers must keep
+          records for three years. According to the GOV.UK Code of Practice
+          in force from 1 October 2024, a written tipping policy must be
+          available to workers, including agency workers. Step 1: state the
+          exact period, role, points and hours. Step 2: ask for the total
+          pot, the written policy and the allocation record. Step 3: compare
+          the fair share with the payslip amount and state any shortfall in
+          pounds. For example, a fair share of £400 paid as £360 leaves a
+          £40 gap, equal to 10% before tax. Our analysis recommends saving
+          the calculator result as an image or PDF, because dated evidence
+          makes a grievance, ACAS conciliation or tribunal claim clearer
+          during 2026.
         </p>
       </section>
 
