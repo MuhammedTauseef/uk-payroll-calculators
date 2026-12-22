@@ -80,6 +80,76 @@ const FAQS: { question: string; answer: string }[] = [
     answer:
       "Earned bonuses are wages, so state final-pay deadlines apply. To claim, California allows four years on a written contract and two on an oral promise; New York's Labor Department accepts claims up to three years back while a court action runs six years; Illinois requires a complaint within one year of the due date, and its labor department currently will not take purely disputed-bonus claims, leaving court as the route.",
   },
+  {
+    question: "Can an employer withhold a bonus if you quit?",
+    answer:
+      "Yes, if the written plan clearly conditions the bonus on being employed on the payout date and the bonus was not yet earned — California and New York courts have enforced that clause. No, if you met every condition and the bonus was promised pay for completed work: then it is generally earned wages, and quitting before the payment date does not forfeit it. The checker above runs your dates and clause type.",
+  },
+  {
+    question: "Can an employer take back a bonus if you quit?",
+    answer:
+      "Taking back a bonus already paid is clawback, and it needs a written repayment agreement — most common with sign-on bonuses that require staying a set period. An annual bonus already paid for a completed period is rarely clawed back just because you later resign, unless the plan says so in writing. State rules also limit deductions from final pay, so an employer usually cannot simply deduct it without your written authorisation.",
+  },
+  {
+    question: "Can you lose your bonus if you resign?",
+    answer:
+      "Yes — resigning before the payout date is the classic way bonuses are lost, where the plan requires employment on that date. You are safest resigning after the money has cleared, next safest after the bonus period ends under a plan with no payout-date condition, and weakest resigning mid-period under a discretionary plan. The January timing table on this page shows the break-even maths.",
+  },
+  {
+    question: "Can an employer withhold your final paycheck if you quit?",
+    answer:
+      "No. Wages already earned — salary, hourly pay, accrued vacation where state law counts it, and an earned bonus — must be paid by your state's final-pay deadline whether you quit or were fired. An employer generally cannot hold the final paycheck hostage for returned equipment, notice not worked, or a disputed bonus; deductions need your written authorisation or a court order in most states, and late final pay carries penalties in states such as California.",
+  },
+  {
+    question: "What happens to my bonus if I quit before it is paid?",
+    answer:
+      "It turns on the plan wording. A clear must-be-employed-on-payout-date clause usually means the bonus is forfeited on resignation, even after a full year worked. A plan that is silent, or that promises pro-rata payment, usually means you keep the full or pro-rata amount as earned wages. Get the plan document before you resign, and use the checker above with your period-end, last-day and payout dates.",
+  },
+  {
+    question: "Can an employer refuse to pay a bonus after termination?",
+    answer:
+      "After termination your claim is usually stronger than after resignation, because the employer chose the leaving date. California guidance supports at least a pro-rata share where discharge without valid cause stops you completing the bonus terms, and Illinois counts earned bonuses in final compensation. Termination for cause under a clear plan clause is the exception employers rely on. Check any severance agreement for a bonus waiver before signing.",
+  },
+  {
+    question: "Do employers have to pay bonuses to former employees?",
+    answer:
+      "If the bonus was earned under the plan's conditions before you left, yes — former-employee status does not cancel earned wages, and state final-pay deadlines apply. If the plan made employment on the payout date a condition of earning it, generally no. The distinction between an earned formula bonus and a discretionary gift is the whole case, which is why the clause checklist on this page matters.",
+  },
+  {
+    question: "Can a company claw back a signing bonus if you quit?",
+    answer:
+      "Yes, if you signed a repayment agreement — signing bonuses commonly require staying 12 to 24 months, with repayment pro-rated over that period. Without a written agreement, clawback is much harder for the employer. Some states restrict how repayment can be collected, and deducting it from final pay without authorisation can break wage-payment law even where the debt itself is valid.",
+  },
+  {
+    question: "How long do you have to stay to keep a sign-on bonus?",
+    answer:
+      "Whatever your agreement says — 12 months is the most common, 24 months also appears, and repayment is often pro-rated monthly so each month stayed reduces what you owe. There is no general legal default period. Read the repayment schedule before resigning: leaving one month before the cliff can cost the full amount under a cliff clause, or only a twelfth under a pro-rata one.",
+  },
+  {
+    question: "Can an employer withhold a bonus for poor performance?",
+    answer:
+      "If the bonus is genuinely discretionary, or the plan ties it to performance ratings you did not meet, yes. If you hit a written formula — sales targets, billable hours, a percentage of profit — and the employer relabels it poor performance after the fact, that looks like withholding earned wages. Keep your targets, results and any written bonus calculation; they are the evidence that separates the two.",
+  },
+  {
+    question: "Is a discretionary bonus legally enforceable?",
+    answer:
+      "A truly discretionary bonus — where the employer decides whether to pay anything at all, and how much — is generally not enforceable until it is paid. The label is not decisive, though: a so-called discretionary bonus paid by formula every year for your own completed work can be treated as earned wages in states such as California, New York and Illinois. Courts read the plan, the history and the communications, not just the heading.",
+  },
+  {
+    question: "What if my bonus was earned but not yet paid when I quit?",
+    answer:
+      "That is the strongest position for a leaver: you completed the period and met the conditions, so the bonus is generally earned wages due by your state's final-pay deadline, and a later payout date does not erase it — unless the plan clearly made employment on the payout date itself a condition of earning it. Write to HR naming the period, the conditions met and the amount, and keep the reply.",
+  },
+  {
+    question: "Can I sue my employer for an unpaid bonus?",
+    answer:
+      "Yes. Earned bonuses are wages, so you can usually claim through your state labor department — cheaper and faster — or sue in court, where states such as California, New York and Illinois allow penalties and attorney's fees on wage claims. Deadlines matter: Illinois requires a complaint within one year of the due date, New York's Labor Department takes claims up to three years back, and California allows four years on a written contract. A written demand first settles many cases.",
+  },
+  {
+    question: "Does at-will employment affect bonus payment?",
+    answer:
+      "At-will status lets either side end the job, but it does not cancel wages already earned, and it does not rewrite the bonus plan. An at-will employer can still enforce a clear must-be-employed-on-payout-date clause, and an at-will employee who completed the period under a silent plan still has an earned-wages claim. Watch the trap: accepting a new job immediately, before the payout date, can forfeit a bonus that waiting a few weeks would have kept.",
+  },
 ];
 
 const faqJsonLd = {

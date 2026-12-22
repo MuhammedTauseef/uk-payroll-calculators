@@ -94,6 +94,18 @@ const salaryRows = [40000, 50000, 60000, 70000, 75000, 100000, 125000, 150000, 2
   }),
 );
 
+
+// $60k / $70k / $100k percentage table — the exact salaries people
+// search for ("70k salary after taxes"), computed by the same
+// calculator function the tool above runs.
+const pctRows = [60000, 70000, 100000].map((s) => ({
+  salary: s,
+  result: calculateUsPaycheck({ ...BASE_INPUT, annualSalary: s }),
+}));
+const exPct60 = pctRows[0].result;
+const exPct70 = pctRows[1].result;
+const exPct100 = pctRows[2].result;
+
 const FAQS: { question: string; answer: string }[] = [
   {
     question: "How much tax comes out of a $70,000 paycheck in North Carolina?",
@@ -146,6 +158,14 @@ const FAQS: { question: string; answer: string }[] = [
     question: "How much is $60,000 a year after taxes in North Carolina?",
     answer:
       "A single person on $60,000 with no pre-tax deductions takes home about $48,505 a year, or $1,865.56 on a biweekly check, after federal tax, FICA and North Carolina's 3.99% tax. Your employer's withholding can differ by a few dollars because North Carolina withholding uses 4.09% and rounds to the nearest dollar.",
+  },
+  {
+    question: "What percentage of taxes are taken out of paycheck in NC?",
+    answer: `About ${exPct70.effectiveTaxRatePercent.toFixed(1)}% of gross pay on a $70,000 salary, single, in ${TAX_YEAR} — ${fmt(exPct70.federalAnnual)} federal income tax, ${fmt(exPct70.socialSecurityAnnual + exPct70.medicareAnnual)} Social Security and Medicare, and ${fmt(exPct70.stateAnnual)} North Carolina tax at the flat 3.99% rate after the $12,750 standard deduction. Take-home pay is ${fmt(exPct70.netAnnual)} a year. On $60,000 the share is ${exPct60.effectiveTaxRatePercent.toFixed(1)}% and on $100,000 it is ${exPct100.effectiveTaxRatePercent.toFixed(1)}%, because federal brackets rise with income while the North Carolina rate stays flat.`,
+  },
+  {
+    question: "How much is a $70,000 salary after taxes in NC?",
+    answer: `A $70,000 salary in North Carolina, single with no pre-tax deductions, takes home ${fmt(exPct70.netAnnual)} a year in ${TAX_YEAR} — ${fmt(exPct70.netPerPeriod)} every 2 weeks. Total tax is ${fmt(70000 - exPct70.netAnnual)}, about ${exPct70.effectiveTaxRatePercent.toFixed(1)}% of gross pay.`,
   },
 ];
 
@@ -647,6 +667,63 @@ export default function NorthCarolinaPaycheckCalculatorPage() {
         </p>
         <p className="max-w-2xl text-base leading-relaxed text-slate-700 dark:text-slate-300">
           North Carolina's rate keeps falling after 2026. Session Law 2026-41 sets 3.49% for 2027 to 2029, 3.24% for 2030 to 2032 and 2.99% from 2033, without the revenue triggers older pages still mention. On the $70,000 example used on this page, state tax falls from $2,284.28 in 2026 to about $1,998 in 2027, roughly $286 a year back in take-home pay before any federal changes. Sources: North Carolina Department of Revenue tax rate schedules and NC-30 withholding instructions, checked December 2026.
+        </p>
+      </section>
+
+      <section className="space-y-3">
+        <h2 className="text-xl font-semibold text-slate-900 dark:text-slate-50">
+          What percentage of taxes are taken out of a paycheck in NC?
+        </h2>
+        <p className="max-w-2xl text-base leading-relaxed text-slate-700 dark:text-slate-300">
+          On a $70,000 salary in North Carolina, single with no pre-tax
+          deductions, about {" "}
+          <strong>{exPct70.effectiveTaxRatePercent.toFixed(1)}% of gross pay</strong> goes
+          in tax in {TAX_YEAR} — federal income tax, Social Security,
+          Medicare and North Carolina tax combined — leaving 
+          {fmt(exPct70.netAnnual)} a year, {fmt(exPct70.netPerPeriod)} on a
+          biweekly paycheck. The percentage rises with salary because
+          federal brackets are graduated. This calculator opens already
+          set to North Carolina: unlike generic paycheck widgets that default
+          to California and a $75,000 salary whatever state you searched
+          for, every figure here starts from North Carolina rules. Paid hourly in North Carolina? Choose the hourly rate option above — overtime hours are paid at 1.5 times your rate and the same 3.99% North Carolina tax applies.
+        </p>
+        <div className={tableWrapClass}>
+          <table className="w-full text-left text-sm">
+            <thead>
+              <tr className="border-b border-slate-200 dark:border-slate-800">
+                <th className={thClass}>Salary</th>
+                <th className={thClass}>Total tax a year</th>
+                <th className={thClass}>% of pay taken</th>
+                <th className={thClass}>Take-home a year</th>
+                <th className={thClass}>Biweekly paycheck</th>
+              </tr>
+            </thead>
+            <tbody className="text-slate-700 dark:text-slate-300">
+              {pctRows.map((row) => (
+                <tr
+                  key={row.salary}
+                  className="border-b border-slate-100 dark:border-slate-800"
+                >
+                  <td className={tdClass}>{fmt(row.salary)}</td>
+                  <td className={tdClass}>
+                    {fmt(row.salary - row.result.netAnnual)}
+                  </td>
+                  <td className={tdClass}>
+                    {row.result.effectiveTaxRatePercent.toFixed(1)}%
+                  </td>
+                  <td className={tdClass}>{fmt(row.result.netAnnual)}</td>
+                  <td className={tdClass}>{fmt(row.result.netPerPeriod)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p className="max-w-2xl text-base leading-relaxed text-slate-700 dark:text-slate-300">
+          Single filer, no 401(k) or health premium, paid every 2 weeks.
+          Add your own deductions in the calculator above and the
+          percentage moves with them — a pre-tax 401(k) lowers the
+          federal line{" "}
+          and the North Carolina line together.
         </p>
       </section>
 

@@ -90,6 +90,18 @@ const salaryRows = [40000, 50000, 60000, 75000, 100000, 125000, 150000, 200000].
   }),
 );
 
+
+// $60k / $70k / $100k percentage table — the exact salaries people
+// search for ("70k salary after taxes"), computed by the same
+// calculator function the tool above runs.
+const pctRows = [60000, 70000, 100000].map((s) => ({
+  salary: s,
+  result: calculateUsPaycheck({ ...BASE_INPUT, annualSalary: s }),
+}));
+const exPct60 = pctRows[0].result;
+const exPct70 = pctRows[1].result;
+const exPct100 = pctRows[2].result;
+
 const FAQS: { question: string; answer: string }[] = [
   {
     question: "How much tax comes out of a $75,000 paycheck in Colorado?",
@@ -146,6 +158,14 @@ const FAQS: { question: string; answer: string }[] = [
     question: "Is overtime taxed in Colorado?",
     answer:
       "Yes. Colorado still taxes overtime pay in full. The federal deduction for qualified overtime premium pay is added back on the Colorado return from tax year 2026, so employers keep withholding Colorado tax on overtime, while the federal tips deduction flows through. FAMLI is also charged on gross wages including overtime, tips and bonuses.",
+  },
+  {
+    question: "What percentage of taxes are taken out of paycheck in CO?",
+    answer: `About ${exPct70.effectiveTaxRatePercent.toFixed(1)}% of gross pay on a $70,000 salary, single, in ${TAX_YEAR} — ${fmt(exPct70.federalAnnual)} federal income tax, ${fmt(exPct70.socialSecurityAnnual + exPct70.medicareAnnual)} Social Security and Medicare, ${fmt(exPct70.stateAnnual)} Colorado tax at the flat 4.4% of federal taxable income, plus the 0.44% FAMLI premium. Take-home pay is ${fmt(exPct70.netAnnual)} a year. On $60,000 the share is ${exPct60.effectiveTaxRatePercent.toFixed(1)}% and on $100,000 it is ${exPct100.effectiveTaxRatePercent.toFixed(1)}%. Working in Denver adds a flat $5.75 a month occupational privilege tax on top.`,
+  },
+  {
+    question: "How much is a $70,000 salary after taxes in Colorado?",
+    answer: `A $70,000 salary in Colorado, single with no pre-tax deductions, takes home ${fmt(exPct70.netAnnual)} a year in ${TAX_YEAR} — ${fmt(exPct70.netPerPeriod)} every 2 weeks, after federal tax, FICA, Colorado's flat 4.4% tax and the FAMLI premium. Total tax and contributions are ${fmt(70000 - exPct70.netAnnual)}, about ${exPct70.effectiveTaxRatePercent.toFixed(1)}% of gross pay.`,
   },
 ];
 
@@ -626,6 +646,63 @@ export default function ColoradoPaycheckCalculatorPage() {
         </p>
         <p className="max-w-2xl text-base leading-relaxed text-slate-700 dark:text-slate-300">
           Overtime keeps its Colorado tax. The federal deduction for qualified overtime premium pay is added back on the Colorado return from tax year 2026, so Colorado taxes overtime in full and withholding continues on it, while the federal tips deduction is not added back. If your stub withholds far more state tax than the 4.40% liability this page shows, optional Form DR 0004 is the remedy: it raises your withholding allowance so less comes back as a refund and more arrives each payday. Sources: Colorado Department of Revenue withholding worksheet DR 1098 and individual income tax guide, FAMLI Division employer guidance and City of Denver tax guidance, checked December 2026.
+        </p>
+      </section>
+
+      <section className="space-y-3">
+        <h2 className="text-xl font-semibold text-slate-900 dark:text-slate-50">
+          What percentage of taxes are taken out of a paycheck in CO?
+        </h2>
+        <p className="max-w-2xl text-base leading-relaxed text-slate-700 dark:text-slate-300">
+          On a $70,000 salary in Colorado, single with no pre-tax
+          deductions, about {" "}
+          <strong>{exPct70.effectiveTaxRatePercent.toFixed(1)}% of gross pay</strong> goes
+          in tax in {TAX_YEAR} — federal income tax, Social Security,
+          Medicare and Colorado tax and the FAMLI premium combined — leaving 
+          {fmt(exPct70.netAnnual)} a year, {fmt(exPct70.netPerPeriod)} on a
+          biweekly paycheck. The percentage rises with salary because
+          federal brackets are graduated. This calculator opens already
+          set to Colorado: unlike generic paycheck widgets that default
+          to California and a $75,000 salary whatever state you searched
+          for, every figure here starts from Colorado rules. Paid hourly in Colorado? Choose the hourly rate option above — overtime hours are paid at 1.5 times your rate, and FAMLI still applies to the extra wages up to the wage base.
+        </p>
+        <div className={tableWrapClass}>
+          <table className="w-full text-left text-sm">
+            <thead>
+              <tr className="border-b border-slate-200 dark:border-slate-800">
+                <th className={thClass}>Salary</th>
+                <th className={thClass}>Total tax a year</th>
+                <th className={thClass}>% of pay taken</th>
+                <th className={thClass}>Take-home a year</th>
+                <th className={thClass}>Biweekly paycheck</th>
+              </tr>
+            </thead>
+            <tbody className="text-slate-700 dark:text-slate-300">
+              {pctRows.map((row) => (
+                <tr
+                  key={row.salary}
+                  className="border-b border-slate-100 dark:border-slate-800"
+                >
+                  <td className={tdClass}>{fmt(row.salary)}</td>
+                  <td className={tdClass}>
+                    {fmt(row.salary - row.result.netAnnual)}
+                  </td>
+                  <td className={tdClass}>
+                    {row.result.effectiveTaxRatePercent.toFixed(1)}%
+                  </td>
+                  <td className={tdClass}>{fmt(row.result.netAnnual)}</td>
+                  <td className={tdClass}>{fmt(row.result.netPerPeriod)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p className="max-w-2xl text-base leading-relaxed text-slate-700 dark:text-slate-300">
+          Single filer, no 401(k) or health premium, paid every 2 weeks.
+          Add your own deductions in the calculator above and the
+          percentage moves with them — a pre-tax 401(k) lowers the
+          federal line{" "}
+          and the Colorado line together, since Colorado taxes federal taxable income; the table includes the 0.44% FAMLI premium and no Denver occupational tax.
         </p>
       </section>
 

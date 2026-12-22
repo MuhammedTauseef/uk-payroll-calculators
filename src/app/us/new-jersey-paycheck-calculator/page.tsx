@@ -142,6 +142,18 @@ const ui = (r: typeof ex85) => r.extraLines.find((l) => l.id === "nj-ui")!;
 const tdi = (r: typeof ex85) => r.extraLines.find((l) => l.id === "nj-tdi")!;
 const fli = (r: typeof ex85) => r.extraLines.find((l) => l.id === "nj-fli")!;
 
+
+// $60k / $70k / $100k percentage table — the exact salaries people
+// search for ("70k salary after taxes"), computed by the same
+// calculator function the tool above runs.
+const pctRows = [60000, 70000, 100000].map((s) => ({
+  salary: s,
+  result: calculateUsPaycheck({ ...BASE_INPUT, annualSalary: s }),
+}));
+const exPct60 = pctRows[0].result;
+const exPct70 = pctRows[1].result;
+const exPct100 = pctRows[2].result;
+
 const FAQS: { question: string; answer: string }[] = [
   {
     question: "How much tax comes out of an $85,000 paycheck in New Jersey?",
@@ -202,6 +214,10 @@ const FAQS: { question: string; answer: string }[] = [
     question: "I live in New Jersey and work in New York — do I pay tax twice?",
     answer:
       "No, but you file in both states. New York taxes the wages first because there is no reciprocity agreement, then New Jersey gives a credit for tax paid to New York, capped at the New Jersey tax on the same income. Pennsylvania is different: New Jersey and Pennsylvania have reciprocity, so a Pennsylvania resident working in New Jersey files Form NJ-165 and pays only Pennsylvania tax.",
+  },
+  {
+    question: "What percentage of taxes are taken out of paycheck in NJ?",
+    answer: `About ${exPct70.effectiveTaxRatePercent.toFixed(1)}% of gross pay on a $70,000 salary, single, in ${TAX_YEAR} — ${fmt(exPct70.federalAnnual)} federal income tax, ${fmt(exPct70.socialSecurityAnnual + exPct70.medicareAnnual)} Social Security and Medicare, ${fmt(exPct70.stateAnnual)} New Jersey income tax, plus the capped UI, TDI and FLI worker contributions. Take-home pay is ${fmt(exPct70.netAnnual)} a year. On $60,000 the share is ${exPct60.effectiveTaxRatePercent.toFixed(1)}% and on $100,000 it is ${exPct100.effectiveTaxRatePercent.toFixed(1)}%.`,
   },
 ];
 
@@ -756,6 +772,63 @@ export default function NewJerseyPaycheckCalculatorPage() {
         </p>
         <p className="max-w-2xl text-base leading-relaxed text-slate-700 dark:text-slate-300">
           Commuters split two ways. New Jersey and New York have no reciprocity, so a New Jersey resident working in New York pays New York tax first and claims a capped credit at home. New Jersey and Pennsylvania do have reciprocity: a Pennsylvania resident working in New Jersey files Form NJ-165 and pays only Pennsylvania tax. Sources: New Jersey Department of Labor rate information and MyLeaveBenefits guidance, checked December 2026.
+        </p>
+      </section>
+
+      <section className="space-y-3">
+        <h2 className="text-xl font-semibold text-slate-900 dark:text-slate-50">
+          What percentage of taxes are taken out of a paycheck in NJ?
+        </h2>
+        <p className="max-w-2xl text-base leading-relaxed text-slate-700 dark:text-slate-300">
+          On a $70,000 salary in New Jersey, single with no pre-tax
+          deductions, about {" "}
+          <strong>{exPct70.effectiveTaxRatePercent.toFixed(1)}% of gross pay</strong> goes
+          in tax in {TAX_YEAR} — federal income tax, Social Security,
+          Medicare and New Jersey tax and the UI, TDI and FLI contributions combined — leaving 
+          {fmt(exPct70.netAnnual)} a year, {fmt(exPct70.netPerPeriod)} on a
+          biweekly paycheck. The percentage rises with salary because
+          federal brackets are graduated. This calculator opens already
+          set to New Jersey: unlike generic paycheck widgets that default
+          to California and a $75,000 salary whatever state you searched
+          for, every figure here starts from New Jersey rules. Paid hourly in New Jersey? Choose the hourly rate option above — overtime hours are paid at 1.5 times your rate, and the UI, TDI and FLI caps still stop those lines once your wages pass them.
+        </p>
+        <div className={tableWrapClass}>
+          <table className="w-full text-left text-sm">
+            <thead>
+              <tr className="border-b border-slate-200 dark:border-slate-800">
+                <th className={thClass}>Salary</th>
+                <th className={thClass}>Total tax a year</th>
+                <th className={thClass}>% of pay taken</th>
+                <th className={thClass}>Take-home a year</th>
+                <th className={thClass}>Biweekly paycheck</th>
+              </tr>
+            </thead>
+            <tbody className="text-slate-700 dark:text-slate-300">
+              {pctRows.map((row) => (
+                <tr
+                  key={row.salary}
+                  className="border-b border-slate-100 dark:border-slate-800"
+                >
+                  <td className={tdClass}>{fmt(row.salary)}</td>
+                  <td className={tdClass}>
+                    {fmt(row.salary - row.result.netAnnual)}
+                  </td>
+                  <td className={tdClass}>
+                    {row.result.effectiveTaxRatePercent.toFixed(1)}%
+                  </td>
+                  <td className={tdClass}>{fmt(row.result.netAnnual)}</td>
+                  <td className={tdClass}>{fmt(row.result.netPerPeriod)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p className="max-w-2xl text-base leading-relaxed text-slate-700 dark:text-slate-300">
+          Single filer, no 401(k) or health premium, paid every 2 weeks.
+          Add your own deductions in the calculator above and the
+          percentage moves with them — a pre-tax 401(k) lowers the
+          federal line{" "}
+          and the New Jersey line together, but not the UI, TDI and FLI contributions, which are charged on gross wages up to their caps and are included in the table.
         </p>
       </section>
 

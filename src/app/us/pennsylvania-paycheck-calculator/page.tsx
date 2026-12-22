@@ -115,6 +115,18 @@ const exPhillyNonresLocal = exPhillyNonres.extraLines.find(
 )!;
 const exMfjLocal = exMfj.extraLines.find((l) => l.id === "pa-local")!;
 
+
+// $60k / $70k / $100k percentage table — the exact salaries people
+// search for ("70k salary after taxes"), computed by the same
+// calculator function the tool above runs.
+const pctRows = [60000, 70000, 100000].map((s) => ({
+  salary: s,
+  result: calculateUsPaycheck({ ...BASE_INPUT, annualSalary: s }),
+}));
+const exPct60 = pctRows[0].result;
+const exPct70 = pctRows[1].result;
+const exPct100 = pctRows[2].result;
+
 const FAQS: { question: string; answer: string }[] = [
   {
     question: "How much tax comes out of a $75,000 paycheck in Pennsylvania?",
@@ -167,6 +179,71 @@ const FAQS: { question: string; answer: string }[] = [
     question: "I work from home outside Philadelphia — can I get the wage tax back?",
     answer:
       "Only if your employer required you to work outside the city. Philadelphia's requirement-of-employment rule means days worked at home for your own convenience stay taxable even with employer permission, while days your employer required you to be elsewhere can be refunded with an employer letter and dates. Philadelphia residents owe the wage tax wherever they work.",
+  },
+  {
+    question: "How much tax is taken out of a paycheck in PA?",
+    answer: `On a $70,000 salary, single, with a 1% local earned income tax, total tax in ${TAX_YEAR} is ${fmt(70000 - exPct70.netAnnual)} a year — ${fmt(exPct70.federalAnnual)} federal, ${fmt(exPct70.socialSecurityAnnual + exPct70.medicareAnnual)} Social Security and Medicare, ${fmt(exPct70.stateAnnual)} Pennsylvania at the flat 3.07%, plus local EIT and the 0.07% employee UC contribution. That is ${exPct70.effectiveTaxRatePercent.toFixed(1)}% of gross pay, leaving ${fmt(exPct70.netPerPeriod)} on a biweekly paycheck.`,
+  },
+  {
+    question: "What is the PA state tax rate for 2026?",
+    answer:
+      "Pennsylvania's state income tax rate for 2026 is a flat 3.07% of compensation, with no standard deduction and no personal exemption — the same rate for every filing status and income level. On top of it most workers pay a local earned income tax (usually 1% combined) or the Philadelphia wage tax, and every Pennsylvania employee pays the 0.07% unemployment compensation contribution.",
+  },
+  {
+    question: "How do I calculate my paycheck in Pennsylvania?",
+    answer:
+      "Start with gross pay. Subtract federal income tax (2026 brackets after the standard deduction), Social Security at 6.2% up to $184,500 of wages, Medicare at 1.45%, Pennsylvania tax at a flat 3.07% of compensation, your local earned income tax or Philadelphia wage tax, and the 0.07% employee UC contribution. Remember a 401(k) lowers only the federal line in Pennsylvania, while a §125 health premium lowers both. The calculator above does every line for your salary or hourly rate.",
+  },
+  {
+    question: "What percentage of my paycheck goes to taxes in Pennsylvania?",
+    answer: `About ${exPct70.effectiveTaxRatePercent.toFixed(1)}% on a $70,000 salary, single, with a 1% local earned income tax, in ${TAX_YEAR}. The share is ${exPct60.effectiveTaxRatePercent.toFixed(1)}% on $60,000 and ${exPct100.effectiveTaxRatePercent.toFixed(1)}% on $100,000, because federal brackets rise with income while Pennsylvania's 3.07% stays flat. In Philadelphia the wage tax replaces the 1% EIT, so the percentage is higher.`,
+  },
+  {
+    question: "How much tax will I pay on $1000 in PA?",
+    answer: `Pennsylvania tax itself is $30.70 on $1,000 of compensation — the flat 3.07% — plus $0.70 of employee UC contribution and, at a typical 1% local rate, $10 of local earned income tax. Federal income tax and FICA come on top and depend on your total annual pay: FICA alone is $76.50 per $1,000 below the Social Security wage base.`,
+  },
+  {
+    question: "How to calculate paycheck per week?",
+    answer: `Work out the annual figures first, then divide by 52. On a $70,000 Pennsylvania salary, single with a 1% local EIT, annual take-home pay is ${fmt(exPct70.netAnnual)}, so a weekly paycheck is about ${fmt(exPct70.netAnnual / 52)} before any 401(k) or health premium. Choose the weekly frequency in the calculator above and every line is sliced the same way.`,
+  },
+  {
+    question: "Is it cheaper to live in PA or FL?",
+    answer:
+      "On income tax alone, Florida: Florida has no state income tax, while Pennsylvania charges a flat 3.07% plus a local earned income tax (usually 1%) or the Philadelphia wage tax, and the 0.07% employee UC contribution. On a $70,000 salary that Pennsylvania layer is roughly $2,900 a year. Housing, insurance and property tax can outweigh the income-tax gap, so compare the whole cost, not just the paycheck.",
+  },
+  {
+    question: "What income is not taxed in PA?",
+    answer:
+      "Pennsylvania does not tax Social Security benefits, and qualifying retirement distributions after retirement age are exempt — the mirror image of the 401(k) rule, where contributions are taxed going in. Health premiums and HSA contributions paid through a §125 cafeteria plan are also excluded from Pennsylvania compensation. Wages, bonuses and 401(k) contributions are taxed at the flat 3.07% from the first dollar.",
+  },
+  {
+    question: "How much is $100k taxed in PA?",
+    answer: `On a $100,000 salary, single, with a 1% local earned income tax, total tax in ${TAX_YEAR} is ${fmt(100000 - exPct100.netAnnual)} — ${exPct100.effectiveTaxRatePercent.toFixed(1)}% of gross pay — leaving take-home pay of ${fmt(exPct100.netAnnual)} a year, ${fmt(exPct100.netPerPeriod)} every 2 weeks. Pennsylvania tax alone is ${fmt(exPct100.stateAnnual)}, the flat 3.07% of the full $100,000.`,
+  },
+  {
+    question: "What are the payroll taxes in PA?",
+    answer:
+      "Four layers come out of a Pennsylvania paycheck: federal income tax, Social Security at 6.2% up to $184,500 of wages and Medicare at 1.45%; Pennsylvania income tax at a flat 3.07% of compensation; a local earned income tax, usually 1% combined, or the Philadelphia wage tax (3.735% residents, 3.425% non-residents from 1 July 2026); and the employee unemployment compensation contribution of 0.07% of all gross wages. Many municipalities also charge a Local Services Tax of up to $52 a year.",
+  },
+  {
+    question: "How do I calculate monthly income?",
+    answer: `Divide annual take-home pay by 12. On a $70,000 Pennsylvania salary, single with a 1% local EIT, take-home pay is ${fmt(exPct70.netAnnual)} a year, about ${fmt(exPct70.netAnnual / 12)} a month. If you are paid every 2 weeks you get 26 paychecks, so two months a year carry three checks — monthly income from biweekly pay is the paycheck multiplied by 26 and divided by 12, not simply two checks.`,
+  },
+  {
+    question: "How much tax is taken off each paycheck?",
+    answer: `On a $70,000 Pennsylvania salary paid every 2 weeks, single with a 1% local earned income tax, tax taken off each paycheck in ${TAX_YEAR} is ${fmt((70000 - exPct70.netAnnual) / 26)} of the ${fmt(70000 / 26)} gross check — federal, FICA, Pennsylvania, local EIT and UC combined — leaving ${fmt(exPct70.netPerPeriod)}. A 401(k) or health premium comes off on top of the tax.`,
+  },
+  {
+    question: "How much is a paycheck in PA in 2026?",
+    answer: `It depends on the salary: on $60,000, single with a 1% local EIT, a biweekly paycheck in ${TAX_YEAR} is ${fmt(exPct60.netPerPeriod)}; on $70,000 it is ${fmt(exPct70.netPerPeriod)}; on $100,000 it is ${fmt(exPct100.netPerPeriod)}. Enter your own salary or hourly rate in the calculator above for your exact lines, including Philadelphia if you live or work there.`,
+  },
+  {
+    question: "What is the take home pay for $60k?",
+    answer: `In Pennsylvania, a $60,000 salary, single with a 1% local earned income tax, takes home ${fmt(exPct60.netAnnual)} a year in ${TAX_YEAR} — ${fmt(exPct60.netPerPeriod)} every 2 weeks. Total tax is ${fmt(60000 - exPct60.netAnnual)}, about ${exPct60.effectiveTaxRatePercent.toFixed(1)}% of gross pay.`,
+  },
+  {
+    question: "What is the take home pay for $60k in PA?",
+    answer: `Take-home pay on $60,000 in Pennsylvania is ${fmt(exPct60.netAnnual)} a year for a single filer with a 1% local earned income tax in ${TAX_YEAR}: ${fmt(exPct60.federalAnnual)} federal, ${fmt(exPct60.socialSecurityAnnual + exPct60.medicareAnnual)} Social Security and Medicare, ${fmt(exPct60.stateAnnual)} Pennsylvania tax at 3.07%, plus local EIT and the 0.07% UC contribution. In Philadelphia the wage tax replaces the EIT and take-home pay is lower — use the Philadelphia preset above.`,
   },
 ];
 
@@ -819,6 +896,63 @@ export default function PennsylvaniaPaycheckCalculatorPage() {
         </p>
         <p className="max-w-2xl text-base leading-relaxed text-slate-700 dark:text-slate-300">
           Remote days need care. Philadelphia refunds non-resident wage tax only for days your employer required you to work outside the city; working from home for your own convenience stays taxable even if your employer allowed it. Keep the employer letter and the dates if you claim. Sources: Pennsylvania Department of Revenue personal income tax rates, City of Philadelphia wage tax pages and DCED local withholding guidance, checked December 2026.
+        </p>
+      </section>
+
+      <section className="space-y-3">
+        <h2 className="text-xl font-semibold text-slate-900 dark:text-slate-50">
+          What percentage of taxes are taken out of a paycheck in PA?
+        </h2>
+        <p className="max-w-2xl text-base leading-relaxed text-slate-700 dark:text-slate-300">
+          On a $70,000 salary in Pennsylvania, single with no pre-tax
+          deductions, about {" "}
+          <strong>{exPct70.effectiveTaxRatePercent.toFixed(1)}% of gross pay</strong> goes
+          in tax in {TAX_YEAR} — federal income tax, Social Security,
+          Medicare and Pennsylvania tax, local earned income tax and the UC contribution combined — leaving 
+          {fmt(exPct70.netAnnual)} a year, {fmt(exPct70.netPerPeriod)} on a
+          biweekly paycheck. The percentage rises with salary because
+          federal brackets are graduated. This calculator opens already
+          set to Pennsylvania: unlike generic paycheck widgets that default
+          to California and a $75,000 salary whatever state you searched
+          for, every figure here starts from Pennsylvania rules. Paid hourly in Pennsylvania? Choose the hourly rate option above — overtime hours are paid at 1.5 times your rate, and Pennsylvania tax, local EIT and UC apply to the overtime too.
+        </p>
+        <div className={tableWrapClass}>
+          <table className="w-full text-left text-sm">
+            <thead>
+              <tr className="border-b border-slate-200 dark:border-slate-800">
+                <th className={thClass}>Salary</th>
+                <th className={thClass}>Total tax a year</th>
+                <th className={thClass}>% of pay taken</th>
+                <th className={thClass}>Take-home a year</th>
+                <th className={thClass}>Biweekly paycheck</th>
+              </tr>
+            </thead>
+            <tbody className="text-slate-700 dark:text-slate-300">
+              {pctRows.map((row) => (
+                <tr
+                  key={row.salary}
+                  className="border-b border-slate-100 dark:border-slate-800"
+                >
+                  <td className={tdClass}>{fmt(row.salary)}</td>
+                  <td className={tdClass}>
+                    {fmt(row.salary - row.result.netAnnual)}
+                  </td>
+                  <td className={tdClass}>
+                    {row.result.effectiveTaxRatePercent.toFixed(1)}%
+                  </td>
+                  <td className={tdClass}>{fmt(row.result.netAnnual)}</td>
+                  <td className={tdClass}>{fmt(row.result.netPerPeriod)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p className="max-w-2xl text-base leading-relaxed text-slate-700 dark:text-slate-300">
+          Single filer, no 401(k) or health premium, paid every 2 weeks.
+          Add your own deductions in the calculator above and the
+          percentage moves with them — a pre-tax 401(k) lowers the
+          federal line{" "}
+          but not the Pennsylvania line, because Pennsylvania taxes 401(k) contributions; the table includes a 1% local earned income tax and the 0.07% employee UC contribution.
         </p>
       </section>
 
