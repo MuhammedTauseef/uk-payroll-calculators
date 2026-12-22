@@ -22,6 +22,7 @@ export const metadata: Metadata = pageMetadata(
   "Free Colorado Paycheck Calculator 2026 | 4.4% Tax",
   "Colorado tax is a flat 4.4% in 2026, plus 0.44% FAMLI. Free calculator shows federal tax, FICA and $100,000 salary take-home pay, line by line. Try free.",
   true,
+"en_US",
 );
 
 const usd = new Intl.NumberFormat("en-US", {

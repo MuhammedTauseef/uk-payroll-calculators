@@ -24,6 +24,7 @@ export function pageMetadata(
   title: string,
   description: string,
   absoluteTitle = false,
+  locale = "en_GB",
 ): Metadata {
   return {
     title: path === "/" || absoluteTitle ? { absolute: title } : title,
@@ -34,7 +35,7 @@ export function pageMetadata(
       description,
       url: path,
       siteName: AppConfig.name,
-      locale: "en_GB",
+      locale,
       type: "website",
       images: [
         {

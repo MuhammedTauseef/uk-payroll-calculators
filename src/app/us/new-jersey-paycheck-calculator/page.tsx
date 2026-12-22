@@ -62,6 +62,7 @@ export const metadata: Metadata = pageMetadata(
   "Free New Jersey Paycheck Calculator 2026 | UI, TDI, FLI",
   "New Jersey 2026 paycheck: graduated state tax plus UI, TDI and FLI at official rates and caps. Free calculator with $100,000 take-home pay. See every line.",
   true,
+"en_US",
 );
 
 const usd = new Intl.NumberFormat("en-US", {

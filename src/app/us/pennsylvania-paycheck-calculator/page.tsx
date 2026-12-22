@@ -25,6 +25,7 @@ export const metadata: Metadata = pageMetadata(
   "Free Pennsylvania Paycheck Calculator 2026 | 3.07% Tax",
   "Pennsylvania state tax is 3.07% in 2026, plus local EIT and 0.07% UC. Free calculator shows $100,000 salary take-home pay, every line. See every line.",
   true,
+"en_US",
 );
 
 const usd = new Intl.NumberFormat("en-US", {

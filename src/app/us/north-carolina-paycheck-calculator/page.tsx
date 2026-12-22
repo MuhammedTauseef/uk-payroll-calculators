@@ -23,6 +23,7 @@ export const metadata: Metadata = pageMetadata(
   "Free North Carolina Paycheck Calculator 2026 | 3.99%",
   "North Carolina tax is a flat 3.99% in 2026 after the standard deduction. Free calculator shows $100,000 salary take-home pay, line by line. See every line.",
   true,
+"en_US",
 );
 
 const usd = new Intl.NumberFormat("en-US", {

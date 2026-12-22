@@ -22,6 +22,11 @@
 - Shared parental leave calculator: https://payrollcalc.co.uk/shared-parental-leave-calculator — Shared parental leave and pay planner for 2025/26 and 2026/27: both parents' leave blocks with real dates, 8-week notice deadlines, the first-birthday cut-off, the 50-week leave and 37-week pay pools, and a mother-takes-all versus shared comparison.
 - Texas paycheck calculator: https://payrollcalc.co.uk/us/texas-paycheck-calculator — US net pay in Texas under the 2026 IRS rules: federal income tax and FICA, with $0 state income tax.
 - Ohio paycheck calculator: https://payrollcalc.co.uk/us/ohio-paycheck-calculator — US net pay in Ohio under the 2026 rules: federal tax and FICA plus the Ohio flat tax, city income tax and school district tax.
+- North Carolina paycheck calculator: https://payrollcalc.co.uk/us/north-carolina-paycheck-calculator — US net pay in North Carolina 2026: flat 3.99% state tax, NC-4 allowances, $60k/$70k/$100k take-home tables.
+- Pennsylvania paycheck calculator: https://payrollcalc.co.uk/us/pennsylvania-paycheck-calculator — US net pay in Pennsylvania 2026: 3.07% state tax, local EIT and Philadelphia wage tax.
+- Colorado paycheck calculator: https://payrollcalc.co.uk/us/colorado-paycheck-calculator — US net pay in Colorado 2026: 4.4% flat tax, FAMLI and Denver occupational tax.
+- New Jersey paycheck calculator: https://payrollcalc.co.uk/us/new-jersey-paycheck-calculator — US net pay in New Jersey 2026: graduated state tax plus UI, TDI and FLI caps.
+- Bonus withheld if you quit checker: https://payrollcalc.co.uk/can-employer-withhold-bonus-if-you-quit — Check if an employer can withhold a bonus when you quit before payout, pro-rata amount and HR letter.
 - Pension drawdown calculator: https://payrollcalc.co.uk/pension-drawdown-calculator — How long a pension pot lasts in drawdown, with 2026/27 tax and the State Pension alongside.
 - Annuity calculator: https://payrollcalc.co.uk/annuity-calculator — What a pension pot buys as guaranteed income for life at 55–75, single or joint life, level or rising payments, with the full November 2026 rate table printed.
 - Annual leave calculator: https://payrollcalc.co.uk/annual-leave-calculator

@@ -13,6 +13,7 @@ export const metadata: Metadata = pageMetadata(
   "Can Employer Withhold Bonus If You Quit? 2026 Checker",
   "Quit before the bonus payout date in 2026? Check if your employer can withhold it, work out pro-rata pay and get an HR letter. Free checker, no sign-up.",
   true,
+"en_US",
 );
 
 const bodyClass =
