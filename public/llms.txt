@@ -13,6 +13,7 @@
 - Payslip calculator: https://payrollcalc.co.uk/payslip-calculator
 - Tronc calculator UK: https://payrollcalc.co.uk/tronc-calculator-uk — Split a tips pot by points and hours, compare fair share with amount actually paid, income tax and National Insurance on tronc, Allocation of Tips Act 2023 rules.
 - Pension deducted not paid calculator UK: https://payrollcalc.co.uk/pension-deducted-not-paid-calculator-uk — Pension deducted from salary but not paid in: arrears from employee deductions plus employer share by month, 22nd-of-next-month deadline, lost growth estimate, Pensions Regulator and Ombudsman claim steps.
+- Commission clawback calculator UK: https://payrollcalc.co.uk/commission-clawback-calculator-uk — Commission clawback below minimum wage checker: pay after clawback, effective hourly rate, minimum wage floor and shortfall by age band, contract clause test, can employer take commission back after leaving or if you quit, Acas and tribunal steps.
 - Pay rise calculator: https://payrollcalc.co.uk/pay-rise-calculator — A pay rise by percentage, amount or target salary, with the extra take-home pay after Income Tax, National Insurance, pension and student loan.
 - Pro-rata salary calculator: https://payrollcalc.co.uk/pro-rata-salary-calculator
 - Student loan repayment calculator: https://payrollcalc.co.uk/student-loan-repayment-calculator
