@@ -98,6 +98,7 @@ export const CATEGORY_BY_HREF: Record<string, string> = {
   "/pilon-calculator": "Pay & Salary",
   "/bonus-tax-calculator": "Pay & Salary",
   "/tronc-calculator-uk": "Pay & Salary",
+  "/pension-deducted-not-paid-calculator-uk": "Pay & Salary",
   "/holiday-pay-calculator": "Pay & Salary",
   "/40k-after-tax-uk": "Pay & Salary",
   "/take-home-pay-calculator": "Pay & Salary",
@@ -199,7 +200,7 @@ export const RELATED_BY_HREF: Record<string, string[]> = {
   "/attachment-of-earnings-calculator": ["/payslip-calculator", "/council-tax-calculator", "/take-home-pay-calculator", "/cms-calculator"],
   "/salary-after-tax-30000": ["/take-home-pay-calculator", "/take-home-salary-35000", "/auto-enrolment-calculator", "/student-loan-repayment-calculator", "/40k-after-tax-uk"],
   "/take-home-salary-35000": ["/take-home-pay-calculator", "/salary-after-tax-30000", "/40k-after-tax-uk", "/auto-enrolment-calculator", "/student-loan-repayment-calculator"],
-  "/auto-enrolment-calculator": ["/salary-after-tax-30000", "/salary-sacrifice-calculator", "/employer-cost-calculator", "/pension-drawdown-calculator", "/take-home-pay-calculator"],
+  "/auto-enrolment-calculator": ["/pension-deducted-not-paid-calculator-uk", "/salary-after-tax-30000", "/salary-sacrifice-calculator", "/employer-cost-calculator", "/pension-drawdown-calculator", "/take-home-pay-calculator"],
   "/52-week-holiday-pay-calculator": ["/holiday-pay-calculator", "/annual-leave-calculator", "/pro-rata-holiday-calculator", "/term-time-pay-calculator", "/overtime-calculator"],
   "/salary-overpayment-repayment-calculator": ["/payslip-calculator", "/take-home-pay-calculator", "/student-loan-repayment-calculator", "/salary-sacrifice-calculator", "/minimum-wage-calculator", "/training-repayment-calculator"],
   "/training-repayment-calculator": ["/salary-overpayment-repayment-calculator", "/minimum-wage-calculator", "/payslip-calculator", "/notice-period-calculator", "/settlement-agreement-calculator", "/enhanced-maternity-pay-repayment-calculator"],
@@ -447,6 +448,7 @@ export const RELATED_BY_HREF: Record<string, string[]> = {
     "/income-tax-bands",
   ],
   "/take-home-pay-calculator": [
+    "/pension-deducted-not-paid-calculator-uk",
     "/40k-after-tax-uk",
     "/payslip-calculator",
     "/monthly-salary-calculator",
@@ -466,6 +468,7 @@ export const RELATED_BY_HREF: Record<string, string[]> = {
     "/bonus-tax-calculator",
   ],
   "/payslip-calculator": [
+    "/pension-deducted-not-paid-calculator-uk",
     "/tronc-calculator-uk",
     "/take-home-pay-calculator",
     "/payslip-generator",
@@ -937,6 +940,14 @@ export const RELATED_BY_HREF: Record<string, string[]> = {
     "/minimum-wage-calculator",
     "/pro-rata-salary-calculator",
   ],
+  "/pension-deducted-not-paid-calculator-uk": [
+    "/auto-enrolment-calculator",
+    "/payslip-calculator",
+    "/take-home-pay-calculator",
+    "/salary-sacrifice-calculator",
+    "/pension-drawdown-calculator",
+    "/employer-cost-calculator",
+  ],
   "/au/tax-rate-calculator": [
     "/40k-after-tax-uk",
     "/us/texas-paycheck-calculator",
@@ -1142,6 +1153,7 @@ const KEYWORDS_BY_HREF: Record<string, string> = {
   "/us/oregon-paycheck-calculator": "oregon paycheck take home salary portland paid leave us",
   "/can-employer-withhold-bonus-if-you-quit": "can employer withhold bonus if you quit bonus not paid quit before payout date do you get bonus if you quit before payout pro rated bonus calculator pro rated bonus after resigning annual bonus quit before payout bonus after resigning us",
   "/tronc-calculator-uk": "tronc calculator uk tronc calculator excel tronc calculator points system tronc calculator online tronc scheme calculator tips split service charge troncmaster",
+  "/pension-deducted-not-paid-calculator-uk": "pension deducted not paid pension deduction not paid by employer pension deducted from salary but not paid pension arrears calculator employer not paying pension contributions claim back pension contributions",
   "/au/tax-rate-calculator": "australia tax rate ato take home",
   "/salary-calculator-switzerland":
     "switzerland salary net gross tax canton zurich zug",
@@ -1808,6 +1820,12 @@ export const CARD_COPY_BY_HREF: Record<string, ToolCardCopy> = {
     description: "Split a tips pot by points and hours, check what you were actually paid against your fair share, and see income tax and National Insurance on tronc under the Allocation of Tips Act.",
     audience: "For hospitality workers checking a tronc line, and troncmasters who want the split in the open.",
     linkText: "Open the tronc calculator →",
+  },
+  "/pension-deducted-not-paid-calculator-uk": {
+    title: "Pension Deducted Not Paid Calculator UK",
+    description: "Pension deducted from your salary but never paid in? Add up employee deductions, employer share and lost growth month by month, with the 22nd deadline and claim steps.",
+    audience: "For workers whose payslip shows a pension deduction that never reached their pension statement.",
+    linkText: "Open the pension arrears calculator →",
   },
   "/au/tax-rate-calculator": {
     title: "Australia Tax Rate Calculator",
