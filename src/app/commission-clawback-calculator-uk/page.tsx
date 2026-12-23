@@ -348,7 +348,16 @@ export default function Page() {
           with the clause and the sale evidence attached, rather than taken
           quietly from final pay. Do not sign a settlement or a repayment
           agreement at the exit meeting without the figures in writing and
-          time to check them.
+          time to check them. Final pay usually also holds notice money, so
+          check the{" "}
+          <Link href="/notice-period-calculator" className={linkClass}>
+            notice period calculator
+          </Link>{" "}
+          and, where notice is paid instead of worked, the{" "}
+          <Link href="/pilon-calculator" className={linkClass}>
+            PILON calculator
+          </Link>{" "}
+          before accepting the last packet as correct.
         </p>
       </section>
 
@@ -411,7 +420,17 @@ export default function Page() {
           rules, the sale and cancellation records, payslips before and after,
           hours or rota records, and every email about the clawback. The
           calculator result saved as an image or PDF belongs in that set,
-          because it states pay, hours, floor and shortfall in one place. The{" "}
+          because it states pay, hours, floor and shortfall in one place. Where
+          payroll says the commission was simply an overpayment, the{" "}
+          <Link href="/salary-overpayment-repayment-calculator" className={linkClass}>
+            salary overpayment repayment calculator
+          </Link>{" "}
+          shows the repayment-plan shape, and where the payslip itself is
+          wrong, start from the{" "}
+          <Link href="/blog/payslip-wrong-name" className={linkClass}>
+            payslip wrong name guide
+          </Link>{" "}
+          before arguing about the deduction line. The{" "}
           <Link href="/overtime-calculator" className={linkClass}>
             overtime calculator
           </Link>{" "}

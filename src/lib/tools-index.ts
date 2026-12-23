@@ -665,6 +665,7 @@ export const RELATED_BY_HREF: Record<string, string[]> = {
     "/small-employers-relief-calculator",
   ],
   "/minimum-wage-calculator": [
+    "/commission-clawback-calculator-uk",
     "/hourly-rate-converter",
     "/pro-rata-salary-calculator",
     "/salary-sacrifice-calculator",
