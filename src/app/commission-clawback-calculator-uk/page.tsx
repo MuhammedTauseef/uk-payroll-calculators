@@ -467,6 +467,68 @@ export default function Page() {
         </p>
       </section>
 
+      <section className="space-y-3">
+        <h2 className="text-xl font-semibold text-slate-900 dark:text-slate-50">
+          Commission clawback calculator UK — quick answers with numbers
+        </h2>
+        <p className={bodyClass}>
+          Commission clawback is an employer taking back commission already
+          paid, usually because a customer cancelled, a sale was refunded, or
+          the original figures were wrong. The minimum wage floor is hours
+          multiplied by your age rate: 160 hours at £12.71 is £2,033.60, at
+          £10.85 is £1,736.00, and at £8.00 is £1,280.00, using GOV.UK and
+          Acas rates from 1 April 2026, checked on 23 December 2026. Headroom
+          is pay before clawback minus that floor, and headroom is the largest
+          clawback that fits in the period on the clean test. Three quotable
+          facts frame the whole topic. First, a contract clause can authorise
+          a deduction but cannot authorise pay below the floor. Second, each
+          pay reference period must pass on its own, so a strong commission
+          month cannot average out a clawback month. Third, spreading £400 at
+          £100 a month over four £2,200 months leaves £13.13 an hour each
+          month, while taking £400 at once leaves £11.25 an hour and a
+          £233.60 shortfall.
+        </p>
+        <div className={tableWrapClass}>
+          <table className="w-full text-left text-sm">
+            <thead>
+              <tr className="border-b border-slate-200 dark:border-slate-800">
+                <th className={thClass}>Question</th>
+                <th className={thClass}>Answer on £2,200 pay, 160 hours, age 21 or over</th>
+              </tr>
+            </thead>
+            <tbody className="text-slate-700 dark:text-slate-300">
+              <tr className="border-b border-slate-100 dark:border-slate-800">
+                <td className={tdClass}>Can employer take commission back UK?</td>
+                <td className={tdClass}>Only with a clause or written agreement, a real trigger, and no more than £166.40 in this period without crossing the floor.</td>
+              </tr>
+              <tr className="border-b border-slate-100 dark:border-slate-800">
+                <td className={tdClass}>What if £400 is taken at once?</td>
+                <td className={tdClass}>Pay falls to £1,800, which is £11.25 an hour and £233.60 below the £2,033.60 floor.</td>
+              </tr>
+              <tr className="border-b border-slate-100 dark:border-slate-800">
+                <td className={tdClass}>What if £400 is spread over four months?</td>
+                <td className={tdClass}>Each month pays £2,100, which is £13.13 an hour and passes the floor every period.</td>
+              </tr>
+              <tr>
+                <td className={tdClass}>Can employer take commission back after leaving?</td>
+                <td className={tdClass}>Only where the clause covers leavers and this trigger, and final pay still clears the floor for its hours.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p className={bodyClass}>
+          Sources and date: minimum wage rates and the April 2027 rise to
+          £13.21, £11.27 and £8.31 are published by GOV.UK and Acas, checked
+          on 23 December 2026. Deduction authorisation and Acas early
+          conciliation are the standard unlawful deduction route described by
+          Acas and Citizens Advice. The worked figures on this page are
+          illustrations from those rates, not a ruling on any one contract.
+          Where commission was earned or paid in a different period, or
+          several deductions stack in one period, take the payslips to Acas or
+          Citizens Advice before agreeing a repayment plan.
+        </p>
+      </section>
+
       <section className="space-y-4">
         <h2 className="text-xl font-semibold text-slate-900 dark:text-slate-50">
           Frequently asked questions
