@@ -11,7 +11,7 @@ import RelatedCalculators from "@/components/RelatedCalculators";
 export const metadata: Metadata = pageMetadata(
   "/commission-clawback-calculator-uk",
   "Commission Clawback Calculator UK 2026 | Below Minimum Wage?",
-  "Commission clawback below minimum wage? Use this commission clawback calculator UK to check your effective hourly rate, the shortfall, and whether your employer can take commission back.",
+  "Commission clawback below minimum wage? Check pay after clawback, your hourly rate and the shortfall, and whether your employer can take commission back.",
   true,
   "en_GB",
 );
