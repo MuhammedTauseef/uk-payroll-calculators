@@ -535,6 +535,62 @@ export default function Page() {
         </p>
       </section>
 
+      <section className="space-y-3">
+        <h2 className="text-xl font-semibold text-slate-900 dark:text-slate-50">
+          How much pension arrears build up in 3, 6 and 12 months?
+        </h2>
+        <p className={bodyClass}>
+          At £125 deducted from pay plus a £75 employer share, pension
+          arrears reach £600 in 3 months, £1,200 in 6 months and £2,400 in
+          12 months, before lost growth. Estimated growth loss at 5% a year
+          adds £2.44, £12.29 and £54.52 to those three totals. According to
+          The Pensions Regulator, checked on 23 December 2026, money taken
+          from staff pay must reach the scheme by the 22nd of the following
+          month. First, count the missing payslips. Second, add the employer
+          share. Third, age each month for growth. For example, our analysis
+          shows a 12-month case is worth £2,454.52 in total, and every extra
+          missing month adds another £200 plus growth on the whole balance.
+        </p>
+      </section>
+
+      <section className="space-y-3">
+        <h2 className="text-xl font-semibold text-slate-900 dark:text-slate-50">
+          When is pension money officially late in the UK?
+        </h2>
+        <p className={bodyClass}>
+          Pension money deducted from pay is officially late once the 22nd
+          of the following month passes without it reaching the scheme, or
+          the 19th where the employer pays by cheque. Contributions still
+          unpaid 90 days after the due date count as a serious failure that
+          the provider must report to The Pensions Regulator. According to
+          MoneyHelper, checked on 23 December 2026, some schemes allow the
+          first three months to be paid together on the 22nd of the fourth
+          month. For example, a June 2026 deduction was due by 22 July 2026,
+          became reportable around October 2026, and by December 2026 sits
+          five months past its legal deadline, with £200 of arrears for that
+          single month at typical contribution levels.
+        </p>
+      </section>
+
+      <section className="space-y-3">
+        <h2 className="text-xl font-semibold text-slate-900 dark:text-slate-50">
+          What can The Pensions Ombudsman award for unpaid contributions?
+        </h2>
+        <p className={bodyClass}>
+          The Pensions Ombudsman can direct an employer to pay every missing
+          contribution into the scheme, add compensation for lost investment
+          growth or interest, and award a further sum for distress and
+          inconvenience. Published decisions include £1,853.52 still unpaid
+          from £2,782.20 deducted between May 2022 and April 2023, and a
+          £1,000 distress award beside £906.80 of contributions. According to
+          MoneyHelper, checked on 23 December 2026, the Ombudsman investigates
+          free of charge after a formal complaint is refused or unanswered
+          for eight weeks. For example, our analysis of a £1,200 six-month
+          case shows £12.29 of estimated growth loss at 5%, before any
+          distress award is considered at all.
+        </p>
+      </section>
+
       <section className="space-y-4">
         <h2 className="text-xl font-semibold text-slate-900 dark:text-slate-50">
           Frequently asked questions
