@@ -66,6 +66,16 @@ const AGE_ROWS = ANNUITY_RATE_ANCHORS.map(({ age, per100k }) => ({
 
 const FAQS: { question: string; answer: string }[] = [
   {
+    question: "What does an annuity rate comparison show in December 2026?",
+    answer:
+      "An annuity rate comparison in December 2026 shows a wide provider spread for the same person: MoneyHelper data correct at 14 December 2026 put single-life level income at 65 between £6,751 and £8,187 a year per £100,000, Hargreaves Lansdown best-buy examples generated 10 December 2026 put it at £8,176, and Retirement Line recorded £8,560 on 1 December 2026. Comparing like-for-like quotes is worth over £1,400 a year against the lowest quote in that range.",
+  },
+  {
+    question: "Annuity rates comparison: single life or joint life at 65?",
+    answer:
+      "On this table, £100,000 at 65 buys about £8,176 a year single life and level, against about £7,604 a year joint life with 50% continuing to a partner. The joint-life income starts lower because it can pay for two lifetimes; if a partner has little pension of their own, that lower starting income is usually the safer comparison, not the worse one.",
+  },
+  {
     question: "What are current annuity rates in the UK?",
     answer:
       "In December 2026 a healthy 65-year-old buying a single-life, level annuity with £100,000 gets about £8,176 a year on Hargreaves Lansdown best-buy examples generated 10 December 2026. MoneyHelper data correct at 14 December 2026 put the provider range at 65 between £6,751 and £8,187 a year, and Retirement Line's best standard rate at 65 was £8,560 on 1 December 2026. That spread is why shopping the open market matters: the worst quote pays roughly a fifth less than the best for the same pot.",

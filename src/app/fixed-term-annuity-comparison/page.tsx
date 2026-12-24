@@ -57,6 +57,16 @@ const EXAMPLE = calculateFixedTermAnnuity({
 
 const FAQS: { question: string; answer: string }[] = [
   {
+    question: "What does a fixed term annuity rate comparison show?",
+    answer:
+      "A fixed term annuity rate comparison shows income, maturity value and term together. On this page model, £75,000 used at 65 over 10 years pays about £9,478 a year with nothing back, about £6,427 a year with £37,500 back at 75, or about £3,375 a year with the full £75,000 back. The highest income is not the best rate; it is the same money returned in a different shape.",
+  },
+  {
+    question: "Fixed term or lifetime annuity rate comparison at 65?",
+    answer:
+      "At 65 in December 2026, £75,000 buys about £6,132 a year for life on lifetime rates, with normally nothing left at the end. The same £75,000 in a 10-year fixed term with half guaranteed back pays about £6,427 a year for 10 years, then returns £37,500 at 75 to choose again with. Lifetime insures living a long time; fixed term keeps the second decision open.",
+  },
+  {
     question: "How do you compare fixed term annuities in the UK?",
     answer:
       "Compare three numbers together, never the income alone: the guaranteed income, the guaranteed maturity value, and the term. A higher income with no maturity value and a lower income with half the money back can be the same product priced two ways. No UK provider publishes a fixed-term rate table — checked in December 2026 — so an honest comparison models the trade-off openly, as this page does, and then tests it against real open-market quotes for your own pot, age and health.",
