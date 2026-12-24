@@ -48,6 +48,26 @@ const KM_ROWS = [1, 2, 5, 10, 21.1, 42.195, 50, 100].map((km) => ({
 
 const FAQS: { question: string; answer: string }[] = [
   {
+    question: "How many km is 400 miles?",
+    answer:
+      "400 miles is 643.74 km. Multiply by 1.60934: 400 × 1.60934 = 643.74 km — about 644 km, roughly the London to Edinburgh road distance a European sat-nav would show.",
+  },
+  {
+    question: "How many km is 43 miles?",
+    answer:
+      "43 miles is 69.20 km: 43 × 1.60934 = 69.20 km. The rough mental check — multiply by 8, divide by 5 — gives 68.8 km, within half a percent.",
+  },
+  {
+    question: "How many km is 62 miles?",
+    answer:
+      "62 miles is 99.78 km: 62 × 1.60934 = 99.78 km, just under 100 km. Coming back, 100 km is 62.14 miles.",
+  },
+  {
+    question: "How many km is 54 miles?",
+    answer:
+      "54 miles is 86.90 km: 54 × 1.60934 = 86.90 km. At motorway speed that is under an hour of driving; in kilometres the same journey reads about 87 km.",
+  },
+  {
     question: "How many km is a marathon?",
     answer:
       "A marathon is 26.2 miles, which is 42.16 km (26.2 × 1.60934 = 42.1647, so 42.16 km). The official race distance is 42.195 km — the small difference is because the marathon was standardised at 26 miles 385 yards, which is 26.22 miles rather than exactly 26.2.",

@@ -68,6 +68,26 @@ const POPULAR_ROWS = [10, 11, 11.5, 12, 12.5, 13, 14].map((st) => ({
 
 const FAQS: { question: string; answer: string }[] = [
   {
+    question: "What is 11.5 stone in kg?",
+    answer:
+      "11.5 stone is 73.03 kg. That is 11 st 7 lb, or 161 lb in total: 11.5 × 6.35029 = 73.03 kg. The .5 is half a stone — 7 lb, because a stone is 14 lb — so 11.5 st is not 11 st 5 lb, which would be 72.12 kg.",
+  },
+  {
+    question: "What is half a stone in kg?",
+    answer:
+      "Half a stone is 3.18 kg. Half a stone is 7 lb, and 7 × 0.45359237 = 3.18 kg. So losing half a stone means losing about 3.2 kg, and any half-stone weight — 11.5 st, 12.5 st — sits 3.18 kg above the whole stone below it.",
+  },
+  {
+    question: "How much is 12 stone 10 pounds in kg?",
+    answer:
+      "12 stone 10 pounds is 80.74 kg. Total the pounds first — 12 × 14 + 10 = 178 lb — then multiply by 0.45359237: 178 × 0.45359237 = 80.74 kg.",
+  },
+  {
+    question: "What is 12 and a half stone in kg?",
+    answer:
+      "12 and a half stone is 79.38 kg. Written as stones and pounds it is 12 st 7 lb, or 175 lb: 12.5 × 6.35029 = 79.38 kg.",
+  },
+  {
     question: "How many kg is 12 stone?",
     answer:
       "12 stone is 76.20 kg. One stone is 6.35029 kg, so 12 × 6.35029 = 76.2035 kg, which rounds to 76.20 kg. The full table on this page runs from 1 stone (6.35 kg) to 60 stone (381.02 kg).",
