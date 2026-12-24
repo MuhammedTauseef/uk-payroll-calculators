@@ -39,10 +39,12 @@
  * in the same November 2026 tables, stated as factors so the
  * arithmetic can be checked:
  *
- *   - Joint life (50% to a spouse/partner after death): × 0.93 —
- *     observed ratios 0.929 (Money to the Masses, Sharing Pensions)
- *     to 0.954 (Which? best-vs-best). The provider expects to pay
- *     for longer, so the starting income is lower.
+ *   - Joint life (50% to a spouse/partner after death): × 0.9315 —
+ *     the ratio in the Hargreaves Lansdown best-buy examples
+ *     generated 10 December 2026 (£7,616 joint against £8,176
+ *     single at 65); November 2026 tables observed 0.929–0.954.
+ *     The provider expects to pay for longer, so the starting
+ *     income is lower.
  *   - Escalating at a fixed 3% a year: × 0.74 — observed ratios
  *     0.732–0.748 across the Which?, Money to the Masses and
  *     Sharing Pensions tables. Payments start lower and rise; the
@@ -85,7 +87,11 @@ export const ANNUITY_RATE_ANCHORS: readonly { age: number; per100k: number }[] =
 
 /** Option adjustment factors applied to the anchor rate. */
 export const ANNUITY_FACTORS = {
-  jointLife: 0.93,
+  // 0.9315 = £7,616 / £8,176, the joint-life (50%) and single-life
+  // figures in the Hargreaves Lansdown best-buy examples generated
+  // 10 December 2026, so the printed table matches the published
+  // joint-life figure quoted on the rate-table page.
+  jointLife: 0.9315,
   escalation: { level: 1, fixed3: 0.74, rpi: 0.68 } as Record<
     AnnuityEscalation,
     number
