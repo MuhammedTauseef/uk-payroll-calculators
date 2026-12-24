@@ -73,7 +73,7 @@ const FAQS: { question: string; answer: string }[] = [
   {
     question: "Annuity rates comparison: single life or joint life at 65?",
     answer:
-      "On this table, £100,000 at 65 buys about £8,176 a year single life and level, against about £7,604 a year joint life with 50% continuing to a partner. The joint-life income starts lower because it can pay for two lifetimes; if a partner has little pension of their own, that lower starting income is usually the safer comparison, not the worse one.",
+      "On this table, £100,000 at 65 buys about £8,176 a year single life and level, against about £7,616 a year joint life with 50% continuing to a partner. The joint-life income starts lower because it can pay for two lifetimes; if a partner has little pension of their own, that lower starting income is usually the safer comparison, not the worse one.",
   },
   {
     question: "What are current annuity rates in the UK?",
