@@ -47,10 +47,12 @@ function potExample(pot: number) {
     guaranteeYears: 0,
   });
 }
-const POT_ROWS = [50000, 100000, 150000, 200000, 300000].map((pot) => ({
-  pot,
-  result: potExample(pot),
-}));
+const POT_ROWS = [40000, 50000, 60000, 100000, 150000, 200000, 300000].map(
+  (pot) => ({
+    pot,
+    result: potExample(pot),
+  }),
+);
 
 const exHeadline = calculateAnnuity({
   pot: 100000,
@@ -67,7 +69,9 @@ const exAfterCash = potExample(100000);
 // annuitised with NO tax-free cash taken, age 65, single life,
 // level payments, no guarantee period. Computed by the same
 // engine, so these rows scale the headline £8,100 per £100,000.
-const LARGE_POT_ROWS = [200000, 300000, 400000, 500000, 750000, 1000000].map(
+const LARGE_POT_ROWS = [
+  200000, 300000, 400000, 500000, 600000, 750000, 1000000,
+].map(
   (pot) => ({
     pot,
     result: calculateAnnuity({
@@ -180,6 +184,40 @@ const LUMP_SUM_FAQS: { question: string; answer: string }[] = [
   },
 ];
 FAQS.push(...LUMP_SUM_FAQS);
+
+// Direct answers to the exact pot-size questions searchers ask,
+// on the same basis as every table on this page: age 65, single
+// life, level payments, no guarantee, good health, December 2026
+// rates (£8,176 a year per £100,000 annuitised). Whole-pot figure
+// first, then the figure after the usual 25% tax-free cash.
+const POT_SIZE_FAQS: { question: string; answer: string }[] = [
+  {
+    question: "What is an annuity in the UK?",
+    answer:
+      "An annuity is a guaranteed income you buy from an insurer with some or all of your pension pot: you hand over a lump sum and the insurer pays you a set income for the rest of your life, however long you live. You can normally take up to 25% of the pot as tax-free cash first, then buy the annuity with the rest, and the income is taxed like a salary. On the December 2026 rates used on this page, £100,000 used to buy an annuity at 65 pays about £8,176 a year — £681 a month — single life and level.",
+  },
+  {
+    question: "How much annuity does £40,000 buy in the UK?",
+    answer:
+      "About £3,270 a year — £273 a month — at 65 on the December 2026 rates used here, if the whole £40,000 buys a single-life, level annuity. If £40,000 is your pension pot and you take the usual 25% tax-free cash first, £30,000 is left and the income is about £2,453 a year, or £204 a month, before tax.",
+  },
+  {
+    question: "How much does a £60,000 annuity pay per month?",
+    answer:
+      "About £409 a month — £4,906 a year — at 65 on the December 2026 rates used here, if the whole £60,000 buys a single-life, level annuity. Take the usual 25% tax-free cash first and £45,000 is left, paying about £307 a month, or £3,679 a year, before tax.",
+  },
+  {
+    question: "How much will a £500k annuity pay in the UK?",
+    answer:
+      "About £40,880 a year — £3,407 a month — at 65 on the December 2026 rates used here, if the whole £500,000 buys a single-life, level annuity. Take the usual 25% tax-free cash first and £375,000 is left, paying about £30,660 a year, or £2,555 a month, before tax. Provider quotes vary widely: MoneyHelper figures correct at 14 December 2026 put the same purchase between about £33,755 and £40,935 a year, which is why shopping around matters more than any single estimate.",
+  },
+  {
+    question: "What annuity will £600,000 buy in the UK?",
+    answer:
+      "About £49,056 a year — £4,088 a month — at 65 on the December 2026 rates used here, if the whole £600,000 buys a single-life, level annuity. Take the usual 25% tax-free cash first (subject to the £268,275 Lump Sum Allowance) and £450,000 is left, paying about £36,792 a year, or £3,066 a month, before tax. Income at this size is taxed at 40% and above on the top slice, so many buyers annuitise a pot this large in stages rather than all at once.",
+  },
+];
+FAQS.push(...POT_SIZE_FAQS);
 
 const faqJsonLd = {
   "@context": "https://schema.org",
