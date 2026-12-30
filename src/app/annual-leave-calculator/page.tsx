@@ -163,6 +163,11 @@ const FAQS: { question: string; answer: string }[] = [
     answer:
       "No. The year is split at the date your hours changed, and holiday already accrued stands. Work 40 hours a week for 3 months, then 20 hours a week for 9 months, and the entitlement is (40 × 5.6 × 3/12) + (20 × 5.6 × 9/12) = 56 + 84 = 140 hours. Recalculating the whole year at 20 hours would wrongly give 112 hours.",
   },
+  {
+    question: "How many holiday hours do I accrue?",
+    answer:
+      "Irregular-hours and part-year workers accrue 12.07% of hours worked in each pay period, rounded to the nearest hour, for leave years from 1 April 2024: 30 hours worked earns 4 hours of leave and 70 hours earns 8 hours. Regular-hours workers get 5.6 weeks of their normal week, so 37.5 hours a week is 210 hours a year.",
+  },
 ];
 
 const faqJsonLd = {
@@ -375,6 +380,40 @@ export default function AnnualLeaveCalculatorPage() {
           </Link>{" "}
           spreads a salary earned in term weeks into equal monthly
           payments across the whole year.
+        </p>
+      </section>
+
+      <section className="space-y-3">
+        <h2 className="text-xl font-semibold text-slate-900 dark:text-slate-50">
+          Accrued holiday hours: how leave builds up in hours
+        </h2>
+        <p className="max-w-2xl text-base leading-relaxed text-slate-700 dark:text-slate-300">
+          If your hours are irregular, or you work part of the year,
+          your holiday builds up in hours as you work. For leave years
+          beginning on or after 1 April 2024, you accrue holiday at
+          12.07% of the hours you work in each pay period, rounded to
+          the nearest hour. GOV.UK gives this example: work 30 hours
+          in a weekly pay period and you earn 4 hours of leave
+          (30 x 12.07% = 3.621 hours, rounded up). Work 70 hours in a
+          month and you earn 8 hours (70 x 12.07% = 8.449 hours,
+          rounded down). The statutory cap is still 5.6 weeks a year,
+          which is 28 days for a five-day week. Source: GOV.UK
+          holiday entitlement guidance, checked 30 December 2026.
+        </p>
+        <p className="max-w-2xl text-base leading-relaxed text-slate-700 dark:text-slate-300">
+          If you work regular hours, your entitlement is 5.6 weeks of
+          your normal week, so a 37.5-hour week gives 210 hours a
+          year (37.5 x 5.6). Use the calculator above with your own
+          days and hours to see your accrued holiday hours, then check
+          the balance against your payslip or holiday record. The{" "}
+          <Link href="/pro-rata-holiday-calculator" className={linkClass}>
+            pro rata holiday calculator
+          </Link>{" "}
+          works from your employer&apos;s full-time figure, and the{" "}
+          <Link href="/holiday-pay-calculator" className={linkClass}>
+            holiday pay calculator
+          </Link>{" "}
+          works out what those hours are paid at.
         </p>
       </section>
 
